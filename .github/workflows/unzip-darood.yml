@@ -15,8 +15,7 @@ jobs:
           mkdir -p /tmp/darood-extract
           unzip -o github-darood.zip -d /tmp/darood-extract
           find /tmp/darood-extract -maxdepth 3 -print
-          SRC=/tmp/darood-extract
-          if [ -d /tmp/darood-extract/darood-pak ]; then SRC=/tmp/darood-extract/darood-pak; fi
+          SRC=/tmp/darood-extract/github-darood
           if [ ! -f "$SRC/index.html" ]; then echo "index.html not found in $SRC"; exit 1; fi
           rm -rf darood-pak
           mkdir -p darood-pak
