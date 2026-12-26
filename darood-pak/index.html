@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icon-512.png">
-  <title>تسبیحِ درودِ پاک v17.3</title>
+  <title>تسبیحِ درودِ پاک v17.9</title>
   <style>
 @font-face{font-family:'DaroodFont1';src:url('fonts/f01.ttf');font-display:swap}
 @font-face{font-family:'DaroodFont2';src:url('fonts/f02.ttf');font-display:swap}
@@ -412,7 +412,8 @@
     })();
   </script>
 </head>
-<body><a id="darood-download-banner" href="download.html" style="position:fixed;top:0;left:0;right:0;z-index:99999;display:block;background:#0b6b3a;color:#fff;text-align:center;padding:8px 10px;font-size:15px;line-height:1.4;text-decoration:none;font-weight:700">نیا ورژن v17.8 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a><style>body{padding-top:40px!important;box-sizing:border-box}</style>
+<body>
+<a href="download.html" style="display:block;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v17.9 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
 
   <div class="top-bars">
   <div class="notice-ticker-wrap" id="noticeTickerWrap">
@@ -477,7 +478,7 @@
   <!-- 1. MAIN VIEW -->
   <div class="view active" id="mainView">
     <div class="top-bar">
-      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v17.3</span>
+      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v17.9</span>
       <div style="display:flex; gap:4px; align-items:center;">
         <button class="lib-nav-btn" onclick="toggleSideMenu(true)">☰ مینیو</button>
         <button class="install-btn" id="installBtn" style="display:none" onclick="installPWA()">📲 انسٹال</button>
@@ -1931,8 +1932,8 @@
     // Fields: message, messageUntil (ms epoch), minVersion (versionCode),
     // updateUrl, updateMessage. Cached in localStorage so it also works
     // offline; absent/expired fields simply show nothing.
-    const APP_VERSION_CODE = 1780;
-    const APP_VERSION_NAME = '17.8';
+    const APP_VERSION_CODE = 1790;
+    const APP_VERSION_NAME = '17.9';
     try { document.getElementById('versionBadge').textContent = '✨ تسبیحِ درودِ پاک v' + APP_VERSION_NAME; document.title = 'تسبیحِ درودِ پاک v' + APP_VERSION_NAME; } catch (e) {}
     let liveUpdateUrl = '';
     // Live design: chhoti design tabdeeliyan bina reinstall ke.
@@ -2155,19 +2156,20 @@
             obj = snap.val();
           } catch (e) {}
         }
-        const sources = [total, pendingSync];
-        let ownCloudForPending = 0;
+        // 17.9: local total already includes every pending tap, so
+        // own+pendingUserSync must never be a source: after a commit
+        // whose queue is not cleared yet it counted the tap twice.
+        const sources = [total];
         let ownCloud = 0;
         if (obj) {
           Object.keys(obj).forEach((key) => {
             const v = obj[key] || {};
             const sameEmail = eh && v.emailHash === eh;
             const sameDevice = deviceId && v.deviceId === deviceId && (!v.emailHash || v.emailHash === eh);
-            if (key === user.uid) { ownCloud = Number(v.count) || 0; ownCloudForPending = ownCloud; }
+            if (key === user.uid) { ownCloud = Number(v.count) || 0; }
             if (key === user.uid || sameEmail || sameDevice) sources.push(v.count || 0);
           });
         }
-        if (ownCloudForPending > 0) sources.push(ownCloudForPending + pendingUserSync);
         const protectedCount = mergeProtectedCount(sources);
         if (protectedCount > total) { total = protectedCount; updateUI(); }
         setCloudRecordDisplay(protectedCount);
@@ -2182,7 +2184,9 @@
         if (user.idToken || user.refreshToken) {
           try { await restDbAuth('PATCH', 'users/' + user.uid, upd, user); } catch (e) {}
         }
-        if (protectedCount > ownCloud) {
+        if (protectedCount > ownCloud && !_userSyncBatch && !window._syncInFlight) {
+          // Derive the queue only when no batch is in flight; with a
+          // batch outstanding the queue already represents those taps.
           pendingUserSync = Math.max(pendingUserSync, protectedCount - ownCloud);
           persistPending();
           syncToCloud(true);
@@ -2339,9 +2343,9 @@
         if (currentUser && currentUser.uid === user.uid) saveProfileCache(currentUser, cloudVal);
         const restored = Math.max(total, cloudVal);
         if (restored > total) { total = restored; updateUI(); setCloudRecordDisplay(restored); }
-        if (total > cloudVal && pendingSync === 0) {
-          db.ref('users/' + user.uid + '/count').transaction((c) => Math.max(c || 0, total));
-        }
+        // 17.9: no max(c,total) transaction here. Personal writes go
+        // only through the pending queue; writing total here and then
+        // adding the queued batch on top counted taps twice.
       });
     }
     // ===== Shared data appliers (17.7) =====
@@ -2395,17 +2399,34 @@
           // One-time 17.7->17.8 migration: taps counted while the
           // personal queue did not exist show as total==today==count
           // far below the cloud record; they are still unsynced.
+          // This branch is the ONLY place own+pending is added, and
+          // only in the same call that creates the queue.
+          let migratedNow = false;
           try {
             if (!localStorage.getItem('durood_user_sync_migrated_178')) {
               localStorage.setItem('durood_user_sync_migrated_178', '1');
               if (pendingUserSync === 0 && total > 0 && total < own &&
                   total <= 1000 && todayCount >= total && count >= total) {
                 pendingUserSync = total;
+                migratedNow = true;
               }
             }
           } catch (e) {}
-          const restored = Math.max(total, own + pendingUserSync);
+          // 17.9: total already includes pending taps. Adding
+          // pendingUserSync on top of a cloud record that already
+          // contains the committed batch was the double-count.
+          let restored = Math.max(total, own);
+          if (migratedNow) restored = Math.max(restored, own + pendingUserSync);
           if (restored > total) total = restored;
+          // Queue lost (e.g. by an older version) while total is
+          // ahead of cloud+queue: rebuild the queue, but only when
+          // no batch is in flight, so a just-committed batch whose
+          // queue is not cleared yet can never be re-queued.
+          if (!_userSyncBatch && !window._syncInFlight &&
+              total > own + pendingUserSync) {
+            pendingUserSync = total - own;
+            persistPending();
+          }
           updateUI();
           if (pendingUserSync > 0 && navigator.onLine) syncToCloud(true);
         }
@@ -2748,14 +2769,56 @@
     // Collective increment over REST (17.7): read with ETag, conditional
     // PUT of curr+batch, retry only on 412 (someone else wrote first).
     // Returns the new cloud total, or null if it did not commit.
+    // 17.9 uncertain-PUT guard: before each PUT we persist
+    // {amount, expected}. If the PUT commits but its response is lost,
+    // the next attempt sees curr >= expected (globalTotal only ever
+    // rises) and treats the batch as committed instead of adding it
+    // a second time. The ETag condition means a late original PUT
+    // and a retry PUT can never both commit.
+    function loadGlobalUncertain() {
+      try {
+        const u = JSON.parse(localStorage.getItem('durood_global_uncertain') || 'null');
+        if (u && u.amount > 0 && u.expected > 0) return u;
+      } catch (e) {}
+      return null;
+    }
+    function saveGlobalUncertain(u) {
+      try {
+        if (u) localStorage.setItem('durood_global_uncertain', JSON.stringify(u));
+        else localStorage.removeItem('durood_global_uncertain');
+      } catch (e) {}
+    }
     async function restIncrementGlobal(batch) {
+      let uncertain = loadGlobalUncertain();
+      // A record left by an earlier lost response must survive a 412
+      // (the original PUT may be the one that just committed); a record
+      // created for this call's own PUT must not, because a 412 proves
+      // that PUT did not commit and someone else's write must not be
+      // mistaken for ours.
+      let priorUncertain = uncertain;
       for (let attempt = 0; attempt < 5; attempt++) {
         const g = await restDb('GET', 'globalTotal');
         if (g.status !== 200) return null;
         const curr = Number(g.data) || 0;
-        const put = await restDb('PUT', 'globalTotal', curr + batch, '', g.etag);
-        if (put.status >= 200 && put.status < 300) return curr + batch;
-        if (put.status !== 412) return null;
+        let remaining = batch;
+        if (uncertain && curr >= uncertain.expected) {
+          // The earlier PUT did commit; only taps added since then
+          // (batch beyond the uncertain amount) still need writing.
+          remaining = Math.max(0, batch - uncertain.amount);
+          uncertain = null;
+          priorUncertain = null;
+          saveGlobalUncertain(null);
+          if (remaining === 0) return curr;
+        }
+        saveGlobalUncertain({ amount: batch, expected: curr + remaining });
+        const put = await restDb('PUT', 'globalTotal', curr + remaining, '', g.etag);
+        if (put.status >= 200 && put.status < 300) {
+          saveGlobalUncertain(null);
+          return curr + remaining;
+        }
+        if (put.status !== 412) return null; // uncertain record kept
+        if (!priorUncertain) { saveGlobalUncertain(null); uncertain = null; }
+        else uncertain = loadGlobalUncertain();
       }
       return null;
     }
@@ -2770,9 +2833,10 @@
       const rec = (g.data && typeof g.data === 'object') ? g.data : {};
       const c = Number(rec.count) || 0;
       if (rec.lastSyncBatch && rec.lastSyncBatch === batchObj.id) return true;
-      const target = Math.max(c, total, c + batchObj.amount);
-      // Already at/above everything we owe: nothing to write.
-      if (target <= c) return true;
+      // 17.9: write exactly the queued batch on top of the cloud
+      // record. Using live total here also wrote taps made during
+      // the flight, which the remaining queue then wrote again.
+      const target = c + batchObj.amount;
       if (!user.idToken && !user.refreshToken) {
         const e = new Error('no-token'); e.code = 'app/no-token'; throw e;
       }
@@ -2818,7 +2882,7 @@
         let userNoToken = false;
         if (wantGlobal) {
           try { cloudNow = await restIncrementGlobal(batch); } catch (e) {}
-          if (cloudNow === null && db && !(window.AndroidData && window.AndroidData.request)) {
+          if (cloudNow === null && db && !loadGlobalUncertain() && !(window.AndroidData && window.AndroidData.request)) {
             // Web-only SDK fallback. In the app, a failed REST increment
             // keeps pendingSync for the next retry instead of risking a
             // late SDK commit double-counting the batch.
@@ -3317,6 +3381,7 @@
       // stops the next person on this phone inheriting the count. The cloud
       // record keeps it safe and restores it on next login.
       total = 0; count = 0; pendingSync = 0; pendingUserSync = 0; _userSyncBatch = null; persistPending();
+      saveGlobalUncertain(null); // 17.9: queue cleared, uncertain record must not affect the next person
       try { localStorage.setItem('durood_total', '0'); localStorage.setItem('durood_count', '0'); localStorage.setItem('durood_pending_sync', '0'); } catch (e) {}
       updateUI();
       showLoggedOutUI();
