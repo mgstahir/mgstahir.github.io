@@ -416,7 +416,25 @@
   </script>
 </head>
 <body>
-<a href="download.html" style="display:block;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v18.0 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
+<!-- v18.0 download banner: browser / older-than-18.0 only, never inside the 18.0 app.
+     Hidden by default (no flash in the app); the inline script below shows it
+     only when NOT running in the native 18.0 app. Older installed apps (<18.0)
+     get their update notice from Firebase appLive (latestVersion=1800 >
+     their APP_VERSION_CODE) via #liveUpdateBanner. -->
+<a id="downloadBannerV18" href="download.html" style="display:none;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v18.0 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
+<script>
+(function () {
+  try {
+    var BANNER_VERSION_CODE = 1800; // v18.0; keep in sync with APP_VERSION_CODE
+    var thisVersionCode = 1800;     // version of this HTML (APP_VERSION_CODE below)
+    var inNativeApp = !!(window.AndroidData || window.AndroidAuth || window.AndroidBrowser ||
+                         window.AndroidDevice || window.AndroidQibla || window.AndroidShare ||
+                         location.protocol === 'file:');
+    var show = !inNativeApp || thisVersionCode < BANNER_VERSION_CODE;
+    if (show) document.getElementById('downloadBannerV18').style.display = 'block';
+  } catch (e) { /* on any doubt, keep the banner hidden inside the app */ }
+})();
+</script>
 
   <div class="top-bars">
   <div class="notice-ticker-wrap" id="noticeTickerWrap">
