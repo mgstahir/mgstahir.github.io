@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icon-512.png">
-  <title>تسبیحِ درودِ پاک v17.9</title>
+  <title>تسبیحِ درودِ پاک v18.0</title>
   <style>
 @font-face{font-family:'DaroodFont1';src:url('fonts/f01.ttf');font-display:swap}
 @font-face{font-family:'DaroodFont2';src:url('fonts/f02.ttf');font-display:swap}
@@ -190,6 +190,9 @@
       overflow-y: auto;
     }
     .side-menu.open { right: 0; }
+    .side-menu.menu-left { right:auto; left:-280px; border-left:none; border-right:2px solid #d4af37; transition:left 0.25s ease; }
+    .side-menu.menu-left.open { left:0; right:auto; }
+    .admin-edit-btn{background:rgba(212,175,55,.18);border:1px solid #d4af37;color:#f8de7e;border-radius:10px;padding:7px 10px;font-weight:800;cursor:pointer;font-family:var(--app-font);}
     .side-menu-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212,175,55,0.35); padding-bottom: 10px; margin-bottom: 2px; }
     .side-menu-head h3 { color: #f8de7e; font-size: 16px; }
     .side-close { background: rgba(255,255,255,0.08); border: 1px solid rgba(212,175,55,0.45); color: #f8de7e; width: 30px; height: 30px; border-radius: 50%; font-size: 17px; cursor: pointer; }
@@ -413,7 +416,7 @@
   </script>
 </head>
 <body>
-<a href="download.html" style="display:block;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v17.9 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
+<a href="download.html" style="display:block;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v18.0 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
 
   <div class="top-bars">
   <div class="notice-ticker-wrap" id="noticeTickerWrap">
@@ -433,36 +436,40 @@
       <h3>درودِ پاک ایپ - مینیو</h3>
       <button class="side-close" onclick="toggleSideMenu(false)">×</button>
     </div>
-    <button class="menu-opt" onclick="toggleSideMenu(false); openLibrary();">
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openLibrary();">
       <span class="m-title">1. درودِ پاک</span>
       <span class="m-sub">درود شریف لائبریری</span>
     </button>
-    <button class="menu-opt" onclick="toggleSideMenu(false); openAzkarSection();">
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openAzkarSection();">
       <span class="m-title">2. مسنون اذکار</span>
       <span class="m-sub">اذکار (چھوٹے سے بڑے کی ترتیب)</span>
     </button>
-    <button class="menu-opt" onclick="toggleSideMenu(false); openDuaSection();">
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openDuaSection();">
       <span class="m-title">3. مسنون دعائیں</span>
       <span class="m-sub">روزمرہ کی مستند دعائیں</span>
     </button>
-    <button class="menu-opt" onclick="toggleSideMenu(false); openKalimaSection();">
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openKalimaSection();">
       <span class="m-title">4. کلمات و اہم دعائیں</span>
       <span class="m-sub">6 کلمے، ایمانِ مجمل/مفصل، آیت الکرسی، دعائے قنوت</span>
     </button>
-    <button class="menu-opt" onclick="toggleSideMenu(false); openNaatSection();">
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openNaatSection();">
       <span class="m-title">5. نعتِ مقبولِ رسول ﷺ</span>
       <span class="m-sub">نعتیں پڑھیں اور اپنی نعت جمع کرائیں</span>
     </button>
-    <button class="menu-opt" onclick="toggleSideMenu(false); openFontSection();">
-      <span class="m-title">6. فونٹ تبدیل کریں</span>
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openHadithSection();">
+      <span class="m-title">6. احادیث مبارکہ</span>
+      <span class="m-sub">ایڈمن کی شامل کردہ احادیث</span>
+    </button>
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openFontSection();">
+      <span class="m-title">7. فونٹ تبدیل کریں</span>
       <span class="m-sub">اردو، عربی اور اپنا کسٹم فونٹ</span>
     </button>
-    <button class="menu-opt" onclick="toggleSideMenu(false); openQibla();">
-      <span class="m-title">7. قبلہ سمت</span>
+    <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openQibla();">
+      <span class="m-title">8. قبلہ سمت</span>
       <span class="m-sub">خانہ کعبہ کی سمت، انٹرنیٹ کے بغیر</span>
     </button>
     <!-- Admin Only Menu Option -->
-    <button class="menu-opt admin-menu-opt" id="adminMenuBtn" onclick="toggleSideMenu(false); openAdminPanel();">
+    <button class="menu-opt admin-menu-opt" id="adminMenuBtn" onclick="toggleSideMenu(false,false,true); openAdminPanel();">
       <span class="m-title">🛡️ ایڈمن پینل <span class="pending-badge" id="menuPendingBadge">0</span></span>
       <span class="m-sub">نوٹس، کسٹم آیت، نعتیں اور نیا ڈیٹا شامل کریں</span>
     </button>
@@ -477,8 +484,8 @@
 
   <!-- 1. MAIN VIEW -->
   <div class="view active" id="mainView">
-    <div class="top-bar">
-      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v17.9</span>
+    <div class="top-bar" data-layout="topbar">
+      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v18.0</span>
       <div style="display:flex; gap:4px; align-items:center;">
         <button class="lib-nav-btn" onclick="toggleSideMenu(true)">☰ مینیو</button>
         <button class="install-btn" id="installBtn" style="display:none" onclick="installPWA()">📲 انسٹال</button>
@@ -488,7 +495,7 @@
       </div>
     </div>
 
-    <div class="global-bar">
+    <div class="global-bar" data-layout="global">
       <div class="global-info">
         <span class="global-title">🌍 اجتماعی درودِ پاک (تمام ممبرز)</span>
         <span class="global-num" id="globalTotalLabel">لوڈ ہو رہا ہے...</span>
@@ -499,13 +506,13 @@
     <button id="adminPendingNotice" onclick="openAdminPanel()" style="display:none;width:100%;background:rgba(185,28,28,0.18);border:1.5px solid #f87171;color:#fecaca;border-radius:13px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--app-font);"></button>
 
     <!-- Daily Ayat Card -->
-    <div class="ayat-card" id="dailyAyatCard">
+    <div class="ayat-card" id="dailyAyatCard" data-layout="ayat">
       <div class="ayat-badge" id="ayatDateLabel">آج کی آیت مبارکہ</div>
       <div class="ayat-arabic" id="ayatArabic">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div>
       <div class="ayat-urdu" id="ayatUrdu">پس تم مجھے یاد کرو، میں تمہیں یاد رکھوں گا، اور میرا شکر ادا کرو۔ (سورۃ البقرہ: 152)</div>
     </div>
 
-    <div class="durood-card">
+    <div class="durood-card" data-layout="durood">
       <div class="durood-swiper" id="duroodSwiper" onscroll="duroodSwipeDots()">
         <div class="durood-panel"><div class="durood-text" id="centerDuroodText">صَلَّى اللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ</div><div class="durood-title" id="centerDuroodTitle"></div></div>
         <div class="durood-panel select-panel" onclick="openDuroodPicker()">درودِ پاک منتخب کریں<div class="durood-title">دبائیں اور فہرست سے درود چنیں</div></div>
@@ -513,7 +520,7 @@
       <div class="durood-dots" id="duroodDots">● ○</div>
     </div>
 
-    <div class="counter-wrap">
+    <div class="counter-wrap" data-layout="counter">
       <div class="count-num" id="count">0</div>
       <div class="stats-row">
         <span>ہدف: <strong id="targetLabel">100</strong></span>
@@ -531,7 +538,7 @@
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; align-items:center;">
+    <div data-layout="tasbih" style="display:flex; flex-direction:column; align-items:center;">
       <div class="tap-circle" onclick="increment(true)">
         <div class="tap-label">تسبیح پڑھیں</div>
         <div class="tap-hint">+1 گنتی کے لیے دبائیں</div>
@@ -539,7 +546,7 @@
       <button class="manual-add-pill" onclick="openManualModal()">➕ پڑھی ہوئی گنتی جمع کریں</button>
     </div>
 
-    <div style="width:100%;">
+    <div data-layout="controls" style="width:100%;">
       <div class="meter-wrap" id="meterWrap">
         <div class="meter-bar-bg"><div class="meter-bar" id="meterBar"></div></div>
       </div>
@@ -557,7 +564,7 @@
   <!-- ADMIN PANEL VIEW (Only for ishqem01@gmail.com) -->
   <div class="view" id="adminView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">🛡️ ایڈمن پینل</div>
         <div class="lib-subtitle">صرف ایڈمن اکاؤنٹ کے لیے</div>
@@ -593,6 +600,7 @@
         <button class="btn-primary" onclick="openCustomItemModal('durood')">➕ نیا درودِ پاک شامل کریں</button>
         <button class="btn-primary" onclick="openCustomItemModal('azkar')">➕ نیا مسنون ذکر شامل کریں</button>
         <button class="btn-primary" onclick="openCustomItemModal('dua')">➕ نئی مسنون دعا شامل کریں</button>
+        <button class="btn-primary" onclick="openCustomItemModal('hadith')">➕ نئی حدیث شامل کریں</button>
       </div>
     </div>
 
@@ -652,6 +660,14 @@
       <div id="ayatStatusMsg" style="font-size:11px; color:#f8de7e; margin-top:6px; text-align:center;"></div>
     </div>
 
+    <div class="admin-section-card">
+      <h4>🏠 ہوم پیج ترتیب (لائیو)</h4>
+      <label style="font-size:12px;color:#dcebe7;">مینو کی سمت</label>
+      <select id="layoutMenuSide" class="input-box"><option value="right">دائیں</option><option value="left">بائیں</option></select>
+      <div id="layoutOrderBox" style="display:flex;flex-direction:column;gap:6px;margin:8px 0;"></div>
+      <button class="btn-primary" id="layoutSaveBtn" onclick="publishHomeLayout()">ترتیب لائیو کریں</button>
+      <div id="layoutStatusMsg" style="font-size:11px;color:#f8de7e;margin-top:6px;text-align:center;"></div>
+    </div>
     <!-- 3. Pending Naats Approval Inside Admin Panel -->
     <div class="admin-section-card">
       <h4>📝 منظوری کی منتظر نعتیں (Pending)</h4>
@@ -664,7 +680,7 @@
   <!-- 2. DUROOD LIBRARY VIEW -->
   <div class="view" id="libraryView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">درودِ پاک لائبریری</div>
         <div class="lib-subtitle">مختصر سے طویل درودِ پاک کی ترتیب</div>
@@ -679,7 +695,7 @@
   <!-- 3. MASNOON AZKAR LIBRARY VIEW -->
   <div class="view" id="azkarView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">مسنون اذکار</div>
         <div class="lib-subtitle">چھوٹے سے بڑے کی ترتیب مع الگ تسبیح</div>
@@ -694,7 +710,7 @@
   <!-- 4. MASNOON AZKAR READER & TASBEEH VIEW -->
   <div class="view" id="azkarReaderView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="openAzkarSection()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title" id="azkarReaderTitle">مسنون ذکر</div>
         <div class="lib-subtitle">صرف اس ذکر کی الگ تسبیح</div>
@@ -723,7 +739,7 @@
   <!-- 5. MASNOON DUAEIN VIEW -->
   <div class="view" id="duaView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">مسنون دعائیں</div>
         <div class="lib-subtitle">روزمرہ کی ضروری مسنون دعائیں بمع اردو ترجمہ</div>
@@ -738,7 +754,7 @@
   <!-- 6. KALIMAT, IMAN, AYATUL KURSI & DUA-E-QUNOOT VIEW -->
   <div class="view" id="kalimaView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">کلمات و اہم دعائیں</div>
         <div class="lib-subtitle">6 کلمے، ایمانِ مجمل/مفصل، آیت الکرسی، دعائے قنوت</div>
@@ -751,7 +767,7 @@
   <!-- 7. NAAT-E-MAQBOOL-E-RASOOL SECTION -->
   <div class="view" id="naatView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">نعتِ مقبولِ رسول ﷺ</div>
         <div class="lib-subtitle">لکھی ہوئی نعتیں پڑھیں اور جمع کرائیں</div>
@@ -773,10 +789,17 @@
     </div>
   </div>
 
+  <div class="view" id="hadithView">
+    <div class="lib-topbar"><button class="back-btn" onclick="goBackView()">➔</button>
+      <div class="lib-title-box"><div class="lib-title">احادیث مبارکہ</div><div class="lib-subtitle">مستند حوالے کے ساتھ</div></div><div style="width:34px;"></div></div>
+    <input type="text" class="search-input" id="hadithSearchInput" placeholder="🔍 حدیث تلاش کریں..." oninput="renderHadiths()">
+    <div class="lib-list" id="hadithList"></div>
+    <button class="admin-add-btn" id="addHadithBtn" onclick="openCustomItemModal('hadith')">➕ نئی حدیث شامل کریں (Admin Only)</button>
+  </div>
   <!-- 8. FONT SETTINGS VIEW -->
   <div class="view" id="fontView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">فونٹ تبدیل کریں</div>
         <div class="lib-subtitle">ایپ کا اردو/عربی فونٹ بدلیں یا اپنا فونٹ شامل کریں</div>
@@ -851,7 +874,7 @@
   <!-- 9. DUROOD READER & TASBEEH VIEW -->
   <div class="view" id="readerView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="openLibrary()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title" id="readerTitle">درودِ پاک</div>
         <div class="lib-subtitle">صرف اس درود کی الگ تسبیح</div>
@@ -879,7 +902,7 @@
   <!-- QIBLA VIEW (web fallback; packed app opens native compass) -->
   <div class="view" id="qiblaView">
     <div class="lib-topbar">
-      <button class="back-btn" onclick="showMain()">➔</button>
+      <button class="back-btn" onclick="goBackView()">➔</button>
       <div class="lib-title-box">
         <div class="lib-title">قبلہ سمت</div>
         <div class="lib-subtitle">موبائل گھمائیں، تیر قبلہ کی سمت بتائے گا</div>
@@ -1033,6 +1056,10 @@
     let customDuroodList = [];
     let customAzkarList = [];
     let customDuaList = [];
+    let customHadithList = [];
+    let liveOverrides = {};
+    let liveLayout = null;
+    let currentEditTarget = null; // {kind:'custom'|'builtin'|'naat', node, id, type}
     let currentCustomItemType = 'dua';
 
     // Pakistan moon-sighting is usually one day behind Umm al-Qura, so the
@@ -1165,7 +1192,14 @@
       if (e.target === e.currentTarget) _closePopup(false);
     });
     // Side Menu & Font Functions
-    function toggleSideMenu(open) {
+    function toggleSideMenu(open, fromBack, keepStep) {
+      if(typeof _viewStack!=='undefined'){
+        if(open && !fromBack && !document.getElementById('sideMenu').classList.contains('open') && _viewStack[_viewStack.length-1]!=='__menu') _viewStack.push('__menu');
+        if(!open && document.getElementById('sideMenu').classList.contains('open')){
+          if(keepStep) _menuJustClosed=true;
+          else if(_viewStack[_viewStack.length-1]==='__menu') _viewStack.pop();
+        }
+      }
       document.getElementById('sideMenu').classList.toggle('open', open);
       document.getElementById('sideMenuOverlay').classList.toggle('open', open);
     }
@@ -1174,6 +1208,8 @@
       if (listening) toggleMic();
       switchView('adminView');
       refreshAdminVerifyStatus();
+      if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout); renderLayoutDraft();
+      if (typeof loadPendingNaats==='function') loadPendingNaats();
     }
     function openFontSection() {
       if (listening) toggleMic();
@@ -1355,12 +1391,62 @@
       ? pendingSync : safeNum(localStorage.getItem('durood_pending_user_sync'));
     let _userSyncBatch = null;
     try { _userSyncBatch = JSON.parse(localStorage.getItem('durood_user_sync_batch') || 'null'); } catch (e) {}
+    let _pendingOwner = '';
+    try { _pendingOwner = localStorage.getItem('durood_pending_owner') || ''; } catch (e) {}
+    let _lastUserCommit = null;
+    try { _lastUserCommit = JSON.parse(localStorage.getItem('durood_last_user_commit') || 'null'); } catch (e) {}
     function persistPending() {
       try {
         localStorage.setItem('durood_pending_sync', String(pendingSync));
         localStorage.setItem('durood_pending_user_sync', String(pendingUserSync));
+        if (_pendingOwner) localStorage.setItem('durood_pending_owner', _pendingOwner);
+        else localStorage.removeItem('durood_pending_owner');
         if (_userSyncBatch) localStorage.setItem('durood_user_sync_batch', JSON.stringify(_userSyncBatch));
         else localStorage.removeItem('durood_user_sync_batch');
+      } catch (e) {}
+    }
+    function pendingOwnerOk(uid) { return !_pendingOwner || !uid || _pendingOwner === uid; }
+    function stashPendingOwner() {
+      if (!_pendingOwner) return;
+      try {
+        localStorage.setItem('durood_stash_' + _pendingOwner, JSON.stringify({
+          total: total, count: count, todayCount: todayCount, todayKey: todayKey,
+          pendingSync: pendingSync, pendingUserSync: pendingUserSync, batch: _userSyncBatch
+        }));
+      } catch (e) {}
+      total = 0; count = 0; todayCount = 0; pendingSync = 0; pendingUserSync = 0;
+      _userSyncBatch = null; _pendingOwner = ''; persistPending();
+    }
+    function handlePendingOwner(user) {
+      if (!user || !user.uid) return;
+      if (_pendingOwner && _pendingOwner !== user.uid) stashPendingOwner();
+      try {
+        const stash = JSON.parse(localStorage.getItem('durood_stash_' + user.uid) || 'null');
+        if (stash) {
+          localStorage.removeItem('durood_stash_' + user.uid);
+          pendingSync += Number(stash.pendingSync) || 0;
+          pendingUserSync += Number(stash.pendingUserSync) || 0;
+          if (!_userSyncBatch && stash.batch) _userSyncBatch = stash.batch;
+          total = Math.max(total, Number(stash.total) || 0);
+          count = Math.max(count, Number(stash.count) || 0);
+          if (stash.todayKey === todayKey) todayCount = Math.max(todayCount, Number(stash.todayCount) || 0);
+        }
+        const todaySnap = JSON.parse(localStorage.getItem('durood_today_owner') || 'null');
+        if (todaySnap && todaySnap.uid === user.uid && todaySnap.date === todayKey) {
+          todayCount = Math.max(todayCount, Number(todaySnap.count) || 0);
+        }
+      } catch (e) {}
+      if ((pendingSync > 0 || pendingUserSync > 0) && !_pendingOwner) _pendingOwner = user.uid;
+      persistPending(); updateUI();
+    }
+    function noteCountOwner() {
+      try {
+        if (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) {
+          if (_pendingOwner && _pendingOwner !== currentUser.uid) stashPendingOwner();
+          _pendingOwner = currentUser.uid;
+        } else if (_pendingOwner) {
+          stashPendingOwner();
+        }
       } catch (e) {}
     }
     // Last collective total seen from cloud, cached so offline the
@@ -1475,7 +1561,7 @@
     }
 
     function increment(isManual = false) {
-      checkMidnightRollover();
+      checkMidnightRollover(); noteCountOwner();
       count++;
       total++;
       todayCount++;
@@ -1509,6 +1595,7 @@
       const now = Date.now();
       const waitSec = Math.ceil((15000 - (now - lastManualAddTime)) / 1000);
       if (waitSec > 0) { popupMsg('براہ کرم اگلی گنتی جمع کرنے سے پہلے ' + waitSec + ' سیکنڈ انتظار کریں۔'); return; }
+      noteCountOwner();
       lastManualAddTime = now;
       localStorage.setItem('durood_last_manual', lastManualAddTime);
 
@@ -1523,7 +1610,12 @@
       triggerHaptic([80, 50, 100]);
       playClick(780, 0.14);
       closeManualModal();
-      document.getElementById('status').textContent = 'ماشاءاللہ! ' + raw + ' درودِ پاک جمع ہو گئے';
+      if (target > 0 && count >= target) {
+        showTargetAnimation();
+        document.getElementById('status').textContent = 'اَلْحَمْدُ لِلّٰہِ / جَزَاکَ اللّٰهُ خَیْرًا';
+      } else {
+        document.getElementById('status').textContent = 'ماشاءاللہ! ' + raw + ' درودِ پاک جمع ہو گئے';
+      }
     }
 
     async function resetCurrent() {
@@ -1559,7 +1651,7 @@
 
     function shareApp() {
       const shareText = 'آئیں مل کر درودِ پاک پڑھیں: صَلَّى اللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ\nتسبیحِ درودِ پاک ایپ یہاں سے ڈاؤن لوڈ کریں:';
-      const shareUrl = new URL('download.html', location.href).href;
+      const shareUrl = 'https://daroodshareef.netlify.app/download.html';
       // In the Android app (WebView has no navigator.share) use the native bridge.
       if (window.AndroidShare && window.AndroidShare.share) {
         try { window.AndroidShare.share(shareText, shareUrl); return; } catch (e) {}
@@ -1781,7 +1873,8 @@
         'auth/rest-OPERATION_NOT_ALLOWED': 'یہ طریقہ اس وقت دستیاب نہیں ہے۔',
         'auth/network-request-failed': 'انٹرنیٹ کنکشن دستیاب نہیں ہے، برائے مہربانی کنکشن چیک کریں۔'
       };
-      return map[code] || ('مسئلہ پیش آیا: ' + (fallbackMsg || 'دوبارہ کوشش کریں۔'));
+      if (code && code.indexOf('WEAK_PASSWORD') >= 0) return map['auth/weak-password'];
+      return map[code] || 'مسئلہ پیش آیا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔';
     }
 
     let db = null, auth = null, currentUser = null;
@@ -1848,6 +1941,31 @@
       }
       return r;
     }
+    // ===== 18.0 admin REST helpers =====
+    function newItemKey(prefix){return prefix+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);}
+    const _nodeWriteAt = {};
+    function markNodeWrite(path){ try{ _nodeWriteAt[String(path).split('/')[0]] = Date.now(); }catch(e){} }
+    async function fetchFreshAppLive(){
+      const r = await adminRest('GET','appLive');
+      return (r.data && typeof r.data === 'object' && !Array.isArray(r.data)) ? r.data : {};
+    }
+    async function adminRest(method,path,body){
+      if(!isAdminUser||!currentUser) throw new Error('ایڈمن لاگ اِن ضروری ہے۔');
+      const r=await restDbAuth(method,path,body,currentUser);
+      if(method!=='GET'&&r.status>=200&&r.status<300)markNodeWrite(path);
+      if(r.status<200||r.status>=300){const e=new Error(r.status===401||r.status===403?'اجازت نہیں ملی۔ ای میل تصدیق کر کے دوبارہ لاگ اِن کریں۔':'محفوظ نہیں ہوا (جواب '+r.status+')۔ دوبارہ کوشش کریں۔');e.status=r.status;throw e;}
+      return r;
+    }
+    function urduErr(e,fallback){if(e&&e.code==='app/timeout')return 'جواب آنے میں بہت دیر ہو گئی۔ دوبارہ نہ بھیجیں، پہلے چیک کریں کہ شامل ہوا یا نہیں۔';const m=e&&e.message?String(e.message):'';return /[\u0600-\u06FF]/.test(m)?m:(fallback||'مسئلہ پیش آیا۔ دوبارہ کوشش کریں۔');}
+    function applyOverride(kind,idx,item){const o=liveOverrides&&liveOverrides[kind+'_'+idx];return o?{...item,...o}:item;}
+    const LAYOUT_BLOCKS=[['topbar','اوپر والی پٹی'],['global','اجتماعی گنتی'],['ayat','آیت والا حصہ'],['durood','درود والا حصہ'],['counter','گنتی اور ہدف'],['tasbih','تسبیح بٹن'],['controls','کنٹرول اور التماسِ دعا']];
+    let _layoutDraft=null;
+    function normalizeLayout(l){const d=(l&&typeof l==='object')?l:{};let order=Array.isArray(d.order)?d.order.filter(id=>LAYOUT_BLOCKS.some(b=>b[0]===id)):[];LAYOUT_BLOCKS.forEach(b=>{if(!order.includes(b[0]))order.push(b[0]);});return{menuSide:d.menuSide==='left'?'left':'right',order,hidden:Array.isArray(d.hidden)?d.hidden.filter(id=>LAYOUT_BLOCKS.some(b=>b[0]===id)&&id!=='tasbih'&&id!=='topbar'):[]};}
+    function applyHomeLayout(l){liveLayout=normalizeLayout(l);const menu=document.getElementById('sideMenu');if(menu)menu.classList.toggle('menu-left',liveLayout.menuSide==='left');const main=document.getElementById('mainView');if(main){liveLayout.order.forEach(id=>{const el=main.querySelector('[data-layout="'+id+'"]');if(el){el.style.display=liveLayout.hidden.includes(id)?'none':'';main.appendChild(el);}});const notice=document.getElementById('adminPendingNotice');const top=main.querySelector('[data-layout="topbar"]');if(notice&&top)main.insertBefore(notice,top.nextSibling);}const sel=document.getElementById('layoutMenuSide');if(sel&&document.activeElement!==sel&&sel.dataset.dirty!=='1')sel.value=liveLayout.menuSide;renderLayoutDraft();}
+    function renderLayoutDraft(){const box=document.getElementById('layoutOrderBox');if(!box)return;if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout);box.innerHTML=_layoutDraft.order.map((id,i)=>{const name=(LAYOUT_BLOCKS.find(b=>b[0]===id)||[])[1]||id;const hid=_layoutDraft.hidden.includes(id);return '<div style="display:flex;gap:5px;align-items:center;background:rgba(0,0,0,.2);border-radius:9px;padding:6px;"><span style="flex:1;font-size:12px;color:#fff;">'+name+(hid?' (چھپا ہوا)':'')+'</span><button class="admin-edit-btn" onclick="moveLayoutBlock('+i+',-1)">اوپر</button><button class="admin-edit-btn" onclick="moveLayoutBlock('+i+',1)">نیچے</button>'+((id!=='tasbih'&&id!=='topbar')?'<button class="admin-edit-btn" onclick="toggleLayoutBlock(\''+id+'\')">'+(hid?'دکھائیں':'چھپائیں')+'</button>':'')+'</div>';}).join('');}
+    function moveLayoutBlock(i,dir){if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout);const j=i+dir;if(j<0||j>=_layoutDraft.order.length)return;const t=_layoutDraft.order[i];_layoutDraft.order[i]=_layoutDraft.order[j];_layoutDraft.order[j]=t;renderLayoutDraft();}
+    function toggleLayoutBlock(id){if(id==='topbar'||id==='tasbih')return;if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout);const k=_layoutDraft.hidden.indexOf(id);if(k>=0)_layoutDraft.hidden.splice(k,1);else _layoutDraft.hidden.push(id);renderLayoutDraft();}
+    async function publishHomeLayout(){if(!isAdminUser)return;if(!setBtnLoading('layoutSaveBtn',true))return;try{if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout);_layoutDraft.menuSide=document.getElementById('layoutMenuSide').value;let data=await fetchFreshAppLive();data.layout=normalizeLayout(_layoutDraft);data.updatedAt=Date.now();await adminRest('PUT','appLive',data);try{localStorage.setItem('appLiveSettings',JSON.stringify(data));}catch(e){}clearLiveDraftDirty();applyHomeLayout(data.layout);document.getElementById('layoutStatusMsg').textContent='✅ ترتیب لائیو ہو گئی، سب کی ایپ میں خود آ جائے گی۔';}catch(e){document.getElementById('layoutStatusMsg').textContent=urduErr(e,'ترتیب محفوظ نہیں ہوئی۔');popupMsg(urduErr(e,'ترتیب محفوظ نہیں ہوئی۔'));}finally{setBtnLoading('layoutSaveBtn',false);}}
     function maskLeaderName(name, uid) {
       const full = String(name || 'ممبر').trim() || 'ممبر';
       if (isAdminUser || (currentUser && uid && uid === currentUser.uid)) return full;
@@ -1932,8 +2050,8 @@
     // Fields: message, messageUntil (ms epoch), minVersion (versionCode),
     // updateUrl, updateMessage. Cached in localStorage so it also works
     // offline; absent/expired fields simply show nothing.
-    const APP_VERSION_CODE = 1790;
-    const APP_VERSION_NAME = '17.9';
+    const APP_VERSION_CODE = 1800;
+    const APP_VERSION_NAME = '18.0';
     try { document.getElementById('versionBadge').textContent = '✨ تسبیحِ درودِ پاک v' + APP_VERSION_NAME; document.title = 'تسبیحِ درودِ پاک v' + APP_VERSION_NAME; } catch (e) {}
     let liveUpdateUrl = '';
     // Live design: chhoti design tabdeeliyan bina reinstall ke.
@@ -1979,16 +2097,22 @@
         accentColor: document.getElementById('liveAccentInput').value
       });
     }
+    // Admin draft protection: once admin types/moves a live-settings or
+    // layout field, the per-minute refresh must not overwrite it with the
+    // server value. Dirty flags clear after a successful publish/clear.
+    document.addEventListener('input', (e) => { const t=e.target; if(t&&t.id&&/^(live|layout)/.test(t.id)) t.dataset.dirty='1'; }, true);
+    document.addEventListener('change', (e) => { const t=e.target; if(t&&t.id&&/^(live|layout)/.test(t.id)) t.dataset.dirty='1'; }, true);
+    function clearLiveDraftDirty(){ document.querySelectorAll('[id^="live"],[id^="layout"]').forEach(el=>{ if(el.dataset) delete el.dataset.dirty; }); }
     function syncLiveDesignInputs(design) {
       try {
         const d = normalizeLiveDesign(design);
-        const set = (id, valId, v) => { document.getElementById(id).value = Math.round(v * 100); document.getElementById(valId).textContent = Math.round(v * 100) + '%'; };
+        const set = (id, valId, v) => { const el=document.getElementById(id); if(el.dataset.dirty==='1'||document.activeElement===el) return; el.value = Math.round(v * 100); document.getElementById(valId).textContent = Math.round(v * 100) + '%'; };
         set('liveBadgeScaleInput', 'liveBadgeScaleVal', d.badgeScale);
         set('liveNameScaleInput', 'liveNameScaleVal', d.nameFontScale);
         set('liveButtonScaleInput', 'liveButtonScaleVal', d.buttonScale);
         set('liveBgBrightInput', 'liveBgBrightVal', d.bgBrightness);
         set('liveTickerSpeedInput', 'liveTickerSpeedVal', d.tickerSpeed);
-        document.getElementById('liveAccentInput').value = d.accentColor;
+        { const ac=document.getElementById('liveAccentInput'); if(ac.dataset.dirty!=='1'&&document.activeElement!==ac) ac.value = d.accentColor; }
       } catch (e) {}
     }
     function previewLiveDesign() {
@@ -2003,13 +2127,15 @@
       } catch (e) {}
     }
     function applyLiveSettings(data) {
+      liveOverrides=(data&&data.overrides&&typeof data.overrides==='object')?data.overrides:{};
+      applyHomeLayout(data?data.layout:null);
       applyLiveDesign(data ? data.design : null);
       if (isAdminUser) { syncLiveDesignInputs(data ? data.design : null); syncLiveTextInputs(data); }
       try {
         const d = data || {};
         if (typeof d.duaText === 'string' && d.duaText.trim()) document.getElementById('duaFooterText').textContent = d.duaText.trim();
         document.getElementById('duaFooter').style.display = d.showDua === false ? 'none' : '';
-        document.getElementById('dailyAyatCard').style.display = d.showAyat === false ? 'none' : '';
+        document.getElementById('dailyAyatCard').style.display = (d.showAyat === false || (liveLayout && liveLayout.hidden.includes('ayat'))) ? 'none' : '';
         if (typeof d.centerText === 'string' && d.centerText.trim() && !localStorage.getItem('center_durood')) {
           document.getElementById('centerDuroodText').textContent = d.centerText.trim();
           document.getElementById('centerDuroodTitle').textContent = (d.centerTitle || '').trim();
@@ -2034,7 +2160,7 @@
         const minV = data ? Math.max(Number(data.minVersion || 0), Number(data.latestVersion || 0)) : 0;
         if (minV > APP_VERSION_CODE) {
           txt.textContent = (data.updateMessage || 'ایپ کا نیا ورژن آ گیا ہے، براہ کرم اپڈیٹ کریں۔');
-          liveUpdateUrl = new URL('download.html', location.href).href;
+          liveUpdateUrl = data.updateUrl || 'https://daroodshareef.netlify.app/download.html';
           document.getElementById('liveUpdateBtn').style.display = liveUpdateUrl ? '' : 'none';
           banner.classList.add('show');
         } else {
@@ -2042,6 +2168,17 @@
           liveUpdateUrl = '';
         }
       } catch (e) { /* never break the app for live settings */ }
+      refreshOpenContent();
+    }
+    function refreshOpenContent() {
+      try {
+        if (document.getElementById('libraryView').classList.contains('active')) renderLibrary();
+        if (document.getElementById('azkarView').classList.contains('active')) renderAzkar();
+        if (document.getElementById('duaView').classList.contains('active')) renderDuas();
+        if (document.getElementById('kalimaView').classList.contains('active')) renderKalimas();
+        if (document.getElementById('readerView').classList.contains('active') && currentDuroodKey) openReader(currentDuroodKey, 0, true);
+        if (document.getElementById('azkarReaderView').classList.contains('active') && currentAzkarKey) openAzkarReader(currentAzkarKey, 0, true);
+      } catch (e) {}
     }
     function openLiveUpdate() {
       if (!liveUpdateUrl) return;
@@ -2054,15 +2191,15 @@
     function syncLiveTextInputs(data) {
       try {
         const d = data || {};
-        const set = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v == null ? '' : v; };
+        const set = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el && el.dataset.dirty !== '1') el.value = v == null ? '' : v; };
         set('liveMsgInput', d.message || ''); set('liveUpdateMsgInput', d.updateMessage || '');
         set('liveUpdateUrlInput', d.updateUrl || ''); set('liveMinVersionInput', d.minVersion || '');
         set('liveLatestVersionInput', d.latestVersion || ''); set('liveDuaTextInput', d.duaText || '');
         set('liveCenterTextInput', d.centerText || ''); set('liveCenterTitleInput', d.centerTitle || '');
         set('liveManualLimitInput', d.manualLimit || '');
         set('liveHijriOffsetInput', normalizeHijriOffset(d.hijriOffset));
-        document.getElementById('liveShowAyatInput').checked = d.showAyat !== false;
-        document.getElementById('liveShowDuaInput').checked = d.showDua !== false;
+        { const a=document.getElementById('liveShowAyatInput'); if(a.dataset.dirty!=='1') a.checked = d.showAyat !== false; }
+        { const b=document.getElementById('liveShowDuaInput'); if(b.dataset.dirty!=='1') b.checked = d.showDua !== false; }
       } catch (e) {}
     }
     function backupLiveSettings() {
@@ -2080,7 +2217,7 @@
       if (st) st.textContent = '💾 بیک اپ تیار ہے — فائل محفوظ کریں یا شیئر سے اپنے پاس بھیج لیں۔';
     }
     async function publishLiveSettings() {
-      if (!db || !isAdminUser) return;
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
       const message = document.getElementById('liveMsgInput').value.trim();
       const days = Number(document.getElementById('liveMsgDaysInput').value || 0);
       const updateMessage = document.getElementById('liveUpdateMsgInput').value.trim();
@@ -2093,17 +2230,23 @@
       const manualLimit = Number(document.getElementById('liveManualLimitInput').value || 0);
       const hijriRaw = document.getElementById('liveHijriOffsetInput').value.trim();
       const hijriOffset = hijriRaw === '' ? -1 : normalizeHijriOffset(hijriRaw);
+      if (!setBtnLoading('liveSettingsBtn', true)) return;
       let data = {};
-      try { data = JSON.parse(localStorage.getItem('appLiveSettings') || '{}') || {}; } catch (e) { data = {}; }
+      try { data = await fetchFreshAppLive(); } catch (e) {
+        setBtnLoading('liveSettingsBtn', false);
+        document.getElementById('liveStatusMsg').textContent = urduErr(e,'محفوظ نہیں ہوا۔');
+        popupMsg(urduErr(e,'لائیو سیٹنگز محفوظ نہیں ہوئیں۔')); return;
+      }
+      const keepLatest = data.latestVersion, keepUrl = data.updateUrl, keepMin = data.minVersion;
       data.updatedAt = Date.now();
       delete data.message; delete data.messageUntil; delete data.updateMessage;
       delete data.updateUrl; delete data.minVersion; delete data.latestVersion;
       delete data.duaText; delete data.centerText; delete data.centerTitle; delete data.manualLimit; delete data.hijriOffset;
       if (message) { data.message = message; if (days > 0) data.messageUntil = Date.now() + days * 86400000; }
       if (updateMessage) data.updateMessage = updateMessage;
-      if (updateUrl) data.updateUrl = updateUrl;
-      if (minVersion > 0) data.minVersion = minVersion;
-      if (latestVersion > 0) data.latestVersion = latestVersion;
+      if (updateUrl) data.updateUrl = updateUrl; else if (keepUrl) data.updateUrl = keepUrl;
+      if (minVersion > 0) data.minVersion = minVersion; else if (keepMin) data.minVersion = keepMin;
+      if (latestVersion > 0) data.latestVersion = latestVersion; else if (keepLatest) data.latestVersion = keepLatest;
       if (duaText) data.duaText = duaText;
       if (centerText) data.centerText = centerText;
       if (centerTitle) data.centerTitle = centerTitle;
@@ -2112,22 +2255,29 @@
       data.showAyat = document.getElementById('liveShowAyatInput').checked;
       data.showDua = document.getElementById('liveShowDuaInput').checked;
       data.design = readLiveDesignInputs();
-      if (!setBtnLoading('liveSettingsBtn', true)) return;
       try {
-        await withTimeout(db.ref('appLive').set(data), 25000);
+        await adminRest('PUT','appLive',data);
+        try { localStorage.setItem('appLiveSettings', JSON.stringify(data)); } catch (e) {}
+        clearLiveDraftDirty(); applyLiveSettings(data);
         document.getElementById('liveStatusMsg').textContent = '✅ لائیو سیٹنگز لگ گئیں، سب کی ایپ میں خود آ جائیں گی۔';
       } catch (e) {
-        document.getElementById('liveStatusMsg').textContent = (e && e.code === 'app/timeout') ? SLOW_NET_MSG : 'محفوظ نہیں ہوا: ' + e.message;
+        document.getElementById('liveStatusMsg').textContent = urduErr(e,'محفوظ نہیں ہوا۔'); popupMsg(urduErr(e,'لائیو سیٹنگز محفوظ نہیں ہوئیں۔'));
       } finally { setBtnLoading('liveSettingsBtn', false); }
     }
     async function clearLiveSettings() {
-      if (!db || !isAdminUser) return;
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      if (!(await popupAsk('لائیو سیٹنگز بند کر دی جائیں؟'))) return;
       try {
-        await db.ref('appLive').remove();
-        document.getElementById('liveStatusMsg').textContent = 'لائیو سیٹنگز بند کر دی گئیں۔';
-      } catch (e) {
-        document.getElementById('liveStatusMsg').textContent = 'بند نہیں ہوا: ' + e.message;
+        const fresh = await fetchFreshAppLive();
+        const keep = {};
+        ['layout','overrides','latestVersion','updateUrl','minVersion','googleWebClientId','hijriOffset'].forEach(k=>{ if(fresh[k]!==undefined) keep[k]=fresh[k]; });
+        keep.updatedAt = Date.now();
+        await adminRest('PUT','appLive',keep);
+        try { localStorage.setItem('appLiveSettings', JSON.stringify(keep)); } catch (e) {}
+        clearLiveDraftDirty(); applyLiveSettings(keep);
+        document.getElementById('liveStatusMsg').textContent='لائیو سیٹنگز بند کر دی گئیں۔ ترتیب اور ایڈٹ محفوظ ہیں۔';
       }
+      catch(e){ document.getElementById('liveStatusMsg').textContent=urduErr(e,'بند نہیں ہوا۔'); popupMsg(urduErr(e,'لائیو سیٹنگز بند نہیں ہوئیں۔')); }
     }
     // Apply cached settings immediately (offline-friendly), Firebase refreshes below.
     try {
@@ -2159,7 +2309,8 @@
         // 17.9: local total already includes every pending tap, so
         // own+pendingUserSync must never be a source: after a commit
         // whose queue is not cleared yet it counted the tap twice.
-        const sources = [total];
+        const ownerOk = pendingOwnerOk(user.uid);
+        const sources = ownerOk ? [total] : [];
         let ownCloud = 0;
         if (obj) {
           Object.keys(obj).forEach((key) => {
@@ -2184,7 +2335,16 @@
         if (user.idToken || user.refreshToken) {
           try { await restDbAuth('PATCH', 'users/' + user.uid, upd, user); } catch (e) {}
         }
-        if (protectedCount > ownCloud && !_userSyncBatch && !window._syncInFlight) {
+        const commitGuard = _lastUserCommit && _lastUserCommit.uid === user.uid && protectedCount <= (Number(_lastUserCommit.target)||0);
+        let confirmOwn = ownCloud;
+        if (ownerOk && !commitGuard && protectedCount > ownCloud) {
+          try {
+            const rc = await restDb('GET', 'users/' + user.uid);
+            if (rc.status === 200 && rc.data && typeof rc.data === 'object') confirmOwn = Number(rc.data.count) || 0;
+          } catch (e) {}
+        }
+        if (ownerOk && !commitGuard && protectedCount > confirmOwn && !_userSyncBatch && !window._syncInFlight) {
+          ownCloud = confirmOwn;
           // Derive the queue only when no batch is in flight; with a
           // batch outstanding the queue already represents those taps.
           pendingUserSync = Math.max(pendingUserSync, protectedCount - ownCloud);
@@ -2223,6 +2383,7 @@
               </div>
               ${n.author ? `<div class="card-ref" style="margin-bottom:6px;">از: ${escapeHtml(n.author)}</div>` : ''}
               <div class="naat-lyrics">${escapeHtml(n.lyrics || '')}</div>
+              ${isAdminUser?`<div style="display:flex;justify-content:center;gap:8px;margin-top:8px;"><button class="admin-edit-btn" onclick="editApprovedNaat('${escJs(n.id)}')">✏️ ایڈٹ</button><button class="admin-del-btn" onclick="deleteApprovedNaat('${escJs(n.id)}')">🗑️ ڈیلیٹ</button></div>`:''}
             </div>
           `).join('');
     }
@@ -2233,6 +2394,7 @@
       const cd = cacheLoad('durood_cache_custom_durood'); if (cd) customDuroodList = cd;
       const ca = cacheLoad('durood_cache_custom_azkar'); if (ca) customAzkarList = ca;
       const cu = cacheLoad('durood_cache_custom_duas'); if (cu) customDuaList = cu;
+      const ch = cacheLoad('durood_cache_custom_hadiths'); if (ch) customHadithList = ch;
       const members = cacheLoad('durood_cache_members');
       if (members && members.length) {
         lastLeaderboard = members;
@@ -2261,15 +2423,14 @@
       const el = document.getElementById('cloudUserTotal');
       if (el) el.textContent = cachedCloudCount.toLocaleString();
     }
+    let _pendingBusy = false; // declared early: restoreCachedProfile -> applyAdminUI -> loadPendingNaats runs before the naat section below
     function applyAdminUI() {
       const show = isAdminUser ? 'block' : 'none';
-      ['adminMenuBtn','adminPendingBox','addDuroodBtn','addAzkarBtn','addDuaBtn'].forEach(id => {
+      ['adminMenuBtn','adminPendingBox','addDuroodBtn','addAzkarBtn','addDuaBtn','addHadithBtn'].forEach(id => {
         const el = document.getElementById(id); if (el) el.style.display = show;
       });
       if (!isAdminUser) { const pn = document.getElementById('adminPendingNotice'); if (pn) pn.style.display = 'none'; }
-      if (isAdminUser && typeof db !== 'undefined' && db && !window._pendingNaatsListening && typeof loadPendingNaats === 'function') {
-        window._pendingNaatsListening = true; loadPendingNaats();
-      }
+      if (isAdminUser && typeof loadPendingNaats === 'function') loadPendingNaats();
     }
     function showLoggedOutUI() {
       isAdminUser = false; currentUser = null;
@@ -2307,7 +2468,14 @@
     }
     (function restoreCachedProfile() {
       try {
-        const prof = JSON.parse(localStorage.getItem('durood_cache_profile') || 'null');
+        let prof = JSON.parse(localStorage.getItem('durood_cache_profile') || 'null');
+        if (!prof || !(prof.name || prof.email)) {
+          const sess0 = loadSession();
+          if (sess0 && sess0.uid) {
+            prof = { uid: sess0.uid, name: sess0.displayName || '', email: sess0.email || '',
+              admin: !!(sess0.email && sess0.email.toLowerCase() === ADMIN_EMAIL), cloudCount: 0 };
+          }
+        }
         if (prof && (prof.name || prof.email)) {
           const admin = !!(prof.admin || (prof.email && prof.email.toLowerCase() === ADMIN_EMAIL));
           isAdminUser = admin;
@@ -2341,7 +2509,7 @@
         const cloudVal = Number(s.val()) || 0;
         setCloudRecordDisplay(cloudVal);
         if (currentUser && currentUser.uid === user.uid) saveProfileCache(currentUser, cloudVal);
-        const restored = Math.max(total, cloudVal);
+        const restored = pendingOwnerOk(user.uid) ? Math.max(total, cloudVal) : total;
         if (restored > total) { total = restored; updateUI(); setCloudRecordDisplay(restored); }
         // 17.9: no max(c,total) transaction here. Personal writes go
         // only through the pending queue; writing total here and then
@@ -2375,6 +2543,8 @@
       if (st && isAdminUser) st.textContent = data ? 'اس وقت لائیو سیٹنگز فعال ہیں۔' : 'اس وقت کوئی لائیو سیٹنگ نہیں ہے۔';
     }
     function applyUsers(data) {
+      if ((!data || typeof data !== 'object' || Array.isArray(data) || !Object.keys(data).length) &&
+          lastLeaderboard && lastLeaderboard.length) return;
       const obj = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
       const keys = Object.keys(obj);
       const statUsersEl = document.getElementById('statUsers');
@@ -2393,7 +2563,7 @@
       // signed-in user is higher than this phone's total (e.g. after
       // logout cleared it), مجموعی rises back to the cloud count.
       // Max only — it never decreases and pending taps stay pending.
-      if (currentUser) {
+      if (currentUser && pendingOwnerOk(currentUser.uid)) {
         const own = ownMembersCount();
         if (own > 0) {
           // One-time 17.7->17.8 migration: taps counted while the
@@ -2422,11 +2592,11 @@
           // ahead of cloud+queue: rebuild the queue, but only when
           // no batch is in flight, so a just-committed batch whose
           // queue is not cleared yet can never be re-queued.
-          if (!_userSyncBatch && !window._syncInFlight &&
-              total > own + pendingUserSync) {
-            pendingUserSync = total - own;
-            persistPending();
-          }
+          // Never rebuild the queue from a members snapshot: it may be
+          // stale (taken before our commit) and re-queueing here was
+          // the double-count. The persisted queue is authoritative;
+          // protectAndRestoreCount re-reads the own record directly
+          // before deriving anything.
           updateUI();
           if (pendingUserSync > 0 && navigator.onLine) syncToCloud(true);
         }
@@ -2481,27 +2651,19 @@
         return item;
       });
     }
-    function applyCustomList(node, data) {
+    function applyCustomList(node, data, source) {
       const items = nodeToList(data, '_id');
-      if (node === 'custom_durood') {
-        customDuroodList = items;
-        cacheSave('durood_cache_custom_durood', customDuroodList);
-        if (document.getElementById('libraryView').classList.contains('active')) renderLibrary();
-      } else if (node === 'custom_azkar') {
-        customAzkarList = items;
-        cacheSave('durood_cache_custom_azkar', customAzkarList);
-        if (document.getElementById('azkarView').classList.contains('active')) renderAzkar();
-      } else if (node === 'custom_duas') {
-        customDuaList = items;
-        cacheSave('durood_cache_custom_duas', customDuaList);
-        if (document.getElementById('duaView').classList.contains('active')) renderDuas();
-      } else if (node === 'customHadiths') {
-        cacheSave('durood_cache_custom_hadiths', items);
-      }
+      const cur = node==='custom_durood'?customDuroodList:node==='custom_azkar'?customAzkarList:node==='custom_duas'?customDuaList:customHadithList;
+      if (!items.length && cur && cur.length && !(source==='rest' && data===null)) return;
+      if (node === 'custom_durood') { customDuroodList=items; cacheSave('durood_cache_custom_durood',items); if(document.getElementById('libraryView').classList.contains('active'))renderLibrary(); }
+      else if (node === 'custom_azkar') { customAzkarList=items; cacheSave('durood_cache_custom_azkar',items); if(document.getElementById('azkarView').classList.contains('active'))renderAzkar(); }
+      else if (node === 'custom_duas') { customDuaList=items; cacheSave('durood_cache_custom_duas',items); if(document.getElementById('duaView').classList.contains('active'))renderDuas(); }
+      else if (node === 'customHadiths') { customHadithList=items; cacheSave('durood_cache_custom_hadiths',items); if(document.getElementById('hadithView')&&document.getElementById('hadithView').classList.contains('active'))renderHadiths(); }
     }
-    function applyNaatsApproved(data) {
+    function applyNaatsApproved(data, source) {
       const items = nodeToList(data, 'id');
-      items.reverse();
+      if (!items.length && approvedNaatList.length && !(source==='rest' && data===null)) return;
+      items.sort((a,b)=>(Number(b.approvedAt)||0)-(Number(a.approvedAt)||0));
       approvedNaatList = items;
       cacheSave('durood_cache_naats', approvedNaatList);
       renderApprovedNaats();
@@ -2605,10 +2767,10 @@
         applyCustomAyat(data);
       } else if (node === 'naats_approved') {
         if (data !== null && !isObj) return;
-        applyNaatsApproved(data);
+        applyNaatsApproved(data, 'rest');
       } else {
         if (data !== null && !isObj) return;
-        applyCustomList(node, data);
+        applyCustomList(node, data, 'rest');
       }
     }
     function loadRestData() {
@@ -2619,6 +2781,7 @@
         restFetchNode(node).then((data) => {
           // SDK delivered after this fetch began: its data is fresher.
           if ((_sdkSeenAt[node] || 0) > startedAt) return;
+          if ((_nodeWriteAt[node] || 0) > startedAt) return;
           applyRestNode(node, data);
         }).catch(() => { /* keep cached/SDK data for this node */ }));
       Promise.all(jobs).then(() => { _restLoading = false; },
@@ -2687,6 +2850,13 @@
         }, () => { /* offline/denied: keep cached naats */ });
 
         auth.onAuthStateChanged((user) => {
+          if (user && userLoggedOut) {
+            // SDK session lagging behind a REST logout must not
+            // resurrect the signed-in UI.
+            try { const r = auth.signOut(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+            currentUser = null; isAdminUser = false; showLoggedOutUI(); applyAdminUI();
+            return;
+          }
           // 17.8: never let the SDK callback wipe the REST session
           // (its user object has no idToken/refreshToken, and a null
           // callback must not erase a valid REST login).
@@ -2712,7 +2882,7 @@
             // Mark own record as admin so EVERYONE sees the ایڈمن badge next to
             // his name in the members list. update() merges, so name/count are
             // untouched. Rules allow writing own uid and have no $other block.
-            db.ref('users/' + user.uid).update({ role: 'admin' }).catch(() => {});
+            if (user.idToken||user.refreshToken) restDbAuth('PATCH','users/'+user.uid,{role:'admin'},user).catch(()=>{});
             try { const c = localStorage.getItem('appLiveSettings'); if (c) syncLiveDesignInputs(JSON.parse(c).design); } catch (e) {}
           }
             renderLeaderboard(); refreshAdminVerifyStatus(); // show/hide the ایڈمن badge on the admin's row in the members list
@@ -2754,7 +2924,7 @@
     let _guestTrackAt = 0;
     function trackGuest() {
       if (!navigator.onLine) return;
-      if (Date.now() - _guestTrackAt < 30000) return; // throttle: not every tap
+      if (Date.now() - _guestTrackAt < 300000) return; // throttle: not every tap
       _guestTrackAt = Date.now();
       (async () => {
         try {
@@ -2813,7 +2983,7 @@
         saveGlobalUncertain({ amount: batch, expected: curr + remaining });
         const put = await restDb('PUT', 'globalTotal', curr + remaining, '', g.etag);
         if (put.status >= 200 && put.status < 300) {
-          saveGlobalUncertain(null);
+          saveGlobalUncertain(null); markNodeWrite('globalTotal');
           return curr + remaining;
         }
         if (put.status !== 412) return null; // uncertain record kept
@@ -2832,7 +3002,12 @@
       if (g.status !== 200) throw new Error('read ' + g.status);
       const rec = (g.data && typeof g.data === 'object') ? g.data : {};
       const c = Number(rec.count) || 0;
-      if (rec.lastSyncBatch && rec.lastSyncBatch === batchObj.id) return true;
+      if (batchObj.uid && batchObj.uid !== user.uid) { const e=new Error('owner'); e.code='app/owner-mismatch'; throw e; }
+      if (rec.lastSyncBatch && rec.lastSyncBatch === batchObj.id) {
+        _lastUserCommit = { uid: user.uid, target: c, at: Date.now() };
+        try { localStorage.setItem('durood_last_user_commit', JSON.stringify(_lastUserCommit)); } catch (e) {}
+        return true;
+      }
       // 17.9: write exactly the queued batch on top of the cloud
       // record. Using live total here also wrote taps made during
       // the flight, which the remaining queue then wrote again.
@@ -2848,6 +3023,9 @@
       if (r.status < 200 || r.status >= 300) {
         const e = new Error('write ' + r.status); e.status = r.status; throw e;
       }
+      markNodeWrite('users');
+      _lastUserCommit = { uid: user.uid, target: target, at: Date.now() };
+      try { localStorage.setItem('durood_last_user_commit', JSON.stringify(_lastUserCommit)); } catch (e) {}
       setCloudRecordDisplay(target);
       return true;
     }
@@ -2860,7 +3038,9 @@
         : 'آپ کی گنتی موبائل میں محفوظ ہے، مگر اس وقت کلاؤڈ میں نہیں جا سکی۔ انٹرنیٹ ٹھیک ہوتے ہی ایپ خود دوبارہ بھیج دے گی، گنتی ضائع نہیں ہوگی۔');
     }
 
+    let _syncRetryAt = 0, _syncFailStreak = 0;
     function syncToCloud(forceImmediate = false) {
+      if (!forceImmediate && Date.now() < _syncRetryAt) return;
       if (!db && typeof firebase !== 'undefined' && firebase.apps.length) db = firebase.database();
       if (!navigator.onLine) return; // queues stay saved for reconnect
       const activeUser = currentUser || (auth && auth.currentUser);
@@ -2868,12 +3048,57 @@
       if (!isFinite(pendingSync) || pendingSync < 0) pendingSync = 0;
       if (!isFinite(pendingUserSync) || pendingUserSync < 0) pendingUserSync = 0;
       const wantGlobal = pendingSync > 0;
-      const wantUser = !!(activeUser && activeUser.uid && pendingUserSync > 0);
+      const wantUser = !!(activeUser && activeUser.uid && pendingUserSync > 0 && pendingOwnerOk(activeUser.uid));
       if (!wantGlobal && !wantUser) { persistPending(); return; }
       if (window._syncInFlight) return;
       window._syncInFlight = true;
       const batch = pendingSync;
       window._syncBatch = batch;
+      // Owner of the queues in this flight. If the account switches
+      // while a slow sync is still running, the first account's queues
+      // are stashed; on completion the batch must be removed from that
+      // stash, not from the new account's live queue. Otherwise the
+      // stashed batch is sent again when the first account returns and
+      // the collective total rises twice for the same taps.
+      const flightOwner = _pendingOwner || (activeUser && activeUser.uid) || '';
+      const flightUserUid = (activeUser && activeUser.uid) || '';
+      function debitQueue(ownerUid, field, amount, batchId) {
+        if (!amount) return;
+        // If this owner's queue was stashed by an account switch, the
+        // batch lives in the stash; debit there. Otherwise it is still
+        // in the live queue (same owner, guest queue adopted on login,
+        // or owner already returned and restored the stash).
+        if (ownerUid && _pendingOwner !== ownerUid) {
+          try {
+            const key = 'durood_stash_' + ownerUid;
+            const stash = JSON.parse(localStorage.getItem(key) || 'null');
+            if (stash) {
+              stash[field] = Math.max(0, (Number(stash[field]) || 0) - amount);
+              if (batchId && stash.batch && stash.batch.id === batchId) stash.batch = null;
+              if (batchId && _userSyncBatch && _userSyncBatch.id === batchId) _userSyncBatch = null;
+              localStorage.setItem(key, JSON.stringify(stash));
+              return;
+            }
+          } catch (e) {}
+        }
+        if (field === 'pendingSync') pendingSync = Math.max(0, pendingSync - amount);
+        else pendingUserSync = Math.max(0, pendingUserSync - amount);
+        if (batchId && _userSyncBatch && _userSyncBatch.id === batchId) _userSyncBatch = null;
+      }
+      // Capture the personal batch NOW, with its amount and owner.
+      // Reading pendingUserSync later (after the slow collective
+      // write) could pick up a different account's queue if the
+      // account switched mid-flight.
+      let flightUserBatch = null;
+      if (wantUser) {
+        if (!_userSyncBatch || !_userSyncBatch.id || !(_userSyncBatch.amount > 0) ||
+            (_userSyncBatch.uid && _userSyncBatch.uid !== activeUser.uid)) {
+          _userSyncBatch = { id: 'b' + Date.now() + '_' + Math.random().toString(36).slice(2, 10),
+            amount: pendingUserSync, uid: activeUser.uid };
+        }
+        flightUserBatch = _userSyncBatch;
+        persistPending();
+      }
       // Keep both queues persisted until their own write commits, so
       // killing the app mid-sync cannot lose either batch.
       (async () => {
@@ -2899,227 +3124,251 @@
             });
           }
           if (cloudNow !== null) {
-            pendingSync = Math.max(0, pendingSync - batch);
+            debitQueue(flightOwner, 'pendingSync', batch, null);
             if (cloudNow > lastGlobalTotal) lastGlobalTotal = cloudNow;
             try { localStorage.setItem('durood_global_cache', String(lastGlobalTotal)); } catch (e) {}
           }
         }
         if (wantUser) {
-          if (!_userSyncBatch || !_userSyncBatch.id || !(_userSyncBatch.amount > 0)) {
-            _userSyncBatch = { id: 'b' + Date.now() + '_' + Math.random().toString(36).slice(2, 10),
-              amount: pendingUserSync };
-          }
-          persistPending();
           for (let attempt = 0; attempt < 3 && !userOk; attempt++) {
             try {
-              userOk = await restWriteUserCount(activeUser, _userSyncBatch);
+              userOk = await restWriteUserCount(activeUser, flightUserBatch);
             } catch (e) {
               if (e && e.code === 'app/no-token') { userNoToken = true; break; }
               if (attempt < 2) await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
             }
           }
           if (userOk) {
-            pendingUserSync = Math.max(0, pendingUserSync - _userSyncBatch.amount);
-            _userSyncBatch = null;
+            debitQueue(flightUserUid, 'pendingUserSync', flightUserBatch.amount, flightUserBatch.id);
           }
         }
+        if ((wantGlobal && cloudNow === null) || (wantUser && !userOk)) {
+          _syncFailStreak++;
+          _syncRetryAt = Date.now() + Math.min(300000, 30000 * Math.pow(2, _syncFailStreak - 1));
+        } else { _syncFailStreak = 0; _syncRetryAt = 0; }
         persistPending();
         window._syncInFlight = false;
         window._syncBatch = 0;
         renderGlobalTotal();
         if (wantUser && !userOk) notifySyncFailure(userNoToken);
         if (userOk && pendingUserSync === 0) _syncFailNotified = false;
-        if ((cloudNow !== null && pendingSync > 0) || (userOk && pendingUserSync > 0)) syncToCloud(true);
+        if ((wantGlobal && cloudNow !== null && pendingSync > 0) || (wantUser && userOk && pendingUserSync > 0)) syncToCloud(true);
       })();
     }
-    window.addEventListener('online', () => { renderGlobalTotal(); syncToCloud(true); loadRestData(); });
+    window.addEventListener('online', () => { _syncRetryAt = 0; _syncFailStreak = 0; renderGlobalTotal(); syncToCloud(true); loadRestData(); });
     window.addEventListener('offline', () => renderGlobalTotal());
 
     // ==========================================
     // ADMIN ADD / DELETE CUSTOM DUA, DUROOD & AZKAR
     // ==========================================
-    function openCustomItemModal(type) {
+    const CUSTOM_NODES={durood:'custom_durood',azkar:'custom_azkar',dua:'custom_duas',hadith:'customHadiths'};
+    let _customSubmitKey=null;
+    function openCustomItemModal(type, edit) {
       if (!isAdminUser) return;
       currentCustomItemType = type;
-      const titles = {
-        dua: '➕ نئی مسنون دعا شامل کریں',
-        durood: '➕ نیا درودِ پاک شامل کریں',
-        azkar: '➕ نیا مسنون ذکر شامل کریں'
-      };
-      const extraPlaceholder = {
-        dua: 'حوالہ (اختیاری — مثلاً: صحیح بخاری)',
-        durood: 'فضیلت (اختیاری)',
-        azkar: 'فضیلت (اختیاری)'
-      };
-      document.getElementById('customItemModalTitle').textContent = titles[type];
-      document.getElementById('ciExtra').placeholder = extraPlaceholder[type];
-      document.getElementById('ciTitle').value = '';
-      document.getElementById('ciArabic').value = '';
-      document.getElementById('ciDesc').value = '';
-      document.getElementById('ciExtra').value = '';
-      document.getElementById('customItemModalBg').style.display = 'flex';
+      currentEditTarget = edit || null;
+      const titles={dua:'مسنون دعا',durood:'درودِ پاک',azkar:'مسنون ذکر',hadith:'حدیث',kalima:'کلمہ / اہم دعا'};
+      document.getElementById('customItemModalTitle').textContent=(edit?'✏️ ایڈٹ کریں: ':'➕ نیا شامل کریں: ')+titles[type];
+      document.getElementById('ciExtra').placeholder=type==='dua'||type==='hadith'?'حوالہ (مثلاً: صحیح بخاری)':type==='kalima'?'':'فضیلت (اختیاری)';
+      const it=edit?edit.item:{};
+      document.getElementById('ciTitle').value=it.title||'';
+      document.getElementById('ciArabic').value=it.arabic||'';
+      document.getElementById('ciDesc').value=it.desc||it.urdu||'';
+      document.getElementById('ciExtra').value=it.fazilat||it.ref||'';
+      document.getElementById('saveCustomItemBtn').textContent=edit?'ایڈٹ محفوظ کریں':'لائیو شامل کریں (Save)';
+      document.getElementById('customItemModalBg').style.display='flex';
     }
+    function editCustomItem(type,id){const list=type==='durood'?customDuroodList:type==='azkar'?customAzkarList:type==='dua'?customDuaList:customHadithList;const item=list.find(x=>x._id===id);if(item)openCustomItemModal(type,{kind:'custom',node:CUSTOM_NODES[type],id,item});}
+    function editBuiltinItem(type,idx){const base=type==='durood'?duroodLibrary:type==='azkar'?masnoonAzkar:type==='kalima'?kalimaData:masnoonDuas;const item=applyOverride(type,idx,base[idx]);if(item)openCustomItemModal(type,{kind:'builtin',idx,item});}
     function closeCustomItemModal() {
       document.getElementById('customItemModalBg').style.display = 'none';
     }
     async function saveCustomItem() {
-      if (!db || !isAdminUser) return;
-      const title = document.getElementById('ciTitle').value.trim();
-      const arabic = document.getElementById('ciArabic').value.trim();
-      const desc = document.getElementById('ciDesc').value.trim();
-      const extra = document.getElementById('ciExtra').value.trim();
-      if (!arabic) { popupMsg('براہ کرم عربی متن ضرور لکھیں۔'); return; }
-      if (!setBtnLoading('saveCustomItemBtn', true)) return;
-      try {
-        if (currentCustomItemType === 'dua') {
-          await withTimeout(db.ref('custom_duas').push({
-            title: title || 'مسنون دعا',
-            arabic, urdu: desc, ref: extra || 'ایڈمن اضافہ', createdAt: Date.now()
-          }), 25000);
-        } else if (currentCustomItemType === 'durood') {
-          await withTimeout(db.ref('custom_durood').push({
-            title: title || 'درودِ پاک',
-            arabic, desc: desc || '', fazilat: extra || '', createdAt: Date.now()
-          }), 25000);
-        } else if (currentCustomItemType === 'azkar') {
-          await withTimeout(db.ref('custom_azkar').push({
-            title: title || 'مسنون ذکر',
-            arabic, desc: desc || '', fazilat: extra || '', createdAt: Date.now()
-          }), 25000);
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      const title=document.getElementById('ciTitle').value.trim();
+      const arabic=document.getElementById('ciArabic').value.trim();
+      const desc=document.getElementById('ciDesc').value.trim();
+      const extra=document.getElementById('ciExtra').value.trim();
+      if(!arabic){popupMsg('براہ کرم عربی متن ضرور لکھیں۔');return;}
+      if(!setBtnLoading('saveCustomItemBtn',true))return;
+      try{
+        const type=currentCustomItemType, node=CUSTOM_NODES[type];
+        let payload;
+        if(type==='kalima')payload={title:title||'کلمہ',arabic,urdu:desc};
+        else if(type==='dua'||type==='hadith')payload={title:title||(type==='hadith'?'حدیث':'مسنون دعا'),arabic,urdu:desc,ref:extra||'ایڈمن اضافہ'};
+        else payload={title:title||(type==='durood'?'درودِ پاک':'مسنون ذکر'),arabic,desc,fazilat:extra};
+        if(currentEditTarget&&currentEditTarget.kind==='builtin'){
+          let data=await fetchFreshAppLive();
+          data.overrides=(data.overrides&&typeof data.overrides==='object')?data.overrides:{};
+          data.overrides[type+'_'+currentEditTarget.idx]=payload;data.updatedAt=Date.now();
+          await adminRest('PUT','appLive',data);liveOverrides=data.overrides;
+          try{localStorage.setItem('appLiveSettings',JSON.stringify(data));}catch(e){}
+        }else{
+          let id=currentEditTarget&&currentEditTarget.id;
+          if(!id){
+            const hash=sha256Hex(type+'|'+title+'|'+arabic+'|'+desc+'|'+extra);
+            let stored=null;try{stored=JSON.parse(localStorage.getItem('durood_custom_submit')||'null');}catch(e){}
+            if(stored&&stored.hash===hash&&stored.key)id=stored.key;
+            else{id=newItemKey(type);try{localStorage.setItem('durood_custom_submit',JSON.stringify({key:id,hash}));}catch(e){}}
+            _customSubmitKey=id;
+          }
+          const prev=currentEditTarget?currentEditTarget.item:null;
+          payload.createdAt=(prev&&prev.createdAt)||Date.now();payload.updatedAt=Date.now();
+          await adminRest('PUT',node+'/'+id,payload);
         }
-        closeCustomItemModal();
-        popupMsg('✅ ماشاءاللہ! نیا اضافہ کامیابی سے لائیو ہو گیا ہے۔');
-      } catch (e) {
-        popupMsg(e && e.code === 'app/timeout' ? SLOW_NET_MSG : 'محفوظ کرنے میں مسئلہ آیا: ' + e.message);
-      } finally { setBtnLoading('saveCustomItemBtn', false); }
+        try{localStorage.removeItem('durood_custom_submit');}catch(e){}_customSubmitKey=null;
+        closeCustomItemModal();currentEditTarget=null;refreshOpenContent();
+        if(typeof loadRestData==='function')loadRestData();
+        if(type==='durood')renderLibrary();else if(type==='azkar')renderAzkar();else if(type==='dua')renderDuas();else if(type==='kalima')renderKalimas();else renderHadiths();
+        popupMsg('✅ محفوظ ہو گیا اور لائیو ہے۔');
+      }catch(e){popupMsg(urduErr(e,'محفوظ کرنے میں مسئلہ آیا۔'));}
+      finally{setBtnLoading('saveCustomItemBtn',false);}
     }
-    async function deleteCustomItem(node, id) {
-      if (!db || !isAdminUser || !(await popupAsk('کیا آپ واقعی اسے ڈیلیٹ کرنا چاہتے ہیں؟'))) return;
-      await db.ref(node + '/' + id).remove();
+    const _busyKeys={};
+    async function deleteCustomItem(node,id){
+      const _bk='del-'+node+'-'+id; if(_busyKeys[_bk])return; _busyKeys[_bk]=1;
+      try{ return await deleteCustomItemInner(node,id); } finally { delete _busyKeys[_bk]; }
+    }
+    async function deleteCustomItemInner(node,id){
+      if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}
+      if(!(await popupAsk('کیا آپ واقعی اسے ڈیلیٹ کرنا چاہتے ہیں؟')))return;
+      try{await adminRest('DELETE',node+'/'+id);
+        if(node==='custom_durood'){customDuroodList=customDuroodList.filter(x=>x._id!==id);cacheSave('durood_cache_custom_durood',customDuroodList);renderLibrary();}
+        else if(node==='custom_azkar'){customAzkarList=customAzkarList.filter(x=>x._id!==id);cacheSave('durood_cache_custom_azkar',customAzkarList);renderAzkar();}
+        else if(node==='custom_duas'){customDuaList=customDuaList.filter(x=>x._id!==id);cacheSave('durood_cache_custom_duas',customDuaList);renderDuas();}
+        else if(node==='customHadiths'){customHadithList=customHadithList.filter(x=>x._id!==id);cacheSave('durood_cache_custom_hadiths',customHadithList);renderHadiths();}
+        popupMsg('✅ ڈیلیٹ ہو گیا۔');
+      }catch(e){popupMsg(urduErr(e,'ڈیلیٹ نہیں ہوا۔'));}
     }
 
     // Admin Controls: Notice Ticker (24h) & Custom Ayat
     async function publishAdminNotice() {
-      if (!db || !isAdminUser) return;
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
       const text = document.getElementById('adminNoticeInput').value.trim();
       if (!text) { popupMsg('پہلے نوٹس کا پیغام لکھیں۔'); return; }
       if (!setBtnLoading('adminNoticeBtn', true)) return;
       try {
         const now = Date.now();
-        await withTimeout(db.ref('adminNotice').set({
-          text: text, createdAt: now, expiresAt: now + (24 * 60 * 60 * 1000)
-        }), 25000);
+        await adminRest('PUT','adminNotice',{text:text,createdAt:now,expiresAt:now+(24*60*60*1000)});
         document.getElementById('adminNoticeInput').value = '';
         popupMsg('✅ نوٹس لائیو ہو گیا ہے! 24 گھنٹے بعد خود بخود ختم ہو جائے گا۔');
-      } catch (e) { popupMsg(e && e.code === 'app/timeout' ? SLOW_NET_MSG : 'نوٹس لائیو کرنے میں مسئلہ آیا، دوبارہ کوشش کریں۔'); }
+      } catch (e) { popupMsg(urduErr(e,'نوٹس لائیو کرنے میں مسئلہ آیا۔')); }
       finally { setBtnLoading('adminNoticeBtn', false); }
     }
-    async function clearAdminNotice() {
-      if (!db || !isAdminUser) return;
-      await db.ref('adminNotice').remove();
-      popupMsg('نوٹس بند کر دیا گیا ہے۔');
-    }
+    async function clearAdminNotice(){if(_busyKeys.clearNotice)return;_busyKeys.clearNotice=1;try{await clearAdminNoticeInner();}finally{delete _busyKeys.clearNotice;}}
+    async function clearAdminNoticeInner(){if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}try{await adminRest('DELETE','adminNotice');popupMsg('نوٹس بند کر دیا گیا ہے۔');}catch(e){popupMsg(urduErr(e,'نوٹس بند نہیں ہوا۔'));}}
     async function publishCustomAyat() {
-      if (!db || !isAdminUser) return;
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
       const arabic = document.getElementById('customAyatAr').value.trim();
       const urdu = document.getElementById('customAyatUr').value.trim();
       const ref = document.getElementById('customAyatRef').value.trim();
       if (!arabic) { popupMsg('عربی آیت لکھنا ضروری ہے۔'); return; }
       if (!setBtnLoading('customAyatBtn', true)) return;
       try {
-        await withTimeout(db.ref('customAyat').set({ arabic, urdu, ref, updatedAt: Date.now() }), 25000);
+        await adminRest('PUT','customAyat',{arabic,urdu,ref,updatedAt:Date.now()});
         popupMsg('✅ آپ کی کسٹم آیت تمام صارفین کے لیے لائیو ہو گئی ہے!');
-      } catch (e) { popupMsg(e && e.code === 'app/timeout' ? SLOW_NET_MSG : 'آیت لائیو کرنے میں مسئلہ آیا، دوبارہ کوشش کریں۔'); }
+      } catch (e) { popupMsg(urduErr(e,'آیت لائیو کرنے میں مسئلہ آیا۔')); }
       finally { setBtnLoading('customAyatBtn', false); }
     }
-    async function clearCustomAyat() {
-      if (!db || !isAdminUser) return;
-      await db.ref('customAyat').remove();
-      popupMsg('واپس آٹو (روزانہ کی) آیت فعال کر دی گئی ہے۔');
-    }
+    async function clearCustomAyat(){if(_busyKeys.clearAyat)return;_busyKeys.clearAyat=1;try{await clearCustomAyatInner();}finally{delete _busyKeys.clearAyat;}}
+    async function clearCustomAyatInner(){if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}try{await adminRest('DELETE','customAyat');popupMsg('واپس آٹو (روزانہ کی) آیت فعال کر دی گئی ہے۔');}catch(e){popupMsg(urduErr(e,'آیت بند نہیں ہوئی۔'));}}
 
     // Naat Submission & Admin Approval
-    function openNaatSection() {
-      if (listening) toggleMic();
-      switchView('naatView');
-    }
+    function openNaatSection() { if(listening)toggleMic(); switchView('naatView'); if(isAdminUser)loadPendingNaats(); if(typeof loadRestData==='function')loadRestData(); }
     function openNaatSubmitModal() {
+      _naatEditId=null; document.getElementById('submitNaatBtn').textContent='ارسال کریں (Submit for Approval)';
       document.getElementById('naatTitleInput').value = '';
       document.getElementById('naatAuthorInput').value = '';
       document.getElementById('naatLyricsInput').value = '';
       document.getElementById('naatModalBg').style.display = 'flex';
     }
     function closeNaatSubmitModal() { document.getElementById('naatModalBg').style.display = 'none'; }
-    async function submitNaat() {
-      if (!db || !navigator.onLine) { popupMsg('انٹرنیٹ کنکشن درکار ہے۔'); return; }
-      const title = document.getElementById('naatTitleInput').value.trim();
-      const author = document.getElementById('naatAuthorInput').value.trim();
-      const lyrics = document.getElementById('naatLyricsInput').value.trim();
-      if (!title || !lyrics) { popupMsg('براہ کرم نعت کا عنوان اور اشعار ضرور لکھیں۔'); return; }
-      if (!setBtnLoading('submitNaatBtn', true)) return;
-      try {
-        await withTimeout(db.ref('naats_pending').push({ title, author, lyrics, submittedAt: Date.now() }), 25000);
-        closeNaatSubmitModal();
-        popupMsg('جزاک اللہ! آپ کی نعت بھیج دی گئی ہے، ایڈمن کی منظوری (Approval) کے بعد سب کو نظر آئے گی۔');
-      } catch (e) {
-        popupMsg(e && e.code === 'app/timeout' ? SLOW_NET_MSG : 'نعت بھیجنے میں مسئلہ آیا، دوبارہ کوشش کریں۔');
-      } finally { setBtnLoading('submitNaatBtn', false); }
+    let _naatSubmitKey=null, _naatEditId=null;
+    async function submitNaat(){
+      if(!navigator.onLine){popupMsg('انٹرنیٹ کنکشن درکار ہے۔');return;}
+      const title=document.getElementById('naatTitleInput').value.trim();
+      const author=document.getElementById('naatAuthorInput').value.trim();
+      const lyrics=document.getElementById('naatLyricsInput').value; // joon ka toon: start/end blank lines bhi mehfooz
+      if(!title||!lyrics.trim()){popupMsg('براہ کرم نعت کا عنوان اور اشعار ضرور لکھیں۔');return;}
+      if(lyrics.length>20000){popupMsg('نعت بہت لمبی ہے، براہ کرم مختصر کر کے بھیجیں۔');return;}
+      if(!setBtnLoading('submitNaatBtn',true))return;
+      try{
+        if(_naatEditId){
+          if(!isAdminUser)throw new Error('ایڈمن لاگ اِن ضروری ہے۔');
+          const old=approvedNaatList.find(n=>n.id===_naatEditId)||{};
+          await adminRest('PUT','naats_approved/'+_naatEditId,{title,author,lyrics,approvedAt:old.approvedAt||Date.now(),updatedAt:Date.now()});
+          _naatEditId=null;closeNaatSubmitModal();if(typeof loadRestData==='function')loadRestData();popupMsg('✅ نعت ایڈٹ ہو گئی اور لائیو ہے۔');
+        }else{
+          const _nh=sha256Hex(title+'|'+author+'|'+lyrics);
+          let _stored=null;try{_stored=JSON.parse(localStorage.getItem('durood_naat_submit')||'null');}catch(e){}
+          if(_stored&&_stored.hash===_nh&&_stored.key)_naatSubmitKey=_stored.key;
+          else{_naatSubmitKey=newItemKey('naat');try{localStorage.setItem('durood_naat_submit',JSON.stringify({key:_naatSubmitKey,hash:_nh}));}catch(e){}}
+          const payload={title,author,lyrics,submittedAt:Date.now(),userId:(currentUser&&currentUser.uid)||guestId||'',userName:(currentUser&&currentUser.displayName)||''};
+          let r;
+          if(currentUser&&(currentUser.idToken||currentUser.refreshToken))r=await restDbAuth('PUT','naats_pending/'+_naatSubmitKey,payload,currentUser);
+          else r=await restDb('PUT','naats_pending/'+_naatSubmitKey,payload);
+          if(r.status<200||r.status>=300)throw new Error('نعت نہیں بھیجی جا سکی (جواب '+r.status+')۔ دوبارہ کوشش کریں۔');
+          _naatSubmitKey=null;try{localStorage.removeItem('durood_naat_submit');}catch(e){}closeNaatSubmitModal();popupMsg('جزاک اللہ! آپ کی نعت بھیج دی گئی ہے، ایڈمن کی منظوری کے بعد سب کو نظر آئے گی۔');
+          if(isAdminUser)loadPendingNaats();
+        }
+      }catch(e){popupMsg(urduErr(e,'نعت بھیجنے میں مسئلہ آیا۔'));}
+      finally{setBtnLoading('submitNaatBtn',false);}
     }
-    function loadPendingNaats() {
-      if (!db) return;
-      db.ref('naats_pending').on('value', (snap) => {
-        const countPending = snap.numChildren();
-        const badge = document.getElementById('menuPendingBadge');
-        const statPend = document.getElementById('statPendingNaats');
-        if (statPend) statPend.textContent = countPending;
-        if (badge) {
-          badge.textContent = countPending;
-          badge.style.display = countPending > 0 ? 'inline-block' : 'none';
-        }
-        const notice = document.getElementById('adminPendingNotice');
-        if (notice) {
-          const show = isAdminUser && countPending > 0;
-          notice.style.display = show ? 'block' : 'none';
-          if (show) notice.textContent = '🔔 ' + countPending + ' نعتیں منظوری کے انتظار میں ہیں — دیکھنے کے لیے دبائیں';
-        }
-
-        const list = [];
-        snap.forEach((child) => { list.push({ id: child.key, ...child.val() }); });
-
-        const html = !list.length
-          ? '<div style="text-align:center; font-size:12px; color:#fecaca;">اس وقت کوئی نعت منظوری کی منتظر نہیں ہے۔</div>'
-          : list.map((n) => `
-              <div class="lib-card" style="padding:9px;">
-                <div style="font-weight:800; color:#0b3b2e; text-align:center;">${escapeHtml(n.title)}</div>
-                ${n.author ? `<div class="card-ref">از: ${escapeHtml(n.author)}</div>` : ''}
-                <div class="naat-lyrics" style="font-size:13px;">${escapeHtml(n.lyrics)}</div>
-                <div style="display:flex; justify-content:center; gap:8px; margin-top:8px;">
-                  <button class="btn-approve" onclick="approveNaat('${escJs(n.id)}')">✅ Approve</button>
-                  <button class="btn-reject" onclick="rejectNaat('${escJs(n.id)}')">❌ Delete</button>
-                </div>
-              </div>
-            `).join('');
-
-        const box1 = document.getElementById('pendingNaatList');
-        const box2 = document.getElementById('adminPanelPendingList');
-        if (box1) box1.innerHTML = html;
-        if (box2) box2.innerHTML = html;
+    async function loadPendingNaats(){
+      if(!isAdminUser||_pendingBusy)return;_pendingBusy=true;
+      try{
+        const r=await adminRest('GET','naats_pending');
+        const data=(r.data&&typeof r.data==='object')?r.data:{};
+        const list=Object.keys(data).map(id=>({id,...data[id]})).sort((a,b)=>(Number(a.submittedAt)||0)-(Number(b.submittedAt)||0));
+        const countPending=list.length;
+        const badge=document.getElementById('menuPendingBadge');const statPend=document.getElementById('statPendingNaats');
+        if(statPend)statPend.textContent=countPending;
+        if(badge){badge.textContent=countPending;badge.style.display=countPending>0?'inline-block':'none';}
+        const notice=document.getElementById('adminPendingNotice');
+        if(notice){const show=isAdminUser&&countPending>0;notice.style.display=show?'block':'none';if(show)notice.textContent='🔔 '+countPending+' نعتیں منظوری کے انتظار میں ہیں — دیکھنے کے لیے دبائیں';}
+        const htmlFor=(pfx)=>!list.length?'<div style="text-align:center;font-size:12px;color:#fecaca;">اس وقت کوئی نعت منظوری کی منتظر نہیں ہے۔</div>'
+          :list.map(n=>'<div class="lib-card" style="padding:9px;"><div style="font-weight:800;color:#0b3b2e;text-align:center;">'+escapeHtml(n.title)+'</div>'+(n.author?'<div class="card-ref">از: '+escapeHtml(n.author)+'</div>':'')+'<div class="naat-lyrics" style="font-size:13px;">'+escapeHtml(n.lyrics)+'</div><div style="display:flex;justify-content:center;gap:8px;margin-top:8px;"><button class="btn-approve" data-pending-act="approve" data-pending-id="'+escJs(n.id)+'" onclick="approveNaat(\''+escJs(n.id)+'\')">✅ منظور کریں</button><button class="btn-reject" data-pending-act="reject" data-pending-id="'+escJs(n.id)+'" onclick="rejectNaat(\''+escJs(n.id)+'\')">❌ ڈیلیٹ</button></div></div>').join('');
+        const box1=document.getElementById('pendingNaatList');const box2=document.getElementById('adminPanelPendingList');
+        if(box1)box1.innerHTML=htmlFor('a');if(box2)box2.innerHTML=htmlFor('b');
+      }catch(e){
+        const msg='<div style="text-align:center;font-size:12px;color:#fecaca;">پینڈنگ نعتیں لوڈ نہیں ہوئیں: '+escapeHtml(urduErr(e,'مسئلہ آیا۔'))+'</div>';
+        const box1=document.getElementById('pendingNaatList');const box2=document.getElementById('adminPanelPendingList');
+        if(box1)box1.innerHTML=msg;if(box2)box2.innerHTML=msg;
+      }finally{_pendingBusy=false;}
+    }
+    const _pendingActionBusy={};
+    function setPendingBtnsLoading(id,loading){
+      document.querySelectorAll('[data-pending-id]').forEach(b=>{
+        if(b.getAttribute('data-pending-id')!==id)return;
+        b.disabled=loading; b.style.opacity=loading?'0.65':''; b.style.pointerEvents=loading?'none':'';
+        if(loading){ if(!b.dataset.origText)b.dataset.origText=b.textContent; b.textContent='براہ کرم انتظار کریں…'; }
+        else if(b.dataset.origText){ b.textContent=b.dataset.origText; }
       });
     }
-    async function approveNaat(id) {
-      if (!db || !isAdminUser) return;
-      const snap = await db.ref('naats_pending/' + id).once('value');
-      const data = snap.val();
-      if (!data) return;
-      await db.ref('naats_approved').push({
-        title: data.title, author: data.author || '', lyrics: data.lyrics, approvedAt: Date.now()
-      });
-      await db.ref('naats_pending/' + id).remove();
+    async function approveNaat(id){
+      if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}
+      if(_pendingActionBusy[id])return; _pendingActionBusy[id]=1; setPendingBtnsLoading(id,true);
+      try{
+        const r=await adminRest('GET','naats_pending/'+id);const data=r.data;
+        if(!data||typeof data!=='object'){popupMsg('یہ نعت پینڈنگ میں نہیں ملی۔');loadPendingNaats();return;}
+        await adminRest('PUT','naats_approved/'+id,{title:data.title||'',author:data.author||'',lyrics:data.lyrics||'',approvedAt:Date.now()});
+        await adminRest('DELETE','naats_pending/'+id);
+        popupMsg('✅ نعت منظور ہو گئی اور لائیو ہے۔');loadPendingNaats();if(typeof loadRestData==='function')loadRestData();
+      }catch(e){popupMsg(urduErr(e,'نعت منظور نہیں ہوئی۔'));}
+      finally{delete _pendingActionBusy[id];setPendingBtnsLoading(id,false);}
     }
-    async function rejectNaat(id) {
-      if (!db || !isAdminUser || !(await popupAsk('کیا آپ اس نعت کو ڈیلیٹ کرنا چاہتے ہیں؟'))) return;
-      await db.ref('naats_pending/' + id).remove();
+    async function rejectNaat(id){
+      if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}
+      if(_pendingActionBusy[id])return;
+      if(!(await popupAsk('کیا آپ اس نعت کو ڈیلیٹ کرنا چاہتے ہیں؟')))return;
+      if(_pendingActionBusy[id])return; _pendingActionBusy[id]=1; setPendingBtnsLoading(id,true);
+      try{await adminRest('DELETE','naats_pending/'+id);popupMsg('✅ پینڈنگ نعت ڈیلیٹ ہو گئی۔');loadPendingNaats();}
+      catch(e){popupMsg(urduErr(e,'ڈیلیٹ نہیں ہوئی۔'));}
+      finally{delete _pendingActionBusy[id];setPendingBtnsLoading(id,false);}
     }
+    function editApprovedNaat(id){const n=approvedNaatList.find(x=>x.id===id);if(!n)return;_naatEditId=id;document.getElementById('naatTitleInput').value=n.title||'';document.getElementById('naatAuthorInput').value=n.author||'';document.getElementById('naatLyricsInput').value=n.lyrics||'';document.getElementById('submitNaatBtn').textContent='ایڈٹ محفوظ کریں';document.getElementById('naatModalBg').style.display='flex';}
+    async function deleteApprovedNaat(id){if(!isAdminUser||_busyKeys['naat-'+id])return;_busyKeys['naat-'+id]=1;try{await deleteApprovedNaatInner(id);}finally{delete _busyKeys['naat-'+id];}}
+    async function deleteApprovedNaatInner(id){if(!isAdminUser)return;if(!(await popupAsk('کیا آپ واقعی یہ نعت ڈیلیٹ کرنا چاہتے ہیں؟')))return;try{await adminRest('DELETE','naats_approved/'+id);approvedNaatList=approvedNaatList.filter(n=>n.id!==id);cacheSave('durood_cache_naats',approvedNaatList);renderApprovedNaats();popupMsg('✅ نعت ڈیلیٹ ہو گئی۔');}catch(e){popupMsg(urduErr(e,'نعت ڈیلیٹ نہیں ہوئی۔'));}}
 
 
     // ===== Loading feedback for async buttons (17.3) =====
@@ -3173,6 +3422,7 @@
         applyAdminUI();
         setCloudRecordDisplay(cachedCloudCount);
         refreshAdminVerifyStatus();
+        handlePendingOwner(user);
         if (typeof loadRestData === 'function') loadRestData();
         if (typeof syncToCloud === 'function') syncToCloud(true);
       }
@@ -3327,7 +3577,7 @@
               Object.keys(objUsers).forEach((key) => { const v = objUsers[key] || {};
                 if ((eh && v.emailHash === eh) || (deviceId && v.deviceId === deviceId && (!v.emailHash || v.emailHash === eh))) existing = mergeProtectedCount([existing, v.count || 0]); });
             } catch (e2) {}
-            const startCount = mergeProtectedCount([existing, total]);
+            const startCount = mergeProtectedCount([existing, pendingOwnerOk(user.uid) ? total : 0]);
             if (startCount > total) { total = startCount; updateUI(); }
             backgroundSdkSession(email, pass);
             onAuthSuccess(user, 'ماشاءاللہ! آپ کا اکاؤنٹ بن گیا ہے۔ لاگ اِن کامیاب!');
@@ -3370,26 +3620,26 @@
       }
     }
 
-    function logoutUser() {
-      // Works immediately even if Firebase auth has not resolved / net slow.
-      userLoggedOut = true;
-      clearSession();
-      clearProfileCache();
-      cachedCloudCount = 0;
-      if (window._userCountRef) { try { window._userCountRef.off(); } catch (e) {} window._userCountRef = null; window._userCountUid = null; }
-      // Local total belongs to the signed-in person; clearing it on logout
-      // stops the next person on this phone inheriting the count. The cloud
-      // record keeps it safe and restores it on next login.
-      total = 0; count = 0; pendingSync = 0; pendingUserSync = 0; _userSyncBatch = null; persistPending();
-      saveGlobalUncertain(null); // 17.9: queue cleared, uncertain record must not affect the next person
-      try { localStorage.setItem('durood_total', '0'); localStorage.setItem('durood_count', '0'); localStorage.setItem('durood_pending_sync', '0'); } catch (e) {}
-      updateUI();
-      showLoggedOutUI();
-      const el = document.getElementById('cloudUserTotal'); if (el) el.textContent = '0';
-      if (typeof auth !== 'undefined' && auth && auth.signOut) {
-        try { const r = auth.signOut(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+    async function logoutUser(){
+      const unsent=(Number(pendingSync)||0)+(Number(pendingUserSync)||0);
+      const _logoutUid=(currentUser&&currentUser.uid)||'';
+      try{ if(_logoutUid) localStorage.setItem('durood_today_owner',JSON.stringify({uid:_logoutUid,date:todayKey,count:todayCount})); }catch(e){}
+      if(unsent>0){
+        try{syncToCloud(true);}catch(e){}
+        const ok=await popupAsk('آپ کی '+unsent.toLocaleString()+' گنتی ابھی کلاؤڈ میں نہیں گئی۔ لاگ آؤٹ کرنے سے یہ اسی فون پر محفوظ رہے گی اور دوبارہ لاگ اِن پر بھیجی جائے گی۔ لاگ آؤٹ کریں؟');
+        if(!ok)return;
+        // Preserve queues + total on device, tied to this account.
+        _pendingOwner=_logoutUid; persistPending();
+        persistPending();
       }
-      popupMsg('آپ لاگ آؤٹ ہو گئے ہیں۔ آپ کی گنتی کلاؤڈ میں محفوظ ہے، دوبارہ لاگ اِن کرنے پر واپس آ جائے گی۔');
+      userLoggedOut=true;clearSession();clearProfileCache();cachedCloudCount=0;
+      if(window._userCountRef){try{window._userCountRef.off();}catch(e){}window._userCountRef=null;window._userCountUid=null;}
+      if(unsent<=0){total=0;count=0;pendingSync=0;pendingUserSync=0;_userSyncBatch=null;persistPending();saveGlobalUncertain(null);try{localStorage.setItem('durood_total','0');localStorage.setItem('durood_count','0');localStorage.setItem('durood_pending_sync','0');}catch(e){}}
+      todayCount=0;try{localStorage.setItem('durood_today_'+todayKey,'0');}catch(e){}
+      updateUI();showLoggedOutUI();
+      const el=document.getElementById('cloudUserTotal');if(el)el.textContent='0';
+      if(typeof auth!=='undefined'&&auth&&auth.signOut){try{const r=auth.signOut();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+      popupMsg(unsent>0?'آپ لاگ آؤٹ ہو گئے ہیں۔ غیر بھیجی گنتی اسی فون پر محفوظ ہے، دوبارہ لاگ اِن کرنے پر بھیجی جائے گی۔':'آپ لاگ آؤٹ ہو گئے ہیں۔ آپ کی گنتی کلاؤڈ میں محفوظ ہے، دوبارہ لاگ اِن کرنے پر واپس آ جائے گی۔');
     }
     function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
     function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
@@ -3400,6 +3650,12 @@
       });
     }
 
+    function openHadithSection(){if(listening)toggleMic();renderHadiths();switchView('hadithView');}
+    function renderHadiths(){const box=document.getElementById('hadithList');if(!box)return;
+      const _hs=document.getElementById('hadithSearchInput');const q=_hs?_hs.value.trim():'';
+      const list=q?customHadithList.filter(h=>(h.title||'').includes(q)||(h.arabic||'').includes(q)||(h.urdu||h.desc||'').includes(q)||(h.ref||'').includes(q)):customHadithList;
+      if(!list.length){box.innerHTML='<div style="text-align:center;padding:18px;font-size:13px;color:#b5cfc8;">'+(q?'کوئی حدیث نہیں ملی۔':'ابھی کوئی حدیث شامل نہیں کی گئی۔')+'</div>';return;}
+      box.innerHTML=list.map((h,i)=>'<div class="lib-card"><div class="lib-card-head"><div class="num-circle">'+(i+1)+'</div><div class="card-title">'+escapeHtml(h.title||'حدیث')+'</div></div><div class="arabic-preview">'+escapeHtml(h.arabic||'')+'</div>'+((h.urdu||h.desc)?'<div class="card-desc">'+escapeHtml(h.urdu||h.desc)+'</div>':'')+(h.ref?'<div class="card-ref">حوالہ: '+escapeHtml(h.ref)+'</div>':'')+(isAdminUser?'<div style="text-align:center;display:flex;justify-content:center;gap:8px;"><button class="admin-edit-btn" onclick="editCustomItem(\'hadith\',\''+escJs(h._id)+'\')">✏️ ایڈٹ</button><button class="admin-del-btn" onclick="deleteCustomItem(\'customHadiths\',\''+escJs(h._id)+'\')">🗑️ ڈیلیٹ</button></div>':'')+'</div>').join('');}
     // ==========================================
     // 6 KALIMAS, IMAN, AYATUL KURSI & DUA-E-QUNOOT
     // ==========================================
@@ -3416,19 +3672,26 @@
       { title: "دعائے قنوت", arabic: "اَللّٰهُمَّ إِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِيْ عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَّفْجُرُكَ۔ اَللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَإِلَيْكَ نَسْعٰى وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ۔", urdu: "اے اللہ! بے شک ہم تجھ سے مدد مانگتے ہیں، اور تجھ سے بخشش طلب کرتے ہیں، اور تجھ پر ایمان لاتے ہیں، اور تجھ پر بھروسا کرتے ہیں، اور تیری بہترین تعریف کرتے ہیں، اور تیرا شکر ادا کرتے ہیں اور تیری ناشکری نہیں کرتے۔ اور ہم الگ کرتے ہیں اور چھوڑ دیتے ہیں اس شخص کو جو تیری نافرمانی کرے۔ اے اللہ! ہم تیری ہی عبادت کرتے ہیں، اور تیرے ہی لیے نماز پڑھتے اور سجدہ کرتے ہیں، اور تیری ہی طرف دوڑتے اور حاضر ہوتے ہیں۔ اور تیری رحمت کے امیدوار ہیں اور تیرے عذاب سے ڈرتے ہیں، بے شک تیرا عذاب کافروں کو پہنچنے والا ہے۔" }
     ];
 
-    function openKalimaSection() {
-      if (listening) toggleMic();
+    function renderKalimas() {
       const listEl = document.getElementById('kalimaList');
-      listEl.innerHTML = kalimaData.map((k, i) => `
+      if (!listEl) return;
+      listEl.innerHTML = kalimaData.map((base, i) => {
+        const k = applyOverride('kalima', i, base);
+        return `
         <div class="lib-card">
           <div class="lib-card-head">
             <div class="num-circle">${i + 1}</div>
-            <div class="card-title">${k.title}</div>
+            <div class="card-title">${escapeHtml(k.title)}</div>
           </div>
-          <div class="arabic-preview">${k.arabic}</div>
-          <div class="card-desc">${k.urdu}</div>
-        </div>
-      `).join('');
+          <div class="arabic-preview">${escapeHtml(k.arabic)}</div>
+          <div class="card-desc">${escapeHtml(k.urdu)}</div>
+          ${isAdminUser ? `<div style="text-align:center;"><button class="admin-edit-btn" onclick="editBuiltinItem('kalima',${i})">✏️ ایڈٹ</button></div>` : ''}
+        </div>`;
+      }).join('');
+    }
+    function openKalimaSection() {
+      if (listening) toggleMic();
+      renderKalimas();
       switchView('kalimaView');
     }
 
@@ -3473,7 +3736,7 @@
       listEl.innerHTML = '';
 
       const combined = [
-        ...masnoonAzkar.map((item, i) => ({ ...item, _storageKey: 'azkar_v15_item_' + i, _isCustom: false })),
+        ...masnoonAzkar.map((item, i) => ({ ...applyOverride('azkar',i,item), _builtinIdx:i, _storageKey: 'azkar_v15_item_' + i, _isCustom: false })),
         ...customAzkarList.map((item) => ({ ...item, _storageKey: 'azkar_custom_' + item._id, _isCustom: true }))
       ];
 
@@ -3492,7 +3755,8 @@
           ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ''}
           <div class="card-actions">
             ${item.fazilat ? `<button class="fazilat-btn" onclick="toggleAzkarFazilat(${idx})">✨ فضیلت</button>` : '<span></span>'}
-            <button class="read-tasbeeh-btn" onclick="openAzkarReader('${item._storageKey}', ${idx})">📿 تسبیح پڑھیں</button>
+            <button class="read-tasbeeh-btn" onclick="openAzkarReader('${escJs(item._storageKey)}', ${idx})">📿 تسبیح پڑھیں</button>
+            ${isAdminUser?`<button class="admin-edit-btn" onclick="${item._isCustom?`editCustomItem('azkar','${escJs(item._id)}')`:`editBuiltinItem('azkar',${item._builtinIdx})`}">✏️ ایڈٹ</button>`:''}
           </div>
           ${item.fazilat ? `<div class="fazilat-box" id="azfaz-${idx}">${escapeHtml(item.fazilat)}</div>` : ''}
           ${(item._isCustom && isAdminUser) ? `<div style="text-align:center;"><button class="admin-del-btn" onclick="deleteCustomItem('custom_azkar', '${escJs(item._id)}')">🗑️ ڈیلیٹ</button></div>` : ''}
@@ -3506,9 +3770,9 @@
       if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
     }
 
-    function openAzkarReader(storageKey, displayIdx) {
+    function openAzkarReader(storageKey, displayIdx, noNav) {
       const combined = [
-        ...masnoonAzkar.map((item, i) => ({ ...item, _storageKey: 'azkar_v15_item_' + i })),
+        ...masnoonAzkar.map((item, i) => ({ ...applyOverride('azkar',i,item), _storageKey: 'azkar_v15_item_' + i })),
         ...customAzkarList.map((item) => ({ ...item, _storageKey: 'azkar_custom_' + item._id }))
       ];
       const item = combined.find(x => x._storageKey === storageKey) || combined[displayIdx];
@@ -3520,7 +3784,7 @@
       document.getElementById('azkarReaderArabic').textContent = item.arabic || '';
       document.getElementById('azkarReaderUrdu').textContent = [item.desc, item.fazilat].filter(Boolean).join(' — ');
       document.getElementById('azkarLibCount').textContent = currentAzkarCount;
-      switchView('azkarReaderView');
+      if (!noNav) switchView('azkarReaderView');
     }
 
     function incrementAzkar() {
@@ -3577,7 +3841,7 @@
       listEl.innerHTML = '';
 
       const combined = [
-        ...masnoonDuas.map(d => ({ ...d, _isCustom: false })),
+        ...masnoonDuas.map((d,i) => ({ ...applyOverride('dua',i,d), _builtinIdx:i, _isCustom: false })),
         ...customDuaList.map(d => ({ ...d, _isCustom: true }))
       ];
 
@@ -3593,7 +3857,7 @@
           <div class="arabic-preview">${escapeHtml(d.arabic)}</div>
           ${d.urdu ? `<div class="card-desc">${escapeHtml(d.urdu)}</div>` : ''}
           ${d.ref ? `<div class="card-ref">حوالہ: ${escapeHtml(d.ref)}</div>` : ''}
-          ${(d._isCustom && isAdminUser) ? `<div style="text-align:center;"><button class="admin-del-btn" onclick="deleteCustomItem('custom_duas', '${escJs(d._id)}')">🗑️ ڈیلیٹ</button></div>` : ''}
+          ${isAdminUser?`<div style="text-align:center;display:flex;justify-content:center;gap:8px;"><button class="admin-edit-btn" onclick="${d._isCustom?`editCustomItem('dua','${escJs(d._id)}')`:`editBuiltinItem('dua',${d._builtinIdx})`}">✏️ ایڈٹ</button>${d._isCustom?`<button class="admin-del-btn" onclick="deleteCustomItem('custom_duas','${escJs(d._id)}')">🗑️ ڈیلیٹ</button>`:''}</div>`:''}
         `;
         listEl.appendChild(card);
       });
@@ -3632,13 +3896,34 @@
     let currentDuroodKey = '';
     let currentLibCount = 0;
 
+    // 18.0 step-by-step back: remember every step (menu counts as a step).
+    let _viewStack = [];
+    let _backNav = false;
+    let _menuJustClosed = false;
+    function currentViewId(){const a=document.querySelector('.view.active');return a?a.id:'mainView';}
     function switchView(viewId) {
+      const cur=currentViewId();
+      if (!_backNav && cur!==viewId && !_menuJustClosed) _viewStack.push(cur);
+      _menuJustClosed=false;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
       window.scrollTo(0, 0);
     }
+    function goBackView(){
+      // Pop one step: previous view, or reopen menu if that was the step.
+      while(_viewStack.length){
+        const prev=_viewStack.pop();
+        if(prev==='__menu'){ _backNav=true; switchView('mainView'); _backNav=false; toggleSideMenu(true,true); updateUI(); return true; }
+        if(prev===currentViewId()) continue;
+        _backNav=true; switchView(prev); _backNav=false;
+        if(prev==='mainView')updateUI();
+        return true;
+      }
+      if(currentViewId()!=='mainView'){_backNav=true;switchView('mainView');_backNav=false;updateUI();return true;}
+      return false;
+    }
 
-    function showMain() { switchView('mainView'); updateUI(); }
+    function showMain() { _viewStack=[]; _backNav=true; switchView('mainView'); _backNav=false; updateUI(); }
     function openLibrary() { if (listening) toggleMic(); renderLibrary(); switchView('libraryView'); }
 
     function renderLibrary() {
@@ -3647,7 +3932,7 @@
       listEl.innerHTML = '';
 
       const combined = [
-        ...duroodLibrary.map((item, i) => ({ ...item, _storageKey: 'durood_item_' + i, _isCustom: false })),
+        ...duroodLibrary.map((item, i) => ({ ...applyOverride('durood',i,item), _builtinIdx:i, _storageKey: 'durood_item_' + i, _isCustom: false })),
         ...customDuroodList.map((item) => ({ ...item, _storageKey: 'durood_custom_' + item._id, _isCustom: true }))
       ];
 
@@ -3670,6 +3955,7 @@
           <div class="card-actions">
             ${item.fazilat ? `<button class="fazilat-btn" onclick="toggleFazilat(${idx})">✨ فضیلت</button>` : '<span></span>'}
             <button class="read-tasbeeh-btn" onclick="openReader('${escJs(item._storageKey)}', ${idx})">📿 تسبیح پڑھیں</button>
+            ${isAdminUser?`<button class="admin-edit-btn" onclick="${item._isCustom?`editCustomItem('durood','${escJs(item._id)}')`:`editBuiltinItem('durood',${item._builtinIdx})`}">✏️ ایڈٹ</button>`:''}
           </div>
           ${item.fazilat ? `<div class="fazilat-box" id="faz-${idx}">${escapeHtml(item.fazilat)}</div>` : ''}
           ${(item._isCustom && isAdminUser) ? `<div style="text-align:center;"><button class="admin-del-btn" onclick="deleteCustomItem('custom_durood', '${escJs(item._id)}')">🗑️ ڈیلیٹ</button></div>` : ''}
@@ -3683,9 +3969,9 @@
       if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
     }
 
-    function openReader(storageKey, displayIdx) {
+    function openReader(storageKey, displayIdx, noNav) {
       const combined = [
-        ...duroodLibrary.map((item, i) => ({ ...item, _storageKey: 'durood_item_' + i })),
+        ...duroodLibrary.map((item, i) => ({ ...applyOverride('durood',i,item), _storageKey: 'durood_item_' + i })),
         ...customDuroodList.map((item) => ({ ...item, _storageKey: 'durood_custom_' + item._id }))
       ];
       const item = combined.find(x => x._storageKey === storageKey) || combined[displayIdx];
@@ -3696,7 +3982,7 @@
       document.getElementById('readerTitle').textContent = item.title || 'درودِ پاک';
       document.getElementById('readerArabic').textContent = item.arabic || '';
       document.getElementById('libCount').textContent = currentLibCount;
-      switchView('readerView');
+      if (!noNav) switchView('readerView');
     }
 
     function incrementLibrary() {
@@ -3718,7 +4004,7 @@
 
     function duroodSwipeDots(){const el=document.getElementById('duroodSwiper');const i=Math.round(el.scrollLeft/el.clientWidth);document.getElementById('duroodDots').textContent=(i===0?'● ○':'○ ●');}
     function openDuroodPicker(){const list=document.getElementById('duroodPickerList');list.innerHTML='';
-      const items=[{title:'اصل درود',arabic:'صَلَّى اللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ'},...duroodLibrary,...customDuroodList];
+      const items=[{title:'اصل درود',arabic:'صَلَّى اللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ'},...duroodLibrary.map((it,i)=>applyOverride('durood',i,it)),...customDuroodList];
       items.forEach(it=>{const b=document.createElement('button');b.className='btn-secondary';b.style.textAlign='center';
         b.textContent=(it.title||'درودِ پاک');b.onclick=()=>selectCenterDurood(it);list.appendChild(b);});
       document.getElementById('duroodPickerBg').style.display='flex';}
@@ -3750,11 +4036,7 @@
         if (noor && noor.classList.contains('show')) {
           noor.classList.remove('show'); return true;
         }
-        const active = document.querySelector('.view.active');
-        const id = active ? active.id : 'mainView';
-        if (id === 'readerView') { openLibrary(); return true; }
-        if (id === 'azkarReaderView') { openAzkarSection(); return true; }
-        if (id !== 'mainView') { showMain(); return true; }
+        if (goBackView()) return true;
       } catch (e) {}
       return false;
     };
@@ -3875,7 +4157,7 @@
     setInterval(() => {
       if (!navigator.onLine) return;
       loadRestData();
-      if (pendingSync > 0 || pendingUserSync > 0) syncToCloud(true);
+      if (pendingSync > 0 || pendingUserSync > 0) syncToCloud(false);
     }, 60000);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && navigator.onLine) loadRestData();
