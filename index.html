@@ -316,6 +316,40 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     0 4px 0 #8a6d12,0 8px 0 #5c4707,0 13px 0 #02130c,
     0 20px 0 rgba(0,0,0,.4),0 34px 48px rgba(0,0,0,.6),
     0 0 44px rgba(232,200,90,.45)}
+
+/* ===== Navigation + clickable lists + naat reader ===== */
+section{scroll-margin-top:8px}
+#app{min-height:96svh}
+#qibla,#blog,#about,#contact{scroll-margin-top:8px}
+ul.articles li{padding:0}
+ul.articles a{flex:1;display:block;padding:12px 6px 14px;min-height:60px}
+ul.articles a .open-hint{display:block;color:var(--gold2);font-size:16px;font-weight:700;line-height:1.9}
+.feat{list-style:none;margin:14px 0 4px;padding:0}
+.feat li{padding:8px 4px;border-bottom:1px dashed rgba(201,162,39,.35);font-size:20px;font-weight:600}
+.feat li:last-child{border-bottom:none}
+.feat b{color:var(--gold3)}
+.naat-search{width:100%;max-width:560px;margin:6px auto 18px;display:block;
+  font-family:inherit;font-size:21px;font-weight:700;line-height:1.9;color:#1c1603;text-align:center;
+  background:linear-gradient(180deg,#fff8dc,var(--gold3) 55%,var(--gold2));
+  border:2px solid var(--gold);border-radius:14px;padding:6px 14px 12px;min-height:56px}
+details.naat{margin:12px 0;border:1.5px solid rgba(232,200,90,.75);border-radius:15px;
+  background:linear-gradient(165deg,#145c3e,#0a3a28 55%,#05261a);
+  box-shadow:inset 0 2px 0 rgba(255,248,220,.65),inset 0 -10px 16px rgba(0,0,0,.38),
+    0 3px 0 #5c4707,0 6px 0 #02130c,0 13px 20px rgba(0,0,0,.5);overflow:hidden}
+details.naat summary{cursor:pointer;list-style:none;padding:12px 18px 16px;min-height:60px;
+  font-size:22px;font-weight:700;color:#fff;line-height:2}
+details.naat summary::-webkit-details-marker{display:none}
+details.naat summary .poet{display:block;color:var(--gold2);font-size:17px;font-weight:600;line-height:1.9}
+details.naat summary .tap-hint{float:left;color:var(--gold3);font-size:16px;font-weight:700}
+details.naat[open] summary{background:rgba(201,162,39,.16)}
+.naat-body{padding:8px 18px 20px;border-top:1px dashed rgba(201,162,39,.45);
+  text-align:center;font-size:21px;line-height:2.35;font-weight:600}
+.naat-body p{margin:10px 0;overflow-wrap:break-word;max-width:100%}
+@media(max-width:560px){.naat-body{font-size:19px;padding:8px 10px 18px}details.naat summary{font-size:20px;padding:12px 12px 16px}}
+.naat-body .poet-line{color:var(--gold2);font-size:18px}
+#naat .card,#blog .card,#about .card{transform:none}
+#naatEmpty{display:none;text-align:center;color:var(--gold3);font-weight:700}
+.about-text p{font-size:20px;margin:12px 0}
 </style>
 </head>
 <body>
@@ -338,6 +372,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       <a href="#qibla" dir="ltr">Qibla</a>
       <a href="#blog" dir="ltr">Blog</a>
       <a href="#naat" dir="ltr">Naat</a>
+      <a href="#about" dir="ltr">About</a>
       <a href="#contact" dir="ltr">Contact</a>
     </nav>
   </header>
@@ -350,6 +385,13 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     </div>
     <div class="card">
       <p class="center"><span class="badge" id="appVersion">موجودہ ورژن 18.0</span></p>
+      <p>تسبیحِ درودِ پاک ایپ میں درود شریف کی گنتی آسان انداز میں کی جا سکتی ہے اور تمام پڑھنے والوں کی گنتی اجتماعی مجموعے میں شامل ہوتی ہے۔</p>
+      <ul class="feat">
+        <li><b>درود شریف کی تسبیح</b> — روزانہ کی گنتی محفوظ رہتی ہے</li>
+        <li><b>اجتماعی مجموعہ</b> — سب کی گنتی ایک مجموعے میں جمع ہوتی ہے</li>
+        <li><b>نعت و سلام</b> — منتخب نعتیں ایپ کے اندر پڑھی جا سکتی ہیں</li>
+        <li><b>قبلہ سمت</b> — اپنے مقام سے قبلے کی سمت معلوم کریں</li>
+      </ul>
       <div class="btns">
         <a class="btn btn-gold" id="appDownload" href="https://mgstahir.github.io/darood-pak/download.html" dir="ltr" lang="en">Download</a>
         <a class="btn btn-outline" href="https://mgstahir.github.io/darood-pak/" dir="ltr" lang="en">App</a>
@@ -367,34 +409,28 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
         <svg viewBox="0 0 320 320" aria-hidden="true">
           <circle cx="160" cy="160" r="152" fill="#fdf6dd" stroke="#8a6d12" stroke-width="3"/>
           <circle cx="160" cy="160" r="118" fill="#fffdf2" stroke="rgba(138,109,18,.65)" stroke-width="2"/>
-          <!-- ONE rotating dial only. Its labels are laid out
-               مغرب at the top, شمال on the right, جنوب on the
-               left, مشرق at the bottom. The Kaaba/qibla marker
-               sits on this same dial at the qibla bearing.
-               The whole dial rotates with the compass heading;
-               when the Kaaba marker reaches the fixed marker at
-               the top centre, the phone faces the qibla.
-               No separate needle, no second arrow. -->
-          <g id="dial">
-            <g id="ticks"></g>
-            <g id="qiblaMarker">
-              <line x1="160" y1="160" x2="160" y2="58" stroke="#c1272d" stroke-width="7" stroke-linecap="round"/>
-              <g transform="translate(160 36)">
-                <circle cx="0" cy="0" r="22" fill="#fffdf2" stroke="#c1272d" stroke-width="3.5"/>
-                <rect x="-16" y="-14" width="32" height="28" rx="4" fill="#111" stroke="#e8c85a" stroke-width="3"/>
-                <rect x="-16" y="-7" width="32" height="7" fill="#e8c85a"/>
-                <rect x="4" y="3" width="7" height="11" fill="#e8c85a"/>
-              </g>
-            </g>
-            <g font-family="inherit" font-weight="700" text-anchor="middle"
-               stroke="#fffdf2" stroke-width="5" stroke-linejoin="round" style="paint-order:stroke">
-              <text x="160" y="92" fill="#7a1414" font-size="27">مغرب</text>
-              <text x="242" y="170" fill="#062e1f" font-size="25">شمال</text>
-              <text x="78" y="170" fill="#062e1f" font-size="25">جنوب</text>
-              <text x="160" y="254" fill="#062e1f" font-size="25">مشرق</text>
+          <!-- Labels are FIXED: مغرب top, شمال right, جنوب left,
+               مشرق bottom. They never rotate. Only the needle
+               (سوئی) with the Kaaba marker rotates with the
+               compass heading; needle up = facing qibla. -->
+          <g id="ticks"></g>
+          <g id="qiblaMarker">
+            <line x1="160" y1="160" x2="160" y2="58" stroke="#c1272d" stroke-width="7" stroke-linecap="round"/>
+            <g transform="translate(160 36)">
+              <circle cx="0" cy="0" r="22" fill="#fffdf2" stroke="#c1272d" stroke-width="3.5"/>
+              <rect x="-16" y="-14" width="32" height="28" rx="4" fill="#111" stroke="#e8c85a" stroke-width="3"/>
+              <rect x="-16" y="-7" width="32" height="7" fill="#e8c85a"/>
+              <rect x="4" y="3" width="7" height="11" fill="#e8c85a"/>
             </g>
           </g>
-          <!-- Fixed top-centre marker: Kaaba here = facing qibla -->
+          <g font-family="inherit" font-weight="700" text-anchor="middle"
+             stroke="#fffdf2" stroke-width="5" stroke-linejoin="round" style="paint-order:stroke">
+            <text x="160" y="92" fill="#7a1414" font-size="27">مغرب</text>
+            <text x="242" y="170" fill="#062e1f" font-size="25">شمال</text>
+            <text x="78" y="170" fill="#062e1f" font-size="25">جنوب</text>
+            <text x="160" y="254" fill="#062e1f" font-size="25">مشرق</text>
+          </g>
+          <!-- Fixed top-centre marker: needle/Kaaba here = facing qibla -->
           <polygon points="160,4 147,27 173,27" fill="#c1272d" stroke="#fff8dc" stroke-width="2.5" stroke-linejoin="round"/>
           <circle cx="160" cy="160" r="19" fill="#e8c85a" stroke="#062e1f" stroke-width="3"/>
           <circle cx="160" cy="160" r="8" fill="#c1272d" stroke="#fffdf2" stroke-width="2"/>
@@ -435,15 +471,17 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       <p class="sec-tag">مستند حوالوں کے ساتھ مکمل زندگی</p>
     </div>
     <div class="card">
+      <p class="center note">ہر مضمون کے نام پر دبائیں، مضمون کھل جائے گا۔</p>
       <ul class="articles" id="blogList">
-        <li>تعارفی مضمون — سیرتِ صحابہؓ کا آغاز</li>
-        <li>سیدہ خدیجہ الکبریٰ رضی اللہ عنہا</li>
-        <li>سیدنا علی المرتضیٰ رضی اللہ عنہ</li>
-        <li>سیدنا زید بن حارثہ رضی اللہ عنہ</li>
-        <li>سیدنا ابوبکر صدیق رضی اللہ عنہ</li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/first-believers.html">تعارفی مضمون — سب سے پہلے نبی کریم ﷺ پر کون ایمان لایا؟<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-khadija.html">سیدہ خدیجہ الکبریٰ رضی اللہ عنہا کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-ali.html">سیدنا علی المرتضیٰ رضی اللہ عنہ کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-zayd.html">سیدنا زید بن حارثہ رضی اللہ عنہ کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-abu-bakr.html">سیدنا ابوبکر صدیق رضی اللہ عنہ کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
       </ul>
       <div class="btns">
         <a class="btn btn-gold" href="https://seeratesahaba.blogspot.com/" dir="ltr" lang="en">Blog</a>
+        <a class="btn btn-outline" href="https://seeratesahaba.blogspot.com/p/blog-page_781.html">فہرستِ صحابہؓ</a>
       </div>
     </div>
   </section>
@@ -455,8 +493,174 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       <p class="sec-tag">منتخب نعتیں، سلام اور قصیدے</p>
     </div>
     <div class="card">
-      <p class="big-num">48</p>
-      <p class="center"><b>نعتیں، سلام اور قصیدے</b></p>
+      <p class="center">نعت کے نام پر دبائیں، اس کے منتخب اشعار اسی صفحے پر کھل جائیں گے۔</p>
+      <input class="naat-search" id="naatSearch" type="search" placeholder="نعت تلاش کریں…" aria-label="نعت تلاش کریں">
+      <div id="naatList">
+      <details class="naat">
+        <summary>مصطفیٰ جانِ رحمت پہ لاکھوں سلام<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خان بریلوی رحمۃ اللہ علیہ</span></summary>
+        <div class="naat-body">
+          <p>مصطفیٰ جانِ رحمت پہ لاکھوں سلام<br>شمعِ بزمِ ہدایت پہ لاکھوں سلام</p>
+          <p>مہرِ چرخِ نبوت پہ روشن درود<br>گلِ باغِ رسالت پہ لاکھوں سلام</p>
+          <p>شبِ اسریٰ کے دولہا پہ دائم درود<br>نوشۂ بزمِ جنت پہ لاکھوں سلام</p>
+          <p>عرش کی زیب و زینت پہ عرشی درود<br>فرش کی طیب و نزہت پہ لاکھوں سلام</p>
+          <p>نورِ عینِ لطافت پہ الطف درود<br>زیب و زینِ نظافت پہ لاکھوں سلام</p>
+          <p>جس کے ماتھے شفاعت کا سہرا رہا<br>اس جبینِ سعادت پہ لاکھوں سلام</p>
+          <p>جس طرف اٹھ گئی دم میں دم آ گیا<br>اس نگاہِ عنایت پہ لاکھوں سلام</p>
+          <p>پتلی پتلی گلِ قدس کی پتیاں<br>ان لبوں کی نزاکت پہ لاکھوں سلام</p>
+          <p>وہ زباں جس کو سب کن کی کنجی کہیں<br>اس کی نافذ حکومت پہ لاکھوں سلام</p>
+          <p>وہ دعا جس کا جوبن بہارِ قبول<br>اس نسیمِ اجابت پہ لاکھوں سلام</p>
+          <p>جس سے تاریک دل جگمگانے لگے<br>اس چمک والی رنگت پہ لاکھوں سلام</p>
+          <p>ہاتھ جس سمت اٹھا غنی کر دیا<br>موجِ بحرِ سماحت پہ لاکھوں سلام</p>
+          <p>کل جہاں ملک اور جو کی روٹی غذا<br>اس شکم کی قناعت پہ لاکھوں سلام</p>
+          <p>ایک میرا ہی رحمت پہ دعویٰ نہیں<br>شاہ کی ساری امت پہ لاکھوں سلام</p>
+          <p>کاش محشر میں جب ان کی آمد ہو اور<br>بھیجیں سب ان کی شوکت پہ لاکھوں سلام</p>
+          <p>مجھ سے خدمت کے قدسی کہیں ہاں رضا<br>مصطفیٰ جانِ رحمت پہ لاکھوں سلام</p>
+          <p class="poet-line">— اعلیٰ حضرت امام احمد رضا خان بریلوی رحمۃ اللہ علیہ</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>لم یات نظیرک فی نظر<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خان بریلوی رحمۃ اللہ علیہ</span></summary>
+        <div class="naat-body">
+          <p>لم یات نظیرک فی نظر، مثل تو نہ شد پیدا جانا<br>جگ راج کو تاج تورے سر سو، ہے تجھ کو شہِ دوسرا جانا</p>
+          <p>البحر علا والموج طغیٰ، من بے کس و طوفاں ہوش ربا<br>منجدھار میں ہوں بگڑی ہے ہوا، موری نیا پار لگا جانا</p>
+          <p>یا شمس نظرت الی لیلیٰ، چو بہ طیبہ رسی عرضی بکنی<br>توری جوت کی جھل جھل جگ میں رچی، مری شب نے نہ دن ہونا جانا</p>
+          <p>لک بدر فی الوجہ الاجمل، خط ہالۂ مہ زلف ابر اجل<br>تورے چندن چندر پر کنڈل، رحمت کی بھرن برسا جانا</p>
+          <p>انا فی عطش و سخاک اتم، اے گیسوئے پاک اے ابرِ کرم<br>برسن ہارے رم جھم رم جھم، دو بوند ادھر بھی گرا جانا</p>
+          <p>یا قافلتی زیدی اجلک، رحمیں پہ ہے توری نظریں فلک<br>موری ناتھی ہے تو ری گھر کی لٹک، موری بگڑی بات بنا جانا</p>
+          <p>بس خامۂ خام نوائے رضا، نہ یہ طرز مری نہ یہ رنگ مرا<br>ارشادِ احبا ناطق تھا، ناچار اس راہ پڑا جانا</p>
+          <p class="poet-line">— اعلیٰ حضرت امام احمد رضا خان بریلوی رحمۃ اللہ علیہ</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خان بریلوی رحمۃ اللہ علیہ</span></summary>
+        <div class="naat-body">
+          <p>سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ<br>سب سے بالا و والا ہمارا نبی ﷺ</p>
+          <p>اپنے مولیٰ کا پیارا ہمارا نبی ﷺ<br>دونوں عالم کا دولہا ہمارا نبی ﷺ</p>
+          <p>بزمِ آخر کا شمعِ فروزاں ہوا<br>نورِ اول کا جلوہ ہمارا نبی ﷺ</p>
+          <p>جس کو شایاں ہے عرشِ خدا پر جلوس<br>ہے وہ سلطانِ والا ہمارا نبی ﷺ</p>
+          <p>بجھ گئیں جس کے آگے سبھی مشعلیں<br>شمع وہ لے کر آیا ہمارا نبی ﷺ</p>
+          <p>جس کے تلوؤں کا دھوون ہے آبِ حیات<br>ہے وہ جانِ مسیحا ہمارا نبی ﷺ</p>
+          <p>خلق سے اولیا، اولیا سے رسل<br>اور رسولوں سے اعلیٰ ہمارا نبی ﷺ</p>
+          <p>حسن کھاتا ہے جس کے نمک کی قسم<br>وہ ملیحِ دل آرا ہمارا نبی ﷺ</p>
+          <p>ذکر سب پھیکے جب تک نہ مذکور ہو<br>نمکِ حسن والا ہمارا نبی ﷺ</p>
+          <p>جس کی دو بوند ہیں کوثر و سلسبیل<br>ہے وہ رحمت کا دریا ہمارا نبی ﷺ</p>
+          <p>جیسے سب کا خدا ایک ہے ویسے ہی<br>ان کا ان کا تمہارا ہمارا نبی ﷺ</p>
+          <p>قرنوں بدلی رسولوں کی ہوتی رہی<br>چاند بدلی کا نکلا ہمارا نبی ﷺ</p>
+          <p>کون دیتا ہے دینے کو منہ چاہیے<br>دینے والا ہے سچا ہمارا نبی ﷺ</p>
+          <p>کیا خبر کتنے تارے کھلے چھپ گئے<br>پر نہ ڈوبے نہ ڈوبا ہمارا نبی ﷺ</p>
+          <p>ملکِ کونین میں انبیا تاجدار<br>تاجداروں کا آقا ہمارا نبی ﷺ</p>
+          <p>لا مکاں تک اجالا ہے جس کا وہ ہے<br>ہر مکاں کا اجالا ہمارا نبی ﷺ</p>
+          <p>سارے اچھوں میں اچھا سمجھیے جسے<br>ہے اس اچھے سے اچھا ہمارا نبی ﷺ</p>
+          <p>سارے اونچوں میں اونچا سمجھیے جسے<br>ہے اس اونچے سے اونچا ہمارا نبی ﷺ</p>
+          <p>جس نے ٹکڑے کیے ہیں قمر کے وہ ہے<br>نورِ وحدت کا ٹکڑا ہمارا نبی ﷺ</p>
+          <p>غمزدوں کو رضا مژدہ دیجیے کہ ہے<br>بے کسوں کا سہارا ہمارا نبی ﷺ</p>
+          <p class="poet-line">— اعلیٰ حضرت امام احمد رضا خان بریلوی رحمۃ اللہ علیہ</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>قصیدہ بردہ شریف<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: امام شرف الدین محمد بوصیری رحمۃ اللہ علیہ</span></summary>
+        <div class="naat-body">
+          <p>مولای صل وسلم دائماً ابداً<br>علیٰ حبیبک خیر الخلق کلھم</p>
+          <p>محمد سید الکونین والثقلین<br>والفریقین من عرب ومن عجم</p>
+          <p>نبینا الآمر الناہی فلا احد<br>ابر فی قول لا منہ ولا نعم</p>
+          <p>ھو الحبیب الذی ترجیٰ شفاعتہ<br>لکل ہول من الاہوال مقتحم</p>
+          <p>دعا الی اللہ فالمستمسکون بہ<br>مستمسکون بحبل غیر منفصم</p>
+          <p>فاق النبیین فی خلق وفی خلق<br>ولم یدانواہ فی علم ولا کرم</p>
+          <p>وکلھم من رسول اللہ ملتمس<br>غرفاً من البحر او رشفاً من الدیم</p>
+          <p>وواقفون لدیہ عند حدھم<br>من نقطۃ العلم او من شکلۃ الحکم</p>
+          <p>فھو الذی تم معناہ وصورتہ<br>ثم اصطفاہ حبیباً باریٔ النسم</p>
+          <p>منزہ عن شریک فی محاسنہ<br>فجوھر الحسن فیہ غیر منقسم</p>
+          <p class="poet-line">— امام شرف الدین محمد بوصیری رحمۃ اللہ علیہ</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>بلغ العلیٰ بکمالہ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: حضرت شیخ سعدی شیرازی رحمۃ اللہ علیہ</span></summary>
+        <div class="naat-body">
+          <p>بلغ العلیٰ بکمالہ<br>کشف الدجیٰ بجمالہ</p>
+          <p>حسنت جمیع خصالہ<br>صلوا علیہ وآلہ</p>
+          <p>یا صاحب الجمال و یا سید البشر<br>من وجہک المنیر لقد نور القمر</p>
+          <p>لا یمکن الثناء کما کان حقہ<br>بعد از خدا بزرگ توئی قصہ مختصر</p>
+          <p class="poet-line">— حضرت شیخ سعدی شیرازی رحمۃ اللہ علیہ</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>طلع البدر علینا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اہلِ مدینہ کا استقبالیہ کلام</span></summary>
+        <div class="naat-body">
+          <p>طلع البدر علینا<br>من ثنیات الوداع</p>
+          <p>وجب الشکر علینا<br>ما دعا للہ داع</p>
+          <p>ایھا المبعوث فینا<br>جئت بالامر المطاع</p>
+          <p>جئت شرفت المدینۃ<br>مرحباً یا خیر داع</p>
+          <p>انت شمس انت بدر<br>انت نور فوق نور</p>
+          <p>انت اکسیر وغالی<br>انت مصباح الصدور</p>
+          <p>یا حبیبی یا محمد<br>یا عروس الخافقین</p>
+          <p>یا مؤید یا ممجد<br>یا امام القبلتین</p>
+          <p class="poet-line">— اہلِ مدینہ کا استقبالیہ کلام</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>ز رحمت کن نظر بر حالِ زارم یا رسول اللہ ﷺ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: حضرت مولانا عبدالرحمٰن جامی رحمۃ اللہ علیہ</span></summary>
+        <div class="naat-body">
+          <p>ز رحمت کن نظر بر حالِ زارم یا رسول اللہ ﷺ<br>غریبم بے نوایم خاکسارم یا رسول اللہ ﷺ</p>
+          <p>ز داغِ ہجر تو کہ دل فگارم یا رسول اللہ ﷺ<br>بہارِ صد چمن در سینہ دارم یا رسول اللہ ﷺ</p>
+          <p>توئی تسکینِ دل آرامِ جاں صبر و قرارِ من<br>رخِ پر نور بنما بے قرارم یا رسول اللہ ﷺ</p>
+          <p>توئی مولائے من آقائے من والی و جانِ من<br>توئی دانی کہ جز تو کس ندارم یا رسول اللہ ﷺ</p>
+          <p>دمِ آخر نمائی جلوۂ دیدار جامیؔ را<br>ز لطفِ تو ہمیں امیدوارم یا رسول اللہ ﷺ</p>
+          <p class="poet-line">— حضرت مولانا عبدالرحمٰن جامی رحمۃ اللہ علیہ</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>کوئی گل باقی رہے گا نہ چمن رہ جائے گا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: کفایت علی کافی مراد آبادی رحمۃ اللہ علیہ</span></summary>
+        <div class="naat-body">
+          <p>کوئی گل باقی رہے گا نہ چمن رہ جائے گا<br>پر رسول اللہ کا دینِ حسن رہ جائے گا</p>
+          <p>ہم صفیرو! باغ میں ہے کوئی دم کا چہچہا<br>بلبلیں اڑ جائیں گی سونا چمن رہ جائے گا</p>
+          <p>اطلس و کمخواب کی پوشاک پر نازاں نہ ہو<br>اس تنِ بے جان پر خاکی کفن رہ جائے گا</p>
+          <p>نامِ شاہانِ جہاں مٹ جائیں گے لیکن یہاں<br>حشر تک نام و نشانِ پنجتن رہ جائے گا</p>
+          <p>جو پڑھے گا صاحبِ لولاک کے اوپر درود<br>آگ سے محفوظ اس کا تن بدن رہ جائے گا</p>
+          <p>سب فنا ہو جائیں گے کافیؔ ولیکن حشر تک<br>نعتِ حضرت کا زبانوں پر سخن رہ جائے گا</p>
+          <p class="poet-line">— کفایت علی کافی مراد آبادی رحمۃ اللہ علیہ</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>حضور میری تو ساری بہار آپ سے ہے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: رفیق ضیاء قادری</span></summary>
+        <div class="naat-body">
+          <p>حضور میری تو ساری بہار آپ سے ہے<br>میں بے قرار تھا میرا قرار آپ سے ہے</p>
+          <p>میری تو ہستی ہی کیا ہے میرے غریب نواز<br>جو مل رہا ہے مجھے سارا پیار آپ سے ہے</p>
+          <p>کہاں وہ ارضِ مدینہ کہاں میری ہستی<br>یہ حاضری کا سبب بار بار آپ سے ہے</p>
+          <p>سیاہ کار ہوں آقا بڑی ندامت ہے<br>قسم خدا کی یہ میرا وقار آپ سے ہے</p>
+          <p>میں اس یقین سے زندہ ہوں آپ میرے ہیں<br>میری حیات کا دارومدار آپ سے ہے</p>
+          <p>محبتوں کا صلہ کون ایسے دیتا ہے<br>سنہری جالیوں میں یارِ غار آپ سے ہے</p>
+          <p>حضور آپ کی یادوں میں اشکِ رحمت ہے<br>یہ آنکھ میری ضیاءؔ اشکبار آپ سے ہے</p>
+          <p class="poet-line">— رفیق ضیاء قادری</p>
+        </div>
+      </details>
+      <details class="naat">
+        <summary>میں تو پنجتن کا غلام ہوں<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: ڈاکٹر یوسف قمرؔ</span></summary>
+        <div class="naat-body">
+          <p>میں تو پنجتن کا غلام ہوں<br>میں غلام ابنِ غلام ہوں</p>
+          <p>مجھے عشق ہے تو خدا سے ہے<br>مجھے عشق ہے تو رسول سے</p>
+          <p>یہ کرم ہے سارا بتول کا<br>میرے منہ سے آئے مہک سدا</p>
+          <p>جو میں نام لوں تیرا جھوم کے<br>میں تو پنجتن کا غلام ہوں</p>
+          <p>مجھے عشق سرو و سمن سے ہے<br>مجھے عشق سارے چمن سے ہے</p>
+          <p>مجھے عشق ان کی گلی سے ہے<br>مجھے عشق ان کے وطن سے ہے</p>
+          <p>مجھے عشق ہے تو علی سے ہے<br>مجھے عشق ہے تو حسن سے ہے</p>
+          <p>مجھے عشق ہے تو حسین سے<br>مجھے عشق شاہِ زمن سے ہے</p>
+          <p>ہوا کیسے تن سے وہ سر جدا<br>جہاں عشق ہو وہیں کربلا</p>
+          <p>میری بات انہی کی بات ہے<br>میرے سامنے وہی ذات ہے</p>
+          <p>وہی جن کو شیرِ خدا کہیں<br>جنہیں بابِ صلِ علیٰ کہیں</p>
+          <p>وہی جن کو آلِ نبی کہیں<br>وہی پختہ ہیں میں تو خام ہوں</p>
+          <p>میرا شعر کیا میرا ذکر کیا<br>میری بات کیا میری فکر کیا</p>
+          <p>میری بات ان کے سبب سے ہے<br>میرا شعر ان کے ادب سے ہے</p>
+          <p>کہاں مجھ میں اتنی سکت بھلا<br>کہ ہو منقبت کا بھی حق ادا</p>
+          <p>میں مریدِ خیر الانام ہوں<br>میں تو پنجتن کا غلام ہوں</p>
+          <p>میں قمرؔ ہوں شاعرِ بے نوا<br>میری حیثیت ہی بھلا ہے کیا</p>
+          <p>وہ ہیں بادشاہوں کے بادشاہ<br>میں ہوں ان کے در کا بس اک گدا</p>
+          <p>میرا پنجتن سے ہے واسطہ<br>میرا نسبتوں کا ہے سلسلہ</p>
+          <p>میں فقیرِ خیر الانام ہوں<br>میں تو پنجتن کا غلام ہوں</p>
+          <p class="poet-line">— ڈاکٹر یوسف قمرؔ</p>
+        </div>
+      </details>
+      </div>
+      <p id="naatEmpty">اس نام کی نعت نہیں ملی۔</p>
     </div>
   </section>
 
@@ -465,8 +669,13 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       <div class="orn">✦ ✦ ✦</div>
       <h2>تعارف</h2>
     </div>
-    <div class="card">
-      <p class="dua">اللہ تعالیٰ اس خدمت کو قبول فرمائے اور صدقۂ جاریہ بنائے۔ آمین۔</p>
+    <div class="card about-text">
+      <p><b>خدمتِ درود و سلام</b> اس ویب سائٹ کا مقصد ہے: نبی کریم ﷺ پر درود و سلام کی محبت کو عام کرنا اور اس سے جڑی خدمتوں کو ایک جگہ جمع کرنا، تاکہ ہر پڑھنے والا آسانی سے فائدہ اٹھا سکے۔</p>
+      <p><b>تسبیحِ درودِ پاک</b> ایپ درود شریف کی گنتی کے لیے ہے۔ اس میں ہر شخص اپنی گنتی محفوظ رکھ سکتا ہے اور سب پڑھنے والوں کی گنتی اجتماعی مجموعے میں شامل ہوتی ہے، تاکہ مل کر درود شریف پڑھنے کی برکت حاصل ہو۔</p>
+      <p><b>سیرتِ صحابہؓ</b> بلاگ میں صحابہ کرام رضی اللہ عنہم کی مکمل زندگیاں مستند حوالوں کے ساتھ پیش کی جاتی ہیں۔ ہر مضمون میں کتابوں کے حوالے اور سند کی جانچ شامل ہوتی ہے، تاکہ بات تحقیق کے ساتھ پڑھی جا سکے۔</p>
+      <p><b>نعت مقبول رسول</b> میں منتخب نعتیں، سلام اور قصیدے جمع ہیں۔ ہر نعت کے نام پر دبانے سے اس کا کلام اسی صفحے پر کھل جاتا ہے اور شاعر کا نام بھی ساتھ دیا گیا ہے۔</p>
+      <p><b>قبلہ سمت</b> کی سہولت سے اپنے شہر یا مقام سے خانہ کعبہ کی سمت معلوم کی جا سکتی ہے۔ شہر چنیں یا مقام اور کمپاس کا بٹن دبائیں؛ جب سوئی اوپر کی طرف آ جائے تو رخ قبلے کی طرف ہوگا۔</p>
+      <p class="dua">دعا کی درخواست ہے کہ اللہ تعالیٰ اس خدمت کو قبول فرمائے، اسے صدقۂ جاریہ بنائے اور پڑھنے والوں کے لیے نفع کا ذریعہ کرے۔ آمین۔</p>
     </div>
   </section>
 
@@ -493,8 +702,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   "use strict";
   /* ---------- Qibla ---------- */
   var MAKKAH_LAT=21.4225, MAKKAH_LON=39.8262;
-  var dial=document.getElementById("dial"),
-      qiblaMarker=document.getElementById("qiblaMarker"),
+  var qiblaMarker=document.getElementById("qiblaMarker"),
       degEl=document.getElementById("qiblaDeg"),
       statusEl=document.getElementById("qiblaStatus"),
       citySelect=document.getElementById("citySelect"),
@@ -537,19 +745,17 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   function urNum(n){try{return n.toLocaleString("ur-PK");}catch(e){return String(n);}}
 
   function render(){
-    /* One dial only, laid out مغرب top, شمال right, جنوب
-       left, مشرق bottom (west-up: a bearing B sits at dial
-       angle B-270). The Kaaba marker is fixed on the dial at
-       the qibla bearing. The whole dial rotates with the
-       compass heading by 270-heading, so the Kaaba marker
-       reaches the fixed top-centre marker exactly when the
-       phone faces the qibla. Before any heading data arrives
-       the dial rests with مغرب at the top. */
-    qiblaMarker.setAttribute("transform",
-      "rotate("+(bearing-270).toFixed(1)+" 160 160)");
+    /* Direction labels are FIXED (مغرب top, شمال right, جنوب
+       left, مشرق bottom) and never rotate. Only the needle
+       with the Kaaba marker rotates: needle angle =
+       qibla bearing - phone heading, so the needle points
+       straight up to the top marker exactly when the phone
+       faces the qibla. Before compass data arrives the needle
+       rests pointing toward مغرب/top side at bearing-270,
+       showing the city qibla direction. */
     if(heading!==null){
-      dial.setAttribute("transform",
-        "rotate("+(270-heading).toFixed(1)+" 160 160)");
+      qiblaMarker.setAttribute("transform",
+        "rotate("+(bearing-heading).toFixed(1)+" 160 160)");
       var deg=Math.round(heading)%360;
       var diff=Math.abs(((heading-bearing+540)%360)-180);
       var aligned=diff<=6;
@@ -560,7 +766,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
           (aligned?" \u00b7 Facing Qibla \u2713":""));
       }
     }else{
-      dial.setAttribute("transform","rotate(0 160 160)");
+      qiblaMarker.setAttribute("transform",
+        "rotate("+(bearing-270).toFixed(1)+" 160 160)");
     }
   }
   function showPlace(lat,lon,label){
@@ -900,6 +1107,21 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   locBtn.addEventListener("click",requestLocation);
   compassBtn.addEventListener("click",requestCompass);
 
+  /* ---------- Naat search ---------- */
+  var naatSearch=document.getElementById("naatSearch");
+  if(naatSearch){
+    naatSearch.addEventListener("input",function(){
+      var q=naatSearch.value.replace(/\s+/g," ").trim();
+      var items=document.querySelectorAll("#naatList details.naat");
+      var visible=0;
+      for(var i=0;i<items.length;i++){
+        var hit=!q||items[i].textContent.replace(/\s+/g," ").indexOf(q)!==-1;
+        items[i].style.display=hit?"":"none";
+        if(hit) visible++;
+      }
+      document.getElementById("naatEmpty").style.display=visible?"none":"block";
+    });
+  }
   /* ---------- Blog feed ---------- */
   var blogList=document.getElementById("blogList");
   window.__seeratBlogFeed=function(data){
@@ -917,6 +1139,10 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
         var wrap=document.createElement("span");
         var a=document.createElement("a");
         a.href=href; a.textContent=title;
+        var hint=document.createElement("span");
+        hint.className="open-hint";
+        hint.textContent="مضمون کھولنے کے لیے یہاں دبائیں \u2190";
+        a.appendChild(hint);
         wrap.appendChild(a);
         var when=en.published&&en.published.$t;
         if(when){
