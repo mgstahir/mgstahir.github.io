@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <link rel="icon" href="data:,">
-<title>خدمتِ درود و سلام — تسبیحِ درودِ پاک، سیرتِ صحابہؓ، نعت مقبول رسول</title>
+<title>Khidmat-e-Durood-o-Salam — Tasbeeh-e-Durood-e-Pak, Seerat-e-Sahaba, Naat-e-Maqbool-e-Rasool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -442,6 +442,54 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   background:radial-gradient(circle at 35% 28%,#fff8dc,var(--gold2) 45%,var(--gold) 78%,#8a6d12);
   box-shadow:inset 0 1px 0 #fff8dc,inset 0 -3px 5px rgba(90,66,4,.6),0 4px 0 rgba(2,19,12,.8),0 8px 13px rgba(0,0,0,.45)}
 .naat-body .naat-note{color:var(--muted);font-size:17px;font-weight:500;line-height:2}
+
+/* ===== Filled layout: no big empty gaps between sections =====
+   The App section no longer forces a near-full-screen height
+   and section/card spacing is tightened so every section flows
+   straight into the next, sized to its own content. */
+#app{min-height:0}
+.hero{padding:22px 16px 0}
+.seal-space{height:clamp(240px,38svh,380px)}
+@media(max-width:700px){.seal-space{height:clamp(250px,39svh,350px)}}
+nav{padding:16px 12px 2px}
+section{padding:18px 20px 2px;scroll-margin-top:8px}
+.sec-head{margin-bottom:2px}
+.card{margin:12px auto 18px}
+.btns{margin-top:14px;padding-bottom:4px}
+.frame{margin-bottom:18px;
+  background:linear-gradient(180deg,
+    rgba(3,26,17,0) 0, rgba(3,26,17,0) 78svh,
+    rgba(3,26,17,.74) 105svh, rgba(2,19,12,.9) 140svh)}
+footer{padding:18px 20px 26px}
+@media(min-width:701px){
+  section{padding:22px 36px 4px}
+  .frame{margin-bottom:20px}
+}
+@media(max-width:560px){
+  section{padding:16px 12px 2px}
+  .card{margin-bottom:18px}
+}
+@media(max-width:380px){
+  section{padding:14px 10px 2px}
+  .frame{margin-bottom:14px}
+}
+
+/* ===== English website text; Urdu stays only in naat verses/titles,
+   blog article titles, poet names, compass dial labels and the
+   footer dua. English gets normal line-height (no tall gaps). ===== */
+h1{line-height:1.35;font-size:clamp(30px,6.5vw,48px)}
+h2{line-height:1.35;font-size:clamp(27px,6vw,40px)}
+.hero .sub{line-height:1.6}
+.badge{line-height:1.6;padding-top:4px}
+.about-text p{line-height:1.75;font-size:19px}
+footer{line-height:1.75}
+footer .dua-line{line-height:2}
+.city-select{line-height:1.5}
+.qibla-status{line-height:1.6}
+.naat-search{line-height:1.5}
+#naatList,#blogList{line-height:2.1}
+.naat-body .naat-note[lang="en"]{line-height:1.7}
+details.naat summary .poet{line-height:1.7}
 </style>
 </head>
 <body>
@@ -449,16 +497,16 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
 
 
   <header class="hero" id="home">
-    <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</p>
+    <p class="bismillah" dir="rtl" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</p>
     <div class="orn">✦ ✦ ✦</div>
-    <h1>خدمتِ درود و سلام</h1>
+    <h1>Khidmat-e-Durood-o-Salam</h1>
     <div class="seal-space" aria-hidden="true"></div>
     <div class="hero-lower">
-      <p class="sub">تسبیحِ درودِ پاک ✦ سیرتِ صحابہؓ ✦ نعت مقبول رسول</p>
+      <p class="sub">Tasbeeh-e-Durood-e-Pak ✦ Seerat-e-Sahaba ✦ Naat-e-Maqbool-e-Rasool</p>
     </div>
 
 
-    <nav aria-label="حصے" lang="en">
+    <nav aria-label="Sections" lang="en">
       <a href="#home" dir="ltr">Home</a>
       <a href="#app" dir="ltr">App</a>
       <a href="#qibla" dir="ltr">Qibla</a>
@@ -472,10 +520,10 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   <section id="app">
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
-      <h2>تسبیحِ درودِ پاک</h2>
+      <h2>Tasbeeh-e-Durood-e-Pak</h2>
     </div>
     <div class="card">
-      <p class="center"><span class="badge" id="appVersion">موجودہ ورژن 18.0</span></p>
+      <p class="center"><span class="badge" id="appVersion" dir="ltr" lang="en">Current Version 18.0</span></p>
       <div class="btns">
         <a class="btn btn-gold" id="appDownload" href="https://mgstahir.github.io/darood-pak/download.html" rel="noopener noreferrer" dir="ltr" lang="en">Download</a>
         <a class="btn btn-outline" href="https://mgstahir.github.io/darood-pak/" rel="noopener noreferrer" dir="ltr" lang="en">App</a>
@@ -486,10 +534,10 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   <section id="qibla">
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
-      <h2>قبلہ سمت</h2>
+      <h2>Qibla Direction</h2>
     </div>
     <div class="card qibla-wrap">
-      <div class="compass-shell" role="img" aria-label="قبلہ سمت دکھانے والا کمپاس">
+      <div class="compass-shell" role="img" aria-label="Compass showing the Qibla direction">
         <svg viewBox="0 0 320 320" aria-hidden="true">
           <circle cx="160" cy="160" r="152" fill="#fdf6dd" stroke="#8a6d12" stroke-width="3"/>
           <circle cx="160" cy="160" r="118" fill="#fffdf2" stroke="rgba(138,109,18,.65)" stroke-width="2"/>
@@ -521,24 +569,24 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </svg>
       </div>
       <p class="qibla-deg" id="qiblaDeg">—</p>
-      <select class="city-select" id="citySelect" aria-label="اپنا شہر چنیں">
-        <option value="33.067,73.400" selected>سوہاوہ (جہلم)</option>
-        <option value="32.933,73.733">جہلم</option>
-        <option value="33.729,73.093">اسلام آباد</option>
-        <option value="33.598,73.044">راولپنڈی</option>
-        <option value="24.861,67.001">کراچی</option>
-        <option value="31.550,74.344">لاہور</option>
-        <option value="31.450,73.135">فیصل آباد</option>
-        <option value="30.157,71.525">ملتان</option>
-        <option value="34.015,71.525">پشاور</option>
-        <option value="30.179,66.975">کوئٹہ</option>
-        <option value="25.397,68.357">حیدرآباد</option>
-        <option value="32.161,74.188">گوجرانوالہ</option>
-        <option value="32.494,74.522">سیالکوٹ</option>
-        <option value="32.084,72.671">سرگودھا</option>
-        <option value="29.395,71.683">بہاولپور</option>
-        <option value="27.705,68.858">سکھر</option>
-        <option value="34.169,73.221">ایبٹ آباد</option>
+      <select class="city-select" id="citySelect" dir="ltr" lang="en" aria-label="Choose your city">
+        <option value="33.067,73.400" selected>Sohawa (Jhelum)</option>
+        <option value="32.933,73.733">Jhelum</option>
+        <option value="33.729,73.093">Islamabad</option>
+        <option value="33.598,73.044">Rawalpindi</option>
+        <option value="24.861,67.001">Karachi</option>
+        <option value="31.550,74.344">Lahore</option>
+        <option value="31.450,73.135">Faisalabad</option>
+        <option value="30.157,71.525">Multan</option>
+        <option value="34.015,71.525">Peshawar</option>
+        <option value="30.179,66.975">Quetta</option>
+        <option value="25.397,68.357">Hyderabad</option>
+        <option value="32.161,74.188">Gujranwala</option>
+        <option value="32.494,74.522">Sialkot</option>
+        <option value="32.084,72.671">Sargodha</option>
+        <option value="29.395,71.683">Bahawalpur</option>
+        <option value="27.705,68.858">Sukkur</option>
+        <option value="34.169,73.221">Abbottabad</option>
       </select>
       <div class="btns">
         <button type="button" class="btn btn-outline" id="locBtn" dir="ltr" lang="en">Location</button>
@@ -551,21 +599,19 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   <section id="blog">
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
-      <h2>سیرتِ صحابہؓ</h2>
-      <p class="sec-tag">مستند حوالوں کے ساتھ مکمل زندگی</p>
+      <h2>Blog</h2>
     </div>
     <div class="card">
-      <p class="center note">ہر مضمون کے نام پر دبائیں، مضمون کھل جائے گا۔</p>
-      <ul class="articles" id="blogList">
-        <li><a href="https://seeratesahaba.blogspot.com/2026/12/first-believers.html" rel="noopener noreferrer">تعارفی مضمون — سب سے پہلے نبی کریم ﷺ پر کون ایمان لایا؟<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
-        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-khadija.html" rel="noopener noreferrer">سیدہ خدیجہ الکبریٰ رضی اللہ عنہا کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
-        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-ali.html" rel="noopener noreferrer">سیدنا علی المرتضیٰ رضی اللہ عنہ کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
-        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-zayd.html" rel="noopener noreferrer">سیدنا زید بن حارثہ رضی اللہ عنہ کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
-        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-abu-bakr.html" rel="noopener noreferrer">سیدنا ابوبکر صدیق رضی اللہ عنہ کی مکمل زندگی<span class="open-hint">مضمون کھولنے کے لیے یہاں دبائیں ←</span></a></li>
+      <ul class="articles" id="blogList" dir="rtl" lang="ur">
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/first-believers.html" rel="noopener noreferrer">تعارفی مضمون — سب سے پہلے نبی کریم ﷺ پر کون ایمان لایا؟<span class="open-hint" dir="ltr" lang="en">Tap to open article →</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-khadija.html" rel="noopener noreferrer">سیدہ خدیجہ الکبریٰ رضی اللہ عنہا کی مکمل زندگی<span class="open-hint" dir="ltr" lang="en">Tap to open article →</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-ali.html" rel="noopener noreferrer">سیدنا علی المرتضیٰ رضی اللہ عنہ کی مکمل زندگی<span class="open-hint" dir="ltr" lang="en">Tap to open article →</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-zayd.html" rel="noopener noreferrer">سیدنا زید بن حارثہ رضی اللہ عنہ کی مکمل زندگی<span class="open-hint" dir="ltr" lang="en">Tap to open article →</span></a></li>
+        <li><a href="https://seeratesahaba.blogspot.com/2026/12/hazrat-abu-bakr.html" rel="noopener noreferrer">سیدنا ابوبکر صدیق رضی اللہ عنہ کی مکمل زندگی<span class="open-hint" dir="ltr" lang="en">Tap to open article →</span></a></li>
       </ul>
       <div class="btns">
         <a class="btn btn-gold" href="https://seeratesahaba.blogspot.com/" rel="noopener noreferrer" dir="ltr" lang="en">Blog</a>
-        <a class="btn btn-outline" href="https://seeratesahaba.blogspot.com/p/blog-page_781.html" rel="noopener noreferrer">فہرستِ صحابہؓ</a>
+        <a class="btn btn-outline" href="https://seeratesahaba.blogspot.com/p/blog-page_781.html" rel="noopener noreferrer" dir="ltr" lang="en">List of Sahaba</a>
       </div>
     </div>
   </section>
@@ -573,15 +619,15 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   <section id="naat">
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
-      <h2>نعت مقبول رسول</h2>
+      <h2>Naat</h2>
     </div>
     <div class="card">
-      <input class="naat-search" id="naatSearch" type="search" placeholder="تلاش…" aria-label="نعت یا شاعر کا نام تلاش کریں">
-      <div id="naatList">
+      <input class="naat-search" id="naatSearch" type="search" dir="ltr" lang="en" placeholder="Search…" aria-label="Search by naat or poet name">
+      <div id="naatList" dir="rtl" lang="ur">
       <details class="naat">
-        <summary><span class="naat-num">1</span>مصطفیٰ جانِ رحمت پہ لاکھوں سلام<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ سلام</span></summary>
+        <summary><span class="naat-num">1</span>مصطفیٰ جانِ رحمت پہ لاکھوں سلام<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Salam</span></summary>
         <div class="naat-body">
-          <p class="naat-note">یہ سلامِ رضا کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of Salam-e-Raza.</p>
           <p>مصطفیٰ جانِ رحمت پہ لاکھوں سلام<br>شمعِ بزمِ ہدایت پہ لاکھوں سلام</p>
           <p>مِہرِ چرخِ نبوت پہ روشن درود<br>گُلِ باغِ رسالت پہ لاکھوں سلام</p>
           <p>شہریارِ اِرم تاجدارِ حرم<br>نوبہارِ شفاعت پہ لاکھوں سلام</p>
@@ -606,7 +652,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">2</span>لَمْ یَاتِ نَظِیْرُکَ فِیْ نَظَرٍ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">2</span>لَمْ یَاتِ نَظِیْرُکَ فِیْ نَظَرٍ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>لَمْ یَاتِ نَظِیْرُکَ فِیْ نَظَرٍ<br>مثلِ تو نہ شُد پیدا جانا<br>جگ راج کو تاج تورے سر سوہے<br>تجھ کو شہِ دوسرا جانا</p>
           <p>اَلْبَحْرُ عَلَا وَالْمَوْجُ طَغٰی<br>من بیکس و طوفاں ہوش رُبا<br>منجدھار میں ہوں بگڑی ہے ہوا<br>موری نیّا پار لگا جانا</p>
@@ -622,7 +668,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">3</span>سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">3</span>سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>سب سے اولیٰ و اعلیٰ ہمارا نبی ﷺ<br>سب سے بالا و والا ہمارا نبی ﷺ</p>
           <p>اپنے مولیٰ کا پیارا ہمارا نبی ﷺ<br>دونوں عالم کا دولہا ہمارا نبی ﷺ</p>
@@ -647,7 +693,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">4</span>وہ سوئے لالہ زار پھرتے ہیں<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">4</span>وہ سوئے لالہ زار پھرتے ہیں<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>وہ سوئے لالہ زار پھرتے ہیں<br>تیرے دن اے بہار پھرتے ہیں</p>
           <p>جو ترے در سے یار پھرتے ہیں<br>در بدر یوں ہی خوار پھرتے ہیں</p>
@@ -669,7 +715,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">5</span>چمک تجھ سے پاتے ہیں سب پانے والے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">5</span>چمک تجھ سے پاتے ہیں سب پانے والے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>چمک تجھ سے پاتے ہیں سب پانے والے<br>مرا دل بھی چمکا دے چمکانے والے</p>
           <p>برستا نہیں دیکھ کر ابرِ رحمت<br>بدوں پر بھی برسا دے برسانے والے</p>
@@ -686,7 +732,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">6</span>اُن کی مہک نے دل کے غنچے کھلا دیے ہیں<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">6</span>اُن کی مہک نے دل کے غنچے کھلا دیے ہیں<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>اُن کی مہک نے دل کے غنچے کھلا دیے ہیں<br>جس راہ چل گئے ہیں کوچے بسا دیے ہیں</p>
           <p>جب آگئی ہیں جوشِ رحمت پہ اُن کی آنکھیں<br>جلتے بجھا دیے ہیں روتے ہنسا دیے ہیں</p>
@@ -703,7 +749,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">7</span>سرور کہوں کہ مالک و مولیٰ کہوں تجھے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">7</span>سرور کہوں کہ مالک و مولیٰ کہوں تجھے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>سرور کہوں کہ مالک و مولیٰ کہوں تجھے<br>باغِ خلیل کا گلِ زیبا کہوں تجھے</p>
           <p>حرماں نصیب ہوں تجھے امید گہ کہوں<br>جانِ مراد و کانِ تمنا کہوں تجھے</p>
@@ -720,7 +766,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">8</span>پیشِ حق مژدہ شفاعت کا سناتے جائیں گے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">8</span>پیشِ حق مژدہ شفاعت کا سناتے جائیں گے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>پیشِ حق مژدہ شفاعت کا سناتے جائیں گے<br>آپ روتے جائیں گے ہم کو ہنساتے جائیں گے</p>
           <p>دل نکل جانے کی جا ہے آہ کن آنکھوں سے وہ<br>ہم سے پیاسوں کے لیے دریا بہاتے جائیں گے</p>
@@ -743,9 +789,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">9</span>حاجیو! آؤ شہنشاہ کا روضہ دیکھو<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">9</span>حاجیو! آؤ شہنشاہ کا روضہ دیکھو<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس نعت کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this naat.</p>
           <p>حاجیو! آؤ شہنشاہ کا روضہ دیکھو<br>کعبہ تو دیکھ چکے کعبے کا کعبہ دیکھو</p>
           <p>رکنِ شامی سے مٹی وحشتِ شامِ غربت<br>اب مدینے کو چلو صبحِ دل آرا دیکھو</p>
           <p>آبِ زمزم تو پیا خوب بجھائیں پیاسیں<br>آؤ جودِ شہِ کوثر کا بھی دریا دیکھو</p>
@@ -762,9 +808,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">10</span>واہ کیا جود و کرم ہے شہِ بطحا تیرا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">10</span>واہ کیا جود و کرم ہے شہِ بطحا تیرا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس نعت کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this naat.</p>
           <p>واہ کیا جود و کرم ہے شہِ بطحا تیرا<br>نہیں سنتا ہی نہیں مانگنے والا تیرا</p>
           <p>دھارے چلتے ہیں عطا کے وہ ہے قطرہ تیرا<br>تارے کھلتے ہیں سخا کے وہ ہے ذرّہ تیرا</p>
           <p>فیض ہے یا شہِ تسنیم نرالا تیرا<br>آپ پیاسوں کے تجسس میں ہے دریا تیرا</p>
@@ -779,9 +825,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">11</span>زمین و زماں تمہارے لیے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">11</span>زمین و زماں تمہارے لیے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس نعت کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this naat.</p>
           <p>زمین و زماں تمہارے لیے<br>مکین و مکاں تمہارے لیے<br>چنین و چناں تمہارے لیے<br>بنے دو جہاں تمہارے لیے</p>
           <p>دہن میں زباں تمہارے لیے<br>بدن میں ہے جاں تمہارے لیے<br>ہم آئے یہاں تمہارے لیے<br>اٹھیں بھی وہاں تمہارے لیے</p>
           <p>فرشتے خدم رسولِ حشم<br>تمامِ امم غلامِ کرم<br>وجود و عدم حدوث و قدم<br>جہاں میں عیاں تمہارے لیے</p>
@@ -793,7 +839,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">12</span>آنکھیں رو رو کے سُجانے والے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">12</span>آنکھیں رو رو کے سُجانے والے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>آنکھیں رو رو کے سُجانے والے<br>جانے والے نہیں آنے والے</p>
           <p>کوئی دن میں یہ سرا اوجڑ ہے<br>ارے او چھاؤنی چھانے والے</p>
@@ -817,7 +863,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">13</span>کیا مہکتے ہیں مہکنے والے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">13</span>کیا مہکتے ہیں مہکنے والے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>کیا مہکتے ہیں مہکنے والے<br>بو پہ چلتے ہیں بھٹکنے والے</p>
           <p>جگمگا اٹھی مری گور کی خاک<br>تیرے قربان چمکنے والے</p>
@@ -842,7 +888,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">14</span>دل کو اُن سے خدا جدا نہ کرے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">14</span>دل کو اُن سے خدا جدا نہ کرے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>دل کو اُن سے خدا جدا نہ کرے<br>بے کسی لوٹ لے خدا نہ کرے</p>
           <p>اس میں روضہ کا سجدہ ہو کہ طواف<br>ہوش میں جو نہ ہو وہ کیا نہ کرے</p>
@@ -860,9 +906,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">15</span>قصیدہ بردہ شریف<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: امام شرف الدین بوصیریؒ ✦ عربی قصیدہ</span></summary>
+        <summary><span class="naat-num">15</span>قصیدہ بردہ شریف<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">امام شرف الدین بوصیریؒ</span> ✦ Arabic Qasida</span></summary>
         <div class="naat-body">
-          <p class="naat-note">قصیدہ بردہ شریف کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of Qasida Burda Sharif.</p>
           <p>مَوْلَایَ صَلِّ وَسَلِّمْ دَائِمًا أَبَدًا<br>عَلٰی حَبِیْبِکَ خَیْرِ الْخَلْقِ کُلِّھِمِ</p>
           <p>مُحَمَّدٌ سَیِّدُ الْکَوْنَیْنِ وَالثَّقَلَیْنِ<br>وَالْفَرِیْقَیْنِ مِنْ عُرْبٍ وَّمِنْ عَجَمِ</p>
           <p>نَبِیُّنَا الْآمِرُ النَّاھِیْ فَلَا أَحَدٌ<br>أَبَرُّ فِیْ قَوْلِ لَا مِنْهُ وَلَا نَعَمِ</p>
@@ -879,15 +925,15 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">16</span>بَلَغَ الْعُلٰی بِکَمَالِہٖ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: شیخ سعدی شیرازیؒ سے منسوب رباعی ✦ عربی رباعی</span></summary>
+        <summary><span class="naat-num">16</span>بَلَغَ الْعُلٰی بِکَمَالِہٖ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">شیخ سعدی شیرازیؒ سے منسوب رباعی</span> ✦ Arabic Rubai</span></summary>
         <div class="naat-body">
-          <p class="naat-note">ترجمہ: آپ ﷺ اپنے کمال سے بلندیوں کو پہنچے، آپ ﷺ کے جمال سے اندھیرے چھٹ گئے، آپ ﷺ کی تمام عادات بہت پیاری ہیں، آپ ﷺ پر اور آپ ﷺ کی آل پر درود ہو۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Translation: He ﷺ reached the heights through his perfection, darkness lifted through his beauty, and all his manners are most lovely; blessings be upon him ﷺ and his family.</p>
           <p>بَلَغَ الْعُلٰی بِکَمَالِہٖ<br>کَشَفَ الدُّجٰی بِجَمَالِہٖ<br>حَسُنَتْ جَمِیْعُ خِصَالِہٖ<br>صَلُّوْا عَلَیْہِ وَآلِہٖ</p>
           <p class="poet-line">— شیخ سعدی شیرازیؒ سے منسوب رباعی</p>
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">17</span>طَلَعَ الْبَدْرُ عَلَیْنَا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اہلِ مدینہ کا مشہور استقبالیہ کلام ✦ عربی نعت</span></summary>
+        <summary><span class="naat-num">17</span>طَلَعَ الْبَدْرُ عَلَیْنَا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اہلِ مدینہ کا مشہور استقبالیہ کلام</span> ✦ Arabic Naat</span></summary>
         <div class="naat-body">
           <p>طَلَعَ الْبَدْرُ عَلَیْنَا<br>مِنْ ثَنِیَّاتِ الْوَدَاعْ<br>وَجَبَ الشُّکْرُ عَلَیْنَا<br>مَا دَعَا لِلّٰهِ دَاعْ</p>
           <p>أَیُّهَا الْمَبْعُوْثُ فِیْنَا<br>جِئْتَ بِالْأَمْرِ الْمُطَاعْ<br>جِئْتَ شَرَّفْتَ الْمَدِیْنَةْ<br>مَرْحَبًا یَا خَیْرَ دَاعْ</p>
@@ -898,7 +944,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">18</span>ز رحمت کُن نظر بر حالِ زارم یا رسول اللہ ﷺ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا عبدالرحمن جامیؒ ✦ فارسی نعت</span></summary>
+        <summary><span class="naat-num">18</span>ز رحمت کُن نظر بر حالِ زارم یا رسول اللہ ﷺ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا عبدالرحمن جامیؒ</span> ✦ Persian Naat</span></summary>
         <div class="naat-body">
           <p>ز رحمت کُن نظر بر حالِ زارم یا رسول اللہ ﷺ<br>غریبم، بے نوایم، خاکسارم یا رسول اللہ ﷺ</p>
           <p>ز داغِ ہجرِ تو کہ دل فگارم یا رسول اللہ ﷺ<br>بہارِ صد چمن در سینہ دارم یا رسول اللہ ﷺ</p>
@@ -909,7 +955,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">19</span>لوح بھی تو قلم بھی تو<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: علامہ محمد اقبالؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">19</span>لوح بھی تو قلم بھی تو<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">علامہ محمد اقبالؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>لوح بھی تو قلم بھی تو تیرا وجود الکتاب<br>گنبدِ آبگینہ رنگ تیرے محیط میں حباب</p>
           <p>عالمِ آب و خاک میں تیرے ظہور سے فروغ<br>ذرّۂ ریگ کو دیا تو نے طلوعِ آفتاب</p>
@@ -921,7 +967,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">20</span>عرشِ حق ہے مسندِ رفعت رسول اللہ کی<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">20</span>عرشِ حق ہے مسندِ رفعت رسول اللہ کی<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>عرشِ حق ہے مسندِ رفعت رسول اللہ کی<br>دیکھنی ہے حشر میں عزّت رسول اللہ کی</p>
           <p>قبر میں لہرائیں گے تا حشر چشمے نور کے<br>جلوہ فرما ہوگی جب طلعت رسول اللہ کی</p>
@@ -943,9 +989,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">21</span>کعبے کے بدر الدجیٰ تم پہ کروڑوں درود<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ سلام و درود</span></summary>
+        <summary><span class="naat-num">21</span>کعبے کے بدر الدجیٰ تم پہ کروڑوں درود<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Salam & Durood</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس قصیدے کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this qasida.</p>
           <p>کعبے کے بدر الدجیٰ تم پہ کروڑوں درود<br>طیبہ کے شمس الضحیٰ تم پہ کروڑوں درود</p>
           <p>شافعِ روزِ جزا تم پہ کروڑوں درود<br>دافعِ جملہ بلا تم پہ کروڑوں درود</p>
           <p>جان و دلِ اصفیا تم پہ کروڑوں درود<br>آب و گِلِ انبیا تم پہ کروڑوں درود</p>
@@ -963,9 +1009,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">22</span>وہ سرورِ کشورِ رسالت جو عرش پر جلوہ گر ہوئے تھے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ قصیدۂ معراجیہ</span></summary>
+        <summary><span class="naat-num">22</span>وہ سرورِ کشورِ رسالت جو عرش پر جلوہ گر ہوئے تھے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Qasida-e-Mirajiya</span></summary>
         <div class="naat-body">
-          <p class="naat-note">قصیدۂ معراجیہ کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of Qasida-e-Mirajiya.</p>
           <p>وہ سرورِ کشورِ رسالت جو عرش پر جلوہ گر ہوئے تھے<br>نئے نرالے طرب کے ساماں عرب کے مہمان کے لیے تھے</p>
           <p>بہار ہے شادیاں مبارک چمن کو آبادیاں مبارک<br>ملک فلک اپنی اپنی لے میں یہ گھر عنادل کا بولتے تھے</p>
           <p>وہاں فلک پر یہاں زمیں میں رچی تھی شادی مچی تھی دھومیں<br>اُدھر سے انوار ہنستے آتے اِدھر سے نفحات اُٹھ رہے تھے</p>
@@ -980,7 +1026,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">23</span>زہے عزّت و اعتلائے محمد ﷺ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">23</span>زہے عزّت و اعتلائے محمد ﷺ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>زہے عزّت و اعتلائے محمد ﷺ<br>کہ ہے عرشِ حق زیرِ پائے محمد ﷺ</p>
           <p>مکاں عرش اُن کا فلک فرش اُن کا<br>ملک خادمانِ سرائے محمد ﷺ</p>
@@ -1002,7 +1048,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">24</span>یا الٰہی ہر جگہ تیری عطا کا ساتھ ہو<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ مناجات</span></summary>
+        <summary><span class="naat-num">24</span>یا الٰہی ہر جگہ تیری عطا کا ساتھ ہو<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Munajat</span></summary>
         <div class="naat-body">
           <p>یا الٰہی ہر جگہ تیری عطا کا ساتھ ہو<br>جب پڑے مشکل شہِ مشکل کشا کا ساتھ ہو</p>
           <p>یا الٰہی بھول جاؤں نزع کی تکلیف کو<br>شادیِ دیدارِ حسنِ مصطفیٰ کا ساتھ ہو</p>
@@ -1021,9 +1067,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">25</span>یا الٰہی رحم فرما مصطفیٰ کے واسطے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ مناجات</span></summary>
+        <summary><span class="naat-num">25</span>یا الٰہی رحم فرما مصطفیٰ کے واسطے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Munajat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس مناجات کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this munajat.</p>
           <p>یا الٰہی رحم فرما مصطفیٰ کے واسطے<br>یا رسول اللہ کرم کیجے خدا کے واسطے</p>
           <p>مشکلیں حل کر شہِ مشکل کشا کے واسطے<br>کر بلائیں رد شہیدِ کربلا کے واسطے</p>
           <p>سیّدِ سجاد کے صدقے میں ساجد رکھ مجھے<br>علمِ حق دے باقرِ علمِ ہدیٰ کے واسطے</p>
@@ -1039,7 +1085,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">26</span>کیا ہی ذوق افزا شفاعت ہے تمہاری واہ واہ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">26</span>کیا ہی ذوق افزا شفاعت ہے تمہاری واہ واہ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>کیا ہی ذوق افزا شفاعت ہے تمہاری واہ واہ<br>قرض لیتی ہے گنہ پرہیزگاری واہ واہ</p>
           <p>خامۂ قدرت کا حُسنِ دست کاری واہ واہ<br>کیا ہی تصویر اپنے پیارے کی سنواری واہ واہ</p>
@@ -1059,7 +1105,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">27</span>رونقِ بزمِ جہاں ہیں عاشقانِ سوختہ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">27</span>رونقِ بزمِ جہاں ہیں عاشقانِ سوختہ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>رونقِ بزمِ جہاں ہیں عاشقانِ سوختہ<br>کہہ رہی ہے شمع کی گویا زبانِ سوختہ</p>
           <p>جس کو قرصِ مہر سمجھا ہے جہاں اے منعمو<br>اُن کے خوانِ جود سے ہے ایک نانِ سوختہ</p>
@@ -1077,9 +1123,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">28</span>صبح طیبہ میں ہوئی بٹتا ہے باڑا نور کا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ قصیدۂ نور</span></summary>
+        <summary><span class="naat-num">28</span>صبح طیبہ میں ہوئی بٹتا ہے باڑا نور کا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Qasida-e-Noor</span></summary>
         <div class="naat-body">
-          <p class="naat-note">قصیدۂ نور کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of Qasida-e-Noor.</p>
           <p>صبح طیبہ میں ہوئی بٹتا ہے باڑا نور کا<br>صدقہ لینے نور کا آیا ہے تارا نور کا</p>
           <p>باغِ طیبہ میں سہانا پھول پھولا نور کا<br>مستِ بو ہیں بلبلیں پڑھتی ہیں کلمہ نور کا</p>
           <p>بارہویں کے چاند کا مجرا ہے سجدہ نور کا<br>بارہ برجوں سے جھکا ایک اِک ستارا نور کا</p>
@@ -1094,9 +1140,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">29</span>اللہ اللہ کے نبی سے فریاد ہے نفس کی بدی سے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">29</span>اللہ اللہ کے نبی سے فریاد ہے نفس کی بدی سے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس کلام کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this kalam.</p>
           <p>اللہ اللہ کے نبی سے<br>فریاد ہے نفس کی بدی سے</p>
           <p>دن بھر کھیلوں میں خاک اُڑائی<br>لاج آئی نہ ذروں کی ہنسی سے</p>
           <p>شب بھر سونے ہی سے غرض تھی<br>تاروں نے ہزار دانت پیسے</p>
@@ -1113,9 +1159,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">30</span>دل درد سے بسمل کی طرح لوٹ رہا ہو<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا حسن رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">30</span>دل درد سے بسمل کی طرح لوٹ رہا ہو<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا حسن رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس نعت کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this naat.</p>
           <p>دل درد سے بسمل کی طرح لوٹ رہا ہو<br>سینے پہ تسلی کو ترا ہاتھ دھرا ہو</p>
           <p>کیوں اپنی گلی میں وہ روادارِ صدا ہو<br>جو بھیک لیے راہِ گدا دیکھ رہا ہو</p>
           <p>گر وقتِ اجل سر تری چوکھٹ پہ جھکا ہو<br>جتنی ہو قضا ایک ہی سجدے میں ادا ہو</p>
@@ -1131,7 +1177,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">31</span>عجب رنگ پر ہے بہارِ مدینہ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا حسن رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">31</span>عجب رنگ پر ہے بہارِ مدینہ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا حسن رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>عجب رنگ پر ہے بہارِ مدینہ<br>کہ سب جنتیں ہیں نثارِ مدینہ</p>
           <p>مبارک رہے عندلیبو تمہیں گل<br>ہمیں گل سے بہتر ہیں خارِ مدینہ</p>
@@ -1151,7 +1197,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">32</span>وہ نبیوں میں رحمت لقب پانے والا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا الطاف حسین حالیؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">32</span>وہ نبیوں میں رحمت لقب پانے والا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا الطاف حسین حالیؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>وہ نبیوں میں رحمت لقب پانے والا<br>مرادیں غریبوں کی بر لانے والا</p>
           <p>مصیبت میں غیروں کے کام آنے والا<br>وہ اپنے پرائے کا غم کھانے والا</p>
@@ -1166,9 +1212,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">33</span>اے خاصۂ خاصانِ رسل وقتِ دعا ہے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا الطاف حسین حالیؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">33</span>اے خاصۂ خاصانِ رسل وقتِ دعا ہے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا الطاف حسین حالیؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">مسدسِ حالی کی عرضِ حال کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses from the Arz-e-Haal of Musaddas-e-Hali.</p>
           <p>اے خاصۂ خاصانِ رسل وقتِ دعا ہے<br>امت پہ تری آ کے عجب وقت پڑا ہے</p>
           <p>جو دین بڑی شان سے نکلا تھا وطن سے<br>پردیس میں وہ آج غریب الغربا ہے</p>
           <p>جس دین کے مدعو تھے کبھی قیصر و کسریٰ<br>خود آج وہ مہمان سرائے فقرا ہے</p>
@@ -1184,7 +1230,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">34</span>وہ شمع اجالا جس نے کیا چالیس برس تک غاروں میں<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا ظفر علی خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">34</span>وہ شمع اجالا جس نے کیا چالیس برس تک غاروں میں<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا ظفر علی خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>وہ شمع اجالا جس نے کیا چالیس برس تک غاروں میں<br>اِک روز جھلکنے والی تھی سب دنیا کے درباروں میں</p>
           <p>رحمت کی گھٹائیں پھیل گئیں افلاک کے گنبد گنبد پر<br>وحدت کی تجلی کوند گئی آفاق کے سینا زاروں میں</p>
@@ -1197,7 +1243,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">35</span>دل جس سے زندہ ہے وہ تمنا تمہی تو ہو<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا ظفر علی خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">35</span>دل جس سے زندہ ہے وہ تمنا تمہی تو ہو<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا ظفر علی خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>دل جس سے زندہ ہے وہ تمنا تمہی تو ہو<br>ہم جس میں بس رہے ہیں وہ دنیا تمہی تو ہو</p>
           <p>پھوٹا جو سینۂ شبِ تارِ الست سے<br>اس نورِ اولیں کا اجالا تمہی تو ہو</p>
@@ -1214,9 +1260,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">36</span>سمتِ کاشی سے چلا جانبِ متھرا بادل<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: محسن کاکورویؒ ✦ قصیدۂ لامیہ</span></summary>
+        <summary><span class="naat-num">36</span>سمتِ کاشی سے چلا جانبِ متھرا بادل<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">محسن کاکورویؒ</span> ✦ Qasida-e-Lamiya</span></summary>
         <div class="naat-body">
-          <p class="naat-note">قصیدۂ لامیہ کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of Qasida-e-Lamiya.</p>
           <p>سمتِ کاشی سے چلا جانبِ متھرا بادل<br>برق کے کاندھے پہ لاتی ہے صبا گنگا جل</p>
           <p>گھر میں اشنان کریں سرو قدانِ گوکل<br>جا کے جمنا پہ نہانا بھی ہے اِک طولِ امل</p>
           <p>خبر اُڑتی ہوئی آئی ہے مہابن میں ابھی<br>کہ چلے آتے ہیں تیرتھ کو ہوا پر بادل</p>
@@ -1229,7 +1275,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">37</span>یا رب دلِ مسلم کو وہ زندہ تمنا دے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: علامہ محمد اقبالؒ ✦ دعا</span></summary>
+        <summary><span class="naat-num">37</span>یا رب دلِ مسلم کو وہ زندہ تمنا دے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">علامہ محمد اقبالؒ</span> ✦ Dua</span></summary>
         <div class="naat-body">
           <p>یا رب دلِ مسلم کو وہ زندہ تمنا دے<br>جو قلب کو گرما دے جو روح کو تڑپا دے</p>
           <p>پھر وادیِ فاراں کے ہر ذرے کو چمکا دے<br>پھر شوقِ تماشا دے پھر ذوقِ تقاضا دے</p>
@@ -1245,9 +1291,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">38</span>یا نبی سلام علیک یا رسول سلام علیک<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اکبر وارثی میرٹھیؒ سے منسوب ✦ سلام</span></summary>
+        <summary><span class="naat-num">38</span>یا نبی سلام علیک یا رسول سلام علیک<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اکبر وارثی میرٹھیؒ سے منسوب</span> ✦ Salam</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس سلام کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this salam.</p>
           <p>یا نبی سلام علیک یا رسول سلام علیک<br>یا حبیب سلام علیک صلوات اللہ علیک</p>
           <p>فخرِ آدم فخرِ حوا<br>فخرِ نوح و فخرِ یحییٰ<br>فخرِ ابراہیم و موسیٰ<br>فخرِ اسماعیل و عیسیٰ</p>
           <p>یا نبی سلام علیک یا رسول سلام علیک<br>یا حبیب سلام علیک صلوات اللہ علیک</p>
@@ -1257,7 +1303,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">39</span>اَلصَّلَاۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: روضۂ اقدس پر پیش کیا جانے والا سلام ✦ سلام</span></summary>
+        <summary><span class="naat-num">39</span>اَلصَّلَاۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">روضۂ اقدس پر پیش کیا جانے والا سلام</span> ✦ Salam</span></summary>
         <div class="naat-body">
           <p>اَلسَّلَامُ عَلَیْکَ أَیُّهَا النَّبِیُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ</p>
           <p>اَلصَّلَاۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ</p>
@@ -1272,18 +1318,18 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">40</span>وَأَحْسَنُ مِنْكَ لَمْ تَرَ قَطُّ عَيْنِيْ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: حضرت حسان بن ثابتؓ سے منسوب ✦ عربی نعت</span></summary>
+        <summary><span class="naat-num">40</span>وَأَحْسَنُ مِنْكَ لَمْ تَرَ قَطُّ عَيْنِيْ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">حضرت حسان بن ثابتؓ سے منسوب</span> ✦ Arabic Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">ترجمہ: آپ ﷺ سے زیادہ حسین میری آنکھ نے کبھی نہیں دیکھا، اور آپ ﷺ سے زیادہ خوبصورت کسی ماں نے نہیں جنا۔ آپ ﷺ ہر عیب سے پاک پیدا کیے گئے، گویا آپ ﷺ ویسے ہی پیدا کیے گئے جیسا آپ ﷺ چاہتے۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Translation: My eye has never seen anyone more handsome than you ﷺ, nor has any mother borne anyone more beautiful. You ﷺ were created free of every fault, as if created exactly as you wished.</p>
           <p>وَأَحْسَنُ مِنْكَ لَمْ تَرَ قَطُّ عَيْنِيْ<br>وَأَجْمَلُ مِنْكَ لَمْ تَلِدِ النِّسَاءُ</p>
           <p>خُلِقْتَ مُبَرَّأً مِنْ كُلِّ عَيْبٍ<br>كَأَنَّكَ قَدْ خُلِقْتَ كَمَا تَشَاءُ</p>
           <p class="poet-line">— حضرت حسان بن ثابتؓ سے منسوب</p>
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">41</span>بَانَتْ سُعَادُ فَقَلْبِيَ الْيَوْمَ مَتْبُوْلُ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: حضرت کعب بن زہیرؓ ✦ عربی قصیدہ</span></summary>
+        <summary><span class="naat-num">41</span>بَانَتْ سُعَادُ فَقَلْبِيَ الْيَوْمَ مَتْبُوْلُ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">حضرت کعب بن زہیرؓ</span> ✦ Arabic Qasida</span></summary>
         <div class="naat-body">
-          <p class="naat-note">قصیدۂ بانت سعاد کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of Qasida Banat Suad.</p>
           <p>بَانَتْ سُعَادُ فَقَلْبِيَ الْيَوْمَ مَتْبُوْلُ<br>مُتَيَّمٌ إِثْرَهَا لَمْ يُفْدَ مَكْبُوْلُ</p>
           <p>نُبِّئْتُ أَنَّ رَسُوْلَ اللّٰهِ أَوْعَدَنِيْ<br>وَالْعَفْوُ عِنْدَ رَسُوْلِ اللّٰهِ مَأْمُوْلُ</p>
           <p>إِنَّ الرَّسُوْلَ لَنُوْرٌ يُسْتَضَاءُ بِهِ<br>مُهَنَّدٌ مِنْ سُيُوْفِ اللّٰهِ مَسْلُوْلُ</p>
@@ -1292,9 +1338,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">42</span>يَا رَبِّ صَلِّ عَلَى الْمُخْتَارِ مِنْ مُضَرٍ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: امام شرف الدین بوصیریؒ ✦ قصیدۂ مضریہ</span></summary>
+        <summary><span class="naat-num">42</span>يَا رَبِّ صَلِّ عَلَى الْمُخْتَارِ مِنْ مُضَرٍ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">امام شرف الدین بوصیریؒ</span> ✦ Qasida-e-Mudariya</span></summary>
         <div class="naat-body">
-          <p class="naat-note">قصیدۂ مضریہ کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of Qasida-e-Mudariya.</p>
           <p>يَا رَبِّ صَلِّ عَلَى الْمُخْتَارِ مِنْ مُضَرٍ<br>وَالْأَنْبِيَا وَجَمِيْعِ الرُّسْلِ مَا ذُكِرُوْا</p>
           <p>وَصَلِّ رَبِّ عَلَى الْهَادِيْ وَشِيْعَتِهِ<br>وَصَحْبِهِ مَنْ لِطَيِّ الدِّيْنِ قَدْ نَشَرُوْا</p>
           <p>وَجَاهَدُوْا مَعَهُ فِي اللّٰهِ وَاجْتَهَدُوْا<br>وَهَاجَرُوْا وَلَهُ آوَوْا وَقَدْ نَصَرُوْا</p>
@@ -1309,7 +1355,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">43</span>مرحبا سیّدِ مکی مدنی العربی<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: حضرت جان محمد قدسیؒ ✦ فارسی نعت</span></summary>
+        <summary><span class="naat-num">43</span>مرحبا سیّدِ مکی مدنی العربی<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">حضرت جان محمد قدسیؒ</span> ✦ Persian Naat</span></summary>
         <div class="naat-body">
           <p>مرحبا سیّدِ مکی مدنی العربی<br>دل و جاں باد فدایت چہ عجب خوش لقبی</p>
           <p>منِ بیدل بہ جمالِ تو عجب حیرانم<br>اللہ اللہ چہ جمال است بدیں بوالعجبی</p>
@@ -1323,7 +1369,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">44</span>ماہ فرو ماند از جمالِ محمد ﷺ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: شیخ سعدی شیرازیؒ ✦ فارسی قصیدہ</span></summary>
+        <summary><span class="naat-num">44</span>ماہ فرو ماند از جمالِ محمد ﷺ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">شیخ سعدی شیرازیؒ</span> ✦ Persian Qasida</span></summary>
         <div class="naat-body">
           <p>ماہ فرو ماند از جمالِ محمد<br>سرو نباشد بہ اعتدالِ محمد</p>
           <p>قدرِ فلک را کمال و منزلتے نیست<br>در نظرِ قدرِ باکمالِ محمد</p>
@@ -1339,7 +1385,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">45</span>نسیما جانبِ بطحا گزر کن<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا عبدالرحمن جامیؒ ✦ فارسی نعت</span></summary>
+        <summary><span class="naat-num">45</span>نسیما جانبِ بطحا گزر کن<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا عبدالرحمن جامیؒ</span> ✦ Persian Naat</span></summary>
         <div class="naat-body">
           <p>نسیما جانبِ بطحا گزر کن<br>ز احوالم محمد را خبر کن</p>
           <p>توئی سلطانِ عالم یا محمد<br>ز روئے لطف سوئے من نظر کن</p>
@@ -1350,7 +1396,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">46</span>وصلی اللہ علیٰ نورٍ کزو شد نورہا پیدا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مولانا عبدالرحمن جامیؒ ✦ فارسی نعت</span></summary>
+        <summary><span class="naat-num">46</span>وصلی اللہ علیٰ نورٍ کزو شد نورہا پیدا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مولانا عبدالرحمن جامیؒ</span> ✦ Persian Naat</span></summary>
         <div class="naat-body">
           <p>وصلی اللہ علیٰ نورٍ کزو شد نورہا پیدا<br>زمیں از حبِّ او ساکن فلک در عشقِ او شیدا</p>
           <p>محمد احمد و محمود وے را خالقش بستود<br>ازو شد بودِ ہر موجود ازو شد دیدہا بینا</p>
@@ -1363,7 +1409,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">47</span>نمی دانم چہ منزل بود شب جائے کہ من بودم<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: امیر خسروؒ سے منسوب ✦ فارسی نعت</span></summary>
+        <summary><span class="naat-num">47</span>نمی دانم چہ منزل بود شب جائے کہ من بودم<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">امیر خسروؒ سے منسوب</span> ✦ Persian Naat</span></summary>
         <div class="naat-body">
           <p>نمی دانم چہ منزل بود شب جائے کہ من بودم<br>بہ ہر سو رقصِ بسمل بود شب جائے کہ من بودم</p>
           <p>پری پیکر نگارے سرو قدے لالہ رخسارے<br>سراپا آفتِ دل بود شب جائے کہ من بودم</p>
@@ -1373,7 +1419,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">48</span>کوئی گل باقی رہے گا نہ چمن رہ جائے گا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: کفایت علی کافی مراد آبادیؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">48</span>کوئی گل باقی رہے گا نہ چمن رہ جائے گا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">کفایت علی کافی مراد آبادیؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>کوئی گل باقی رہے گا نہ چمن رہ جائے گا<br>پر رسول اللہ ﷺ کا دینِ حسن رہ جائے گا</p>
           <p>ہم صفیرو! باغ میں ہے کوئی دم کا چہچہا<br>بلبلیں اڑ جائیں گی سونا چمن رہ جائے گا</p>
@@ -1385,7 +1431,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">49</span>حضور میری تو ساری بہار آپ سے ہے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: رفیق ضیاء قادری ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">49</span>حضور میری تو ساری بہار آپ سے ہے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">رفیق ضیاء قادری</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>حضور میری تو ساری بہار آپ سے ہے<br>میں بے قرار تھا میرا قرار آپ سے ہے</p>
           <p>میری تو ہستی ہی کیا ہے میرے غریب نواز<br>جو مل رہا ہے مجھے سارا پیار آپ سے ہے</p>
@@ -1398,7 +1444,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">50</span>میں تو پنجتن کا غلام ہوں<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: ڈاکٹر یوسف قمرؔ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">50</span>میں تو پنجتن کا غلام ہوں<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">ڈاکٹر یوسف قمرؔ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>میں تو پنجتن کا غلام ہوں<br>میں غلام ابنِ غلام ہوں</p>
           <p>مجھے عشق ہے تو خدا سے ہے<br>مجھے عشق ہے تو رسول سے</p>
@@ -1424,7 +1470,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">51</span>سلام اے آمنہ کے لال اے محبوبِ سبحانی<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: حفیظ جالندھریؒ ✦ سلام</span></summary>
+        <summary><span class="naat-num">51</span>سلام اے آمنہ کے لال اے محبوبِ سبحانی<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">حفیظ جالندھریؒ</span> ✦ Salam</span></summary>
         <div class="naat-body">
           <p>سلام اے آمنہ کے لال اے محبوبِ سبحانی<br>سلام اے فخرِ موجودات فخرِ نوعِ انسانی</p>
           <p>سلام اے ظلِ رحمانی سلام اے نورِ یزدانی<br>ترا نقشِ قدم ہے زندگی کی لوحِ پیشانی</p>
@@ -1442,9 +1488,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">52</span>اے رسولِ امیں خاتم المرسلیں تجھ سا کوئی نہیں<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: سید نفیس الحسینیؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">52</span>اے رسولِ امیں خاتم المرسلیں تجھ سا کوئی نہیں<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">سید نفیس الحسینیؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس نعت کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this naat.</p>
           <p>اے رسولِ امیں خاتم المرسلیں<br>تجھ سا کوئی نہیں تجھ سا کوئی نہیں</p>
           <p>ہے عقیدہ اپنا بصدق و یقیں<br>تجھ سا کوئی نہیں تجھ سا کوئی نہیں</p>
           <p>اے براہیمی و ہاشمی خوش لقب اے تو عالی نسب اے تو والا حسب<br>دودمانِ قریشی کے درِ ثمین تجھ سا کوئی نہیں تجھ سا کوئی نہیں</p>
@@ -1468,7 +1514,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">53</span>وہی رب ہے جس نے تجھ کو ہمہ تن کرم بنایا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">53</span>وہی رب ہے جس نے تجھ کو ہمہ تن کرم بنایا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اعلیٰ حضرت امام احمد رضا خانؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>وہی رب ہے جس نے تجھ کو ہمہ تن کرم بنایا<br>ہمیں بھیک مانگنے کو ترا آستاں بتایا<br>تجھے حمد ہے خدایا</p>
           <p>تمہیں حاکمِ برایا تمہیں قاسمِ عطایا<br>تمہیں دافعِ بلایا تمہیں شافعِ خطایا<br>کوئی تم سا کون آیا</p>
@@ -1482,7 +1528,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">54</span>کوئی سلیقہ ہے آرزو کا نہ بندگی میری بندگی ہے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: خالد محمود خالدؔ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">54</span>کوئی سلیقہ ہے آرزو کا نہ بندگی میری بندگی ہے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">خالد محمود خالدؔ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>کوئی سلیقہ ہے آرزو کا نہ بندگی میری بندگی ہے<br>یہ سب تمہارا کرم ہے آقا کہ بات اب تک بنی ہوئی ہے</p>
           <p>کسی کا احسان کیوں اٹھائیں کسی کو حالات کیوں بتائیں<br>تمہیں سے مانگیں گے تم ہی دو گے تمہارے در سے ہی لو لگی ہے</p>
@@ -1499,7 +1545,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">55</span>تو کجا من کجا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مظفر وارثیؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">55</span>تو کجا من کجا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مظفر وارثیؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>تو امیرِ حرم میں فقیرِ عجم<br>تیرے گن اور یہ لب میں طلب ہی طلب<br>تو عطا ہی عطا میں خطا ہی خطا<br>تو کجا من کجا</p>
           <p>تو ہے احرامِ انوار باندھے ہوئے<br>میں درودوں کی دستار باندھے ہوئے<br>کعبۂ عشق تو میں تیرے چار سو<br>تو اثر میں دعا تو کجا من کجا</p>
@@ -1511,9 +1557,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">56</span>فاصلوں کو تکلف ہے ہم سے اگر<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اقبال عظیمؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">56</span>فاصلوں کو تکلف ہے ہم سے اگر<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اقبال عظیمؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">اس نعت کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses of this naat.</p>
           <p>فاصلوں کو تکلف ہے ہم سے اگر<br>ہم بھی بے بس نہیں بے سہارا نہیں</p>
           <p>خود انہی کو پکاریں گے ہم دور سے<br>راستے میں اگر پاؤں تھک جائیں گے</p>
           <p>ہم مدینے میں تنہا نکل جائیں گے<br>اور گلیوں میں قصداً بھٹک جائیں گے</p>
@@ -1528,7 +1574,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">57</span>بھر دو جھولی مری یا محمد ﷺ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: پرنم الہ آبادیؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">57</span>بھر دو جھولی مری یا محمد ﷺ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">پرنم الہ آبادیؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>بھر دو جھولی مری یا محمد ﷺ<br>لوٹ کر میں نہ جاؤں گا خالی</p>
           <p>کچھ نواسوں کا صدقہ عطا ہو<br>در پہ آیا ہوں بن کر سوالی</p>
@@ -1546,7 +1592,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">58</span>تاجدارِ حرم ہو نگاہِ کرم<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: پیام سیہلویؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">58</span>تاجدارِ حرم ہو نگاہِ کرم<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">پیام سیہلویؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>تاجدارِ حرم ہو نگاہِ کرم<br>ہم غریبوں کے دن بھی سنور جائیں گے</p>
           <p>حامیِ بے کساں کیا کہے گا جہاں<br>آپ کے در سے خالی اگر جائیں گے</p>
@@ -1562,7 +1608,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">59</span>مدینے کا سفر ہے اور میں نم دیدہ نم دیدہ<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اقبال عظیمؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">59</span>مدینے کا سفر ہے اور میں نم دیدہ نم دیدہ<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">اقبال عظیمؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>مدینے کا سفر ہے اور میں نم دیدہ نم دیدہ<br>جبیں افسردہ افسردہ قدم لغزیدہ لغزیدہ</p>
           <p>چلا ہوں ایک مجرم کی طرح میں جانبِ طیبہ<br>نظر شرمندہ شرمندہ بدن لرزیدہ لرزیدہ</p>
@@ -1576,7 +1622,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">60</span>اے سبز گنبد والے منظور دعا کرنا<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: محمد صابر صابریؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">60</span>اے سبز گنبد والے منظور دعا کرنا<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">محمد صابر صابریؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>اے سبز گنبد والے منظور دعا کرنا<br>جب وقتِ نزع آئے دیدار عطا کرنا</p>
           <p>اے نورِ خدا آ کر آنکھوں میں سما جانا<br>یا در پہ بلا لینا یا خواب میں آ جانا</p>
@@ -1593,7 +1639,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">61</span>یا رسول اللہ ﷺ تیرے در کی فضاؤں کو سلام<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: محمد علی ظہوریؒ ✦ سلام</span></summary>
+        <summary><span class="naat-num">61</span>یا رسول اللہ ﷺ تیرے در کی فضاؤں کو سلام<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">محمد علی ظہوریؒ</span> ✦ Salam</span></summary>
         <div class="naat-body">
           <p>یا رسول اللہ ﷺ تیرے در کی فضاؤں کو سلام<br>گنبدِ خضرا کی ٹھنڈی ٹھنڈی چھاؤں کو سلام</p>
           <p>والہانہ جو طوافِ روضۂ اقدس کریں<br>مست و بے خود وجد کرتی ان ہواؤں کو سلام</p>
@@ -1607,7 +1653,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">62</span>شاہِ مدینہ یثرب کے والی<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: تنویر نقویؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">62</span>شاہِ مدینہ یثرب کے والی<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">تنویر نقویؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>شاہِ مدینہ شاہِ مدینہ یثرب کے والی<br>سارے نبی تیرے در کے سوالی</p>
           <p>جلوے ہیں سارے تیرے ہی دم سے<br>آباد عالم تیرے کرم سے</p>
@@ -1620,7 +1666,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">63</span>یوں با ادب کھڑا ہوں میں روضے کے سامنے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: مظفر وارثیؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">63</span>یوں با ادب کھڑا ہوں میں روضے کے سامنے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">مظفر وارثیؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
           <p>یوں با ادب کھڑا ہوں میں روضے کے سامنے<br>جیسے کوئی ستون ہو حجرے کے سامنے</p>
           <p>آیا ہے نام آپ ﷺ کا میری زبان پر<br>تو معتبر ہوا ہوں زمانے کے سامنے</p>
@@ -1635,9 +1681,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       <details class="naat">
-        <summary><span class="naat-num">64</span>وہ دانائے سبل ختم الرسل مولائے کل جس نے<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: علامہ محمد اقبالؒ ✦ اردو نعت</span></summary>
+        <summary><span class="naat-num">64</span>وہ دانائے سبل ختم الرسل مولائے کل جس نے<span class="tap-hint" dir="ltr" lang="en">Open ▼</span><span class="poet" dir="ltr" lang="en">Poet: <span dir="rtl" lang="ur">علامہ محمد اقبالؒ</span> ✦ Urdu Naat</span></summary>
         <div class="naat-body">
-          <p class="naat-note">بالِ جبریل کے منتخب مشہور اشعار ہیں۔</p>
+          <p class="naat-note" dir="ltr" lang="en">Selected famous verses from Bal-e-Jibril.</p>
           <p>وہ دانائے سبل ختم الرسل مولائے کل جس نے<br>غبارِ راہ کو بخشا فروغِ وادیِ سینا</p>
           <p>نگاہِ عشق و مستی میں وہی اول وہی آخر<br>وہی قرآں وہی فرقاں وہی یٰسیں وہی طٰہٰ</p>
           <p>سنائیؔ کے ادب سے میں نے غواصی نہ کی ورنہ<br>ابھی اس بحر میں باقی ہیں لاکھوں لولوئے لالا</p>
@@ -1645,29 +1691,25 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         </div>
       </details>
       </div>
-      <p id="naatEmpty">اس نام کی نعت نہیں ملی۔</p>
+      <p id="naatEmpty" dir="ltr" lang="en">No naat found with this name.</p>
     </div>
   </section>
 
   <section id="about">
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
-      <h2>تعارف</h2>
+      <h2>About</h2>
     </div>
-    <div class="card about-text">
-      <p><b>خدمتِ درود و سلام</b> اس ویب سائٹ کا مقصد ہے: نبی کریم ﷺ پر درود و سلام کی محبت کو عام کرنا اور اس سے جڑی خدمتوں کو ایک جگہ جمع کرنا، تاکہ ہر پڑھنے والا آسانی سے فائدہ اٹھا سکے۔</p>
-      <p><b>تسبیحِ درودِ پاک</b> ایپ درود شریف کی گنتی کے لیے ہے۔ اس میں ہر شخص اپنی گنتی محفوظ رکھ سکتا ہے اور سب پڑھنے والوں کی گنتی اجتماعی مجموعے میں شامل ہوتی ہے، تاکہ مل کر درود شریف پڑھنے کی برکت حاصل ہو۔</p>
-      <p><b>سیرتِ صحابہؓ</b> بلاگ میں صحابہ کرام رضی اللہ عنہم کی مکمل زندگیاں مستند حوالوں کے ساتھ پیش کی جاتی ہیں۔ ہر مضمون میں کتابوں کے حوالے اور سند کی جانچ شامل ہوتی ہے، تاکہ بات تحقیق کے ساتھ پڑھی جا سکے۔</p>
-      <p><b>نعت مقبول رسول</b> میں منتخب نعتیں، سلام اور قصیدے جمع ہیں۔ ہر نعت کے نام پر دبانے سے اس کا کلام اسی صفحے پر کھل جاتا ہے اور شاعر کا نام بھی ساتھ دیا گیا ہے۔</p>
-      <p><b>قبلہ سمت</b> کی سہولت سے اپنے شہر یا مقام سے خانہ کعبہ کی سمت معلوم کی جا سکتی ہے۔ شہر چنیں یا مقام اور کمپاس کا بٹن دبائیں؛ جب سوئی اوپر کی طرف آ جائے تو رخ قبلے کی طرف ہوگا۔</p>
-      <p class="dua">دعا کی درخواست ہے کہ اللہ تعالیٰ اس خدمت کو قبول فرمائے، اسے صدقۂ جاریہ بنائے اور پڑھنے والوں کے لیے نفع کا ذریعہ کرے۔ آمین۔</p>
+    <div class="card about-text" dir="ltr" lang="en">
+      <p><b>Khidmat-e-Durood-o-Salam</b> brings together the Tasbeeh-e-Durood-e-Pak app, the Seerat-e-Sahaba blog, selected naats, and the Qibla direction in one place.</p>
+      <p class="dua">May Allah accept this service and make it a source of benefit for every reader. Ameen.</p>
     </div>
   </section>
 
   <section id="contact">
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
-      <h2>رابطہ</h2>
+      <h2>Contact</h2>
     </div>
     <div class="card center">
       <p><a href="mailto:ishqem01@gmail.com" dir="ltr" lang="en" style="color:var(--gold3);font-weight:700;overflow-wrap:anywhere">ishqem01@gmail.com</a></p>
@@ -1677,8 +1719,8 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
 
   <footer>
     <div class="orn">✦ ✦ ✦</div>
-    <p class="services">تسبیحِ درودِ پاک ✦ سیرتِ صحابہؓ ✦ نعت مقبول رسول</p>
-    <p class="dua-line">دعا کی درخواست: <span dir="ltr" lang="en">MGSTahir</span> اور ان کے والدین کے لیے دعا فرما دیں۔ جزاکم اللہ خیراً۔</p>
+    <p class="services" dir="ltr" lang="en">Tasbeeh-e-Durood-e-Pak ✦ Seerat-e-Sahaba ✦ Naat-e-Maqbool-e-Rasool</p>
+    <p class="dua-line" dir="rtl" lang="ur">دعا کی درخواست: <span dir="ltr" lang="en">MGSTahir</span> اور ان کے والدین کے لیے دعا فرما دیں۔ جزاکم اللہ خیراً۔</p>
   </footer>
 
 </div>
@@ -1792,7 +1834,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   }
   var DIRS=["شمال","شمال مشرق","مشرق","جنوب مشرق","جنوب","جنوب مغرب","مغرب","شمال مغرب"];
   function dirName(b){return DIRS[Math.round(b/45)%8];}
-  function urNum(n){try{return n.toLocaleString("ur-PK");}catch(e){return String(n);}}
+  function urNum(n){return String(n);}
 
   function render(){
     /* Direction labels are FIXED (مغرب top, شمال right, جنوب
@@ -1855,7 +1897,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
     function attempt(highAccuracy){
       navigator.geolocation.getCurrentPosition(function(pos){
         done(); located=true;
-        showPlace(pos.coords.latitude,pos.coords.longitude,"آپ کے مقام");
+        showPlace(pos.coords.latitude,pos.coords.longitude,"Your location");
         if(heading!==null){lastStatusKey=null;render();}
         else setStatus("Location on.");
       },function(err){
@@ -2217,7 +2259,8 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         a.href=href; a.rel="noopener noreferrer"; a.textContent=title;
         var hint=document.createElement("span");
         hint.className="open-hint";
-        hint.textContent="مضمون کھولنے کے لیے یہاں دبائیں \u2190";
+        hint.setAttribute("dir","ltr"); hint.setAttribute("lang","en");
+        hint.textContent="Tap to open article \u2192";
         a.appendChild(hint);
         wrap.appendChild(a);
         var when=en.published&&en.published.$t;
@@ -2226,7 +2269,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
           if(!isNaN(d.getTime())){
           var dateEl=document.createElement("span");
           dateEl.className="post-date";
-          try{dateEl.textContent=d.toLocaleDateString("ur-PK",{day:"numeric",month:"long",year:"numeric"});}
+          try{dateEl.textContent=d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
           catch(e2){dateEl.textContent=d.toDateString();}
           wrap.appendChild(dateEl);
           }
@@ -2253,7 +2296,7 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         else if(typeof raw==="string"&&/^\d{1,6}$/.test(raw)) v=parseInt(raw,10);
         if(v!==null&&v>0&&v<=999999){
           var label=(v/100).toFixed(1).replace(/\.0$/,".0");
-          document.getElementById("appVersion").textContent="موجودہ ورژن "+label;
+          document.getElementById("appVersion").textContent="Current Version "+label;
         }
         var dl=safeHttpsUrl(d.updateUrl,"mgstahir.github.io");
         if(dl){
