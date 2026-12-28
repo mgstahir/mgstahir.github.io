@@ -315,7 +315,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 <div class="frame">
 
 
-  <header class="hero">
+  <header class="hero" id="home">
     <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</p>
     <div class="orn">✦ ✦ ✦</div>
     <h1>خدمتِ درود و سلام</h1>
@@ -325,12 +325,13 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     </div>
 
 
-    <nav aria-label="حصے">
-      <a href="#app">تسبیحِ درودِ پاک</a>
-      <a href="#qibla">قبلہ سمت</a>
-      <a href="#blog">سیرتِ صحابہؓ</a>
-      <a href="#naat">نعت مقبول رسول</a>
-      <a href="#about">تعارف</a>
+    <nav aria-label="حصے" lang="en">
+      <a href="#home" dir="ltr">Home</a>
+      <a href="#app" dir="ltr">App</a>
+      <a href="#qibla" dir="ltr">Qibla</a>
+      <a href="#blog" dir="ltr">Blog</a>
+      <a href="#naat" dir="ltr">Naat</a>
+      <a href="#contact" dir="ltr">Contact</a>
     </nav>
   </header>
 
@@ -343,8 +344,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     <div class="card">
       <p class="center"><span class="badge" id="appVersion">موجودہ ورژن 18.0</span></p>
       <div class="btns">
-        <a class="btn btn-gold" id="appDownload" href="https://mgstahir.github.io/darood-pak/download.html">ایپ ڈاؤن لوڈ کریں</a>
-        <a class="btn btn-outline" href="https://mgstahir.github.io/darood-pak/">براؤزر میں پڑھیں</a>
+        <a class="btn btn-gold" id="appDownload" href="https://mgstahir.github.io/darood-pak/download.html" dir="ltr" lang="en">Download</a>
+        <a class="btn btn-outline" href="https://mgstahir.github.io/darood-pak/" dir="ltr" lang="en">App</a>
       </div>
     </div>
   </section>
@@ -403,9 +404,9 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
         <option value="34.169,73.221">ایبٹ آباد</option>
       </select>
       <div class="btns">
-        <button type="button" class="btn btn-gold btn-wide" id="bothBtn">مقام اور کمپاس کی اجازت دیں</button>
-        <button type="button" class="btn btn-outline" id="locBtn">میری جگہ معلوم کریں</button>
-        <button type="button" class="btn btn-outline" id="compassBtn">کمپاس چالو کریں</button>
+        <button type="button" class="btn btn-gold btn-wide" id="bothBtn" dir="ltr" lang="en">Location + Compass</button>
+        <button type="button" class="btn btn-outline" id="locBtn" dir="ltr" lang="en">Location</button>
+        <button type="button" class="btn btn-outline" id="compassBtn" dir="ltr" lang="en">Compass</button>
       </div>
       <p class="heading-line" id="headingLine">کمپاس چالو کریں، رخ یہاں نظر آئے گا۔</p>
       <p class="qibla-status" id="qiblaStatus" aria-live="polite">سمت شہر کے حساب سے ہے۔</p>
@@ -428,7 +429,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
         <li>سیدنا ابوبکر صدیق رضی اللہ عنہ</li>
       </ul>
       <div class="btns">
-        <a class="btn btn-gold" href="https://seeratesahaba.blogspot.com/">بلاگ کھولیں اور پڑھیں</a>
+        <a class="btn btn-gold" href="https://seeratesahaba.blogspot.com/" dir="ltr" lang="en">Blog</a>
       </div>
     </div>
   </section>
@@ -569,9 +570,9 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     }
     if(locBusy) return;
     locBusy=true;
-    locBtn.textContent="مقام معلوم ہو رہا ہے…";
+    locBtn.textContent="Finding Location…";
     statusEl.textContent="اجازت مانگے تو اجازت دے دیں…";
-    function done(){locBusy=false;locBtn.textContent="میری جگہ معلوم کریں";}
+    function done(){locBusy=false;locBtn.textContent="Location";}
     function attempt(highAccuracy){
       navigator.geolocation.getCurrentPosition(function(pos){
         done(); located=true;
@@ -652,7 +653,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     compassStarted=true;
     window.addEventListener("deviceorientationabsolute",onOrientation,true);
     window.addEventListener("deviceorientation",onOrientation,true);
-    compassBtn.textContent="کمپاس چل رہا ہے";
+    compassBtn.textContent="Compass On";
     compassStatusEl.textContent="کمپاس چل رہا ہے۔ موبائل سیدھا رکھ کر آہستہ گھمائیں۔";
     noDataTimer=setTimeout(function(){
       noDataTimer=null;
