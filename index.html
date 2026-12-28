@@ -496,9 +496,9 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       citySelect=document.getElementById("citySelect"),
       locBtn=document.getElementById("locBtn"), compassBtn=document.getElementById("compassBtn");
   var bearing=0, heading=null, ticking=false, lastStatusKey=null;
-  var gotAbsolute=false, dataSeen=false,
-      pendingRelative=null, relativeTimer=null, hintTimer=null,
+  var dataSeen=false, hintTimer=null,
       locBusy=false, located=false;
+  var placeLat=33.067, placeLon=73.400;
   function setStatus(text){
     if(statusEl.textContent!==text) statusEl.textContent=text;
   }
@@ -551,6 +551,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   }
   function showPlace(lat,lon,label){
     bearing=qiblaBearing(lat,lon);
+    placeLat=lat; placeLon=lon;
+    updateSky(lat,lon);
     degEl.textContent=urNum(Math.round(bearing))+"°";
     dirEl.textContent=label+" سے قبلہ کی سمت: "+dirName(bearing);
     metaEl.textContent="شمال سے "+urNum(Math.round(bearing))+"° ✦ خانہ کعبہ تقریباً "+
@@ -565,9 +567,11 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   citySelect.addEventListener("change",function(){
     located=false;
     showCity();
-    setStatus("City direction shown.");
+    /* Changing city never stops the compass and never replaces
+       its live degree line. */
+    if(heading!==null){lastStatusKey=null;render();}
+    else setStatus("City direction shown.");
   });
-  showCity();
 
   /* Permissions are requested only from a tap, never on page load. */
   function requestLocation(){
@@ -584,7 +588,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       navigator.geolocation.getCurrentPosition(function(pos){
         done(); located=true;
         showPlace(pos.coords.latitude,pos.coords.longitude,"آپ کے مقام");
-        setStatus("Location on.");
+        if(heading!==null){lastStatusKey=null;render();}
+        else setStatus("Location on.");
       },function(err){
         if(err && err.code===3 && highAccuracy){
           attempt(false);
@@ -602,58 +607,226 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     attempt(true);
   }
 
+  /* ===== Background sky system (invisible, light) =====
+     Earth rotation + axial tilt + bright reference stars, like
+     the app. Computes local sidereal time from date/time and
+     longitude, the Earth rotation angle, mean obliquity (axial
+     tilt), and altitude/azimuth of reference stars (Polaris
+     first) for the current place. Polaris azimuth cross-checks
+     true north; the qibla bearing is re-derived by an
+     independent vector formula and compared. No UI at all:
+     results live in window.__qiblaSky, refreshed when the place
+     changes and once a minute. */
+  var STARS=[
+    ["Polaris",2.5303,89.2641],
+    ["Kochab",14.8451,74.1555],
+    ["Dubhe",11.0621,61.7510],
+    ["Capella",5.2782,45.9980],
+    ["Deneb",20.6905,45.2803],
+    ["Vega",18.6156,38.7837],
+    ["Arcturus",14.2610,19.1824],
+    ["Aldebaran",4.5987,16.5093],
+    ["Betelgeuse",5.9194,7.4070],
+    ["Altair",19.8464,8.8683],
+    ["Rigel",5.2423,-8.2016],
+    ["Sirius",6.7522,-16.7161],
+    ["Antares",16.4901,-26.4320],
+    ["Fomalhaut",22.9608,-29.6222]
+  ];
+  function norm360(d){return ((d%360)+360)%360;}
+  function updateSky(lat,lon){
+    try{
+      var now=new Date();
+      var jd=now.getTime()/86400000+2440587.5;
+      var T=(jd-2451545.0)/36525;
+      var era=norm360(360*(0.7790572732640+
+        1.00273781191135448*(jd-2451545.0)));
+      var gmst=norm360(280.46061837+360.98564736629*(jd-2451545.0)+
+        0.000387933*T*T-T*T*T/38710000);
+      var lst=norm360(gmst+lon);
+      var tilt=23.4392911-0.0130042*T-0.00000016*T*T+
+        0.000000504*T*T*T;
+      var phi=rad(lat), stars=[], i;
+      for(i=0;i<STARS.length;i++){
+        var ra=STARS[i][1]*15, dec=STARS[i][2], d=rad(dec);
+        var H=rad(norm360(lst-ra+180)-180);
+        var alt=Math.asin(Math.sin(d)*Math.sin(phi)+
+          Math.cos(d)*Math.cos(phi)*Math.cos(H));
+        var az=norm360(Math.atan2(Math.sin(H),
+          Math.cos(H)*Math.sin(phi)-Math.tan(d)*Math.cos(phi))*
+          180/Math.PI+180);
+        stars.push({name:STARS[i][0],raHours:STARS[i][1],
+          decDeg:dec,altDeg:alt*180/Math.PI,azDeg:az,
+          visible:alt>0});
+      }
+      /* Independent qibla azimuth by east/north vector parts */
+      var p1=rad(lat), p2=rad(MAKKAH_LAT), dl=rad(MAKKAH_LON-lon);
+      var eastC=Math.cos(p2)*Math.sin(dl);
+      var northC=Math.cos(p1)*Math.sin(p2)-
+        Math.sin(p1)*Math.cos(p2)*Math.cos(dl);
+      var az2=norm360(Math.atan2(eastC,northC)*180/Math.PI);
+      window.__qiblaSky={
+        utc:now.toISOString(), lat:lat, lon:lon,
+        julianDate:jd, earthRotationAngleDeg:era,
+        gmstDeg:gmst, localSiderealDeg:lst,
+        localSiderealHours:lst/15, axialTiltDeg:tilt,
+        polaris:stars[0], trueNorthAzDeg:0,
+        polarisNorthOffsetDeg:((stars[0].azDeg+540)%360)-180,
+        stars:stars, qiblaBearingDeg:bearing,
+        qiblaCrossCheckDeg:az2,
+        qiblaCheckDiffDeg:Math.abs(((bearing-az2+540)%360)-180)
+      };
+    }catch(err){}
+  }
+  setInterval(function(){updateSky(placeLat,placeLon);},60000);
+  showCity(); /* first place + first sky calculation together */
+
   function screenAngle(){
     return (window.screen && screen.orientation &&
       typeof screen.orientation.angle==="number") ? screen.orientation.angle : 0;
   }
-  function applyHeading(h,absolute){
-    if(absolute) gotAbsolute=true;
-    if(heading===null){heading=h;}
-    else{
-      var diff=((h-heading+540)%360)-180;
-      heading=(heading+diff*0.25+360)%360;
+
+  /* ===== Heading sources: whichever actually moves wins =====
+     Four sources can feed the needle: AbsoluteOrientationSensor,
+     Magnetometer+Accelerometer, deviceorientationabsolute /
+     webkitCompassHeading, and plain deviceorientation. A source
+     only takes control when its value is changing, a higher
+     priority changing source beats a lower one, and if the
+     controlling source stops changing for 1.5s a changing lower
+     source takes over — so one frozen route can never leave the
+     needle and degree stuck while another route is alive. */
+  var SRC_PRIORITY={abs:4,mag:3,orient:2,relative:1};
+  var sources={}, activeSource=null;
+  function applyHeading(h,source){
+    if(h===null||typeof h!=="number"||isNaN(h)) return;
+    h=norm360(h);
+    var now=Date.now();
+    var s=sources[source]||
+      (sources[source]={value:null,lastChange:0,lastSeen:0});
+    var changed=(s.value===null)||
+      Math.abs(((h-s.value+540)%360)-180)>0.4;
+    s.value=h; s.lastSeen=now;
+    if(changed) s.lastChange=now;
+    if(activeSource===null){
+      activeSource=source;
+    }else if(source!==activeSource){
+      var cur=sources[activeSource];
+      var curStale=!cur||(now-cur.lastChange>1500);
+      if(changed&&(SRC_PRIORITY[source]>SRC_PRIORITY[activeSource]||
+          curStale)){
+        activeSource=source;
+        heading=null; /* snap to the live source, no slow crawl */
+      }else{
+        return; /* a live higher-priority source keeps control */
+      }
     }
     dataSeen=true;
     if(hintTimer){clearTimeout(hintTimer);hintTimer=null;}
+    if(heading===null){
+      heading=h;
+    }else{
+      var diff=((h-heading+540)%360)-180;
+      /* Fast follow so the degree visibly moves with the phone;
+         a big jump snaps straight there. */
+      var f=Math.abs(diff)>25?1:0.7;
+      heading=norm360(heading+diff*f);
+    }
     if(!ticking){
       ticking=true;
       requestAnimationFrame(function(){render();ticking=false;});
     }
   }
   function onOrientation(e){
-    var h=null, absolute=false;
-    if(typeof e.webkitCompassHeading==="number" && !isNaN(e.webkitCompassHeading)){
-      h=e.webkitCompassHeading; absolute=true;
+    var h=null, source=null;
+    if(typeof e.webkitCompassHeading==="number" &&
+        !isNaN(e.webkitCompassHeading)){
+      h=e.webkitCompassHeading; source="orient";
     }else if(typeof e.alpha==="number" && !isNaN(e.alpha)){
       /* Android Chrome: absolute alpha is measured from north,
          so the heading the phone faces is 360 - alpha. */
       h=(360-e.alpha)%360;
-      absolute=(e.absolute===true || e.type==="deviceorientationabsolute");
+      source=(e.absolute===true||
+        e.type==="deviceorientationabsolute")?"orient":"relative";
     }
     if(h===null) return;
-    h=(h+screenAngle()+360)%360;
-    if(absolute){
-      if(relativeTimer){clearTimeout(relativeTimer);relativeTimer=null;}
-      pendingRelative=null;
-      applyHeading(h,true);
-    }else if(!gotAbsolute){
-      /* Relative-only data can point the wrong way, so give the
-         absolute compass a moment to arrive before using it.
-         If absolute data shows up later it takes over above. */
-      if(heading!==null){
-        applyHeading(h,false);
-      }else{
-        pendingRelative=h;
-        if(!relativeTimer){
-          relativeTimer=setTimeout(function(){
-            relativeTimer=null;
-            if(!gotAbsolute && pendingRelative!==null){
-              applyHeading(pendingRelative,false);
-            }
-          },1000);
-        }
-      }
+    applyHeading(h+screenAngle(),source);
+  }
+
+  /* ===== Generic Sensor routes ===== */
+  var genericSensors=[], magStarted=false,
+      lastAccel=null, lastMag=null;
+  function magHeading(){
+    if(!lastAccel||!lastMag) return;
+    var aLen=Math.sqrt(lastAccel.x*lastAccel.x+
+      lastAccel.y*lastAccel.y+lastAccel.z*lastAccel.z);
+    if(aLen<1) return;
+    var ux=lastAccel.x/aLen, uy=lastAccel.y/aLen,
+        uz=lastAccel.z/aLen; /* up, in device coordinates */
+    /* Magnetic field with the up part removed points north */
+    var dot=lastMag.x*ux+lastMag.y*uy+lastMag.z*uz;
+    var nx=lastMag.x-dot*ux, ny=lastMag.y-dot*uy,
+        nz=lastMag.z-dot*uz;
+    var nLen=Math.sqrt(nx*nx+ny*ny+nz*nz);
+    if(nLen<1) return;
+    nx/=nLen; ny/=nLen; nz/=nLen;
+    /* east = north x up; heading of the phone's top edge (Y) */
+    var ey=nz*ux-nx*uz;
+    var h=Math.atan2(ey,ny)*180/Math.PI;
+    applyHeading(h+screenAngle(),"mag");
+  }
+  function startMagSensors(){
+    if(magStarted) return;
+    if(typeof Magnetometer==="undefined"||
+        typeof Accelerometer==="undefined") return;
+    try{
+      var acc=new Accelerometer({frequency:30});
+      var mag=new Magnetometer({frequency:30});
+      acc.addEventListener("reading",function(){
+        lastAccel={x:acc.x,y:acc.y,z:acc.z}; magHeading();
+      });
+      mag.addEventListener("reading",function(){
+        lastMag={x:mag.x,y:mag.y,z:mag.z}; magHeading();
+      });
+      acc.addEventListener("error",function(){});
+      mag.addEventListener("error",function(){});
+      acc.start(); mag.start();
+      genericSensors.push(acc); genericSensors.push(mag);
+      magStarted=true;
+    }catch(err){}
+  }
+  function startGenericSensors(){
+    var i;
+    for(i=0;i<genericSensors.length;i++){
+      try{genericSensors[i].stop();}catch(err){}
     }
+    genericSensors=[]; magStarted=false;
+    lastAccel=null; lastMag=null;
+    if(!window.isSecureContext) return;
+    if(typeof AbsoluteOrientationSensor!=="undefined"){
+      try{
+        var abs=new AbsoluteOrientationSensor(
+          {frequency:30,referenceFrame:"screen"});
+        abs.addEventListener("reading",function(){
+          var q=abs.quaternion;
+          if(!q||q.length<4) return;
+          var x=q[0], y=q[1], z=q[2], w=q[3];
+          /* Device top edge (Y axis) in the East-North-Up frame:
+             heading clockwise from north. Screen frame, so no
+             extra screen-angle correction. */
+          var h=Math.atan2(2*(x*y-w*z),
+            1-2*(x*x+z*z))*180/Math.PI;
+          applyHeading(h,"abs");
+        });
+        abs.addEventListener("error",function(){
+          startMagSensors();
+        });
+        abs.start();
+        genericSensors.push(abs);
+      }catch(err){}
+    }
+    /* Magnetometer route runs alongside; arbitration above lets
+       whichever route is actually changing drive the needle. */
+    startMagSensors();
   }
   function startCompass(){
     /* Re-attach on every tap so a fresh tap always restarts
@@ -662,6 +835,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     window.removeEventListener("deviceorientation",onOrientation,true);
     window.addEventListener("deviceorientationabsolute",onOrientation,true);
     window.addEventListener("deviceorientation",onOrientation,true);
+    sources={}; activeSource=null;
+    startGenericSensors();
     compassBtn.textContent="Compass On";
     dataSeen=false;
     if(heading===null){
@@ -682,11 +857,15 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     },10000);
   }
   function requestCompass(){
-    if(typeof DeviceOrientationEvent==="undefined"){
+    var hasGeneric=
+      (typeof AbsoluteOrientationSensor!=="undefined")||
+      (typeof Magnetometer!=="undefined");
+    if(typeof DeviceOrientationEvent==="undefined"&&!hasGeneric){
       setStatus("No compass on this device.");
       return;
     }
-    if(typeof DeviceOrientationEvent.requestPermission==="function"){
+    if(typeof DeviceOrientationEvent!=="undefined"&&
+        typeof DeviceOrientationEvent.requestPermission==="function"){
       /* iOS Safari: must be called straight from the tap.
          Listen either way — on Android the events can still
          arrive even if this call is refused. */
