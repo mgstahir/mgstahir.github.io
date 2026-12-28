@@ -331,10 +331,10 @@ ul.articles a .open-hint{display:block;color:var(--gold2);font-size:16px;font-we
 .feat li{padding:8px 4px;border-bottom:1px dashed rgba(201,162,39,.35);font-size:20px;font-weight:600}
 .feat li:last-child{border-bottom:none}
 .feat b{color:var(--gold3)}
-.naat-search{width:100%;max-width:560px;margin:6px auto 18px;display:block;
-  font-family:inherit;font-size:21px;font-weight:700;line-height:1.9;color:#1c1603;text-align:center;
+.naat-search{width:100%;max-width:320px;margin:2px auto 14px;display:block;
+  font-family:inherit;font-size:18px;font-weight:700;line-height:1.8;color:#1c1603;text-align:center;
   background:linear-gradient(180deg,#fff8dc,var(--gold3) 55%,var(--gold2));
-  border:2px solid var(--gold);border-radius:14px;padding:6px 14px 12px;min-height:56px}
+  border:2px solid var(--gold);border-radius:12px;padding:2px 12px 8px;min-height:46px}
 details.naat{margin:12px 0;border:1.5px solid rgba(232,200,90,.75);border-radius:15px;
   background:linear-gradient(165deg,#145c3e,#0a3a28 55%,#05261a);
   box-shadow:inset 0 2px 0 rgba(255,248,220,.65),inset 0 -10px 16px rgba(0,0,0,.38),
@@ -442,7 +442,6 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   background:radial-gradient(circle at 35% 28%,#fff8dc,var(--gold2) 45%,var(--gold) 78%,#8a6d12);
   box-shadow:inset 0 1px 0 #fff8dc,inset 0 -3px 5px rgba(90,66,4,.6),0 4px 0 rgba(2,19,12,.8),0 8px 13px rgba(0,0,0,.45)}
 .naat-body .naat-note{color:var(--muted);font-size:17px;font-weight:500;line-height:2}
-#naatCount{display:none;text-align:center;color:var(--gold3);font-weight:700;font-size:18px;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -474,17 +473,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
       <h2>تسبیحِ درودِ پاک</h2>
-      <p class="sec-tag">درود شریف کی گنتی اور اجتماعی مجموعہ</p>
     </div>
     <div class="card">
       <p class="center"><span class="badge" id="appVersion">موجودہ ورژن 18.0</span></p>
-      <p>تسبیحِ درودِ پاک ایپ میں درود شریف کی گنتی آسان انداز میں کی جا سکتی ہے اور تمام پڑھنے والوں کی گنتی اجتماعی مجموعے میں شامل ہوتی ہے۔</p>
-      <ul class="feat">
-        <li><b>درود شریف کی تسبیح</b> — روزانہ کی گنتی محفوظ رہتی ہے</li>
-        <li><b>اجتماعی مجموعہ</b> — سب کی گنتی ایک مجموعے میں جمع ہوتی ہے</li>
-        <li><b>نعت و سلام</b> — منتخب نعتیں ایپ کے اندر پڑھی جا سکتی ہیں</li>
-        <li><b>قبلہ سمت</b> — اپنے مقام سے قبلے کی سمت معلوم کریں</li>
-      </ul>
       <div class="btns">
         <a class="btn btn-gold" id="appDownload" href="https://mgstahir.github.io/darood-pak/download.html" rel="noopener noreferrer" dir="ltr" lang="en">Download</a>
         <a class="btn btn-outline" href="https://mgstahir.github.io/darood-pak/" rel="noopener noreferrer" dir="ltr" lang="en">App</a>
@@ -583,12 +574,9 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
     <div class="sec-head">
       <div class="orn">✦ ✦ ✦</div>
       <h2>نعت مقبول رسول</h2>
-      <p class="sec-tag">64 منتخب نعتیں، سلام اور قصیدے</p>
     </div>
     <div class="card">
-      <p class="center">کل <b>64</b> نعتیں، سلام اور قصیدے ہیں۔ نعت کے نام پر دبائیں، اس کے اشعار اسی صفحے پر کھل جائیں گے۔ تلاش کے خانے میں نعت یا شاعر کا نام لکھ کر بھی ڈھونڈ سکتے ہیں۔</p>
-      <input class="naat-search" id="naatSearch" type="search" placeholder="نعت یا شاعر کا نام تلاش کریں…" aria-label="نعت یا شاعر کا نام تلاش کریں">
-      <p id="naatCount" aria-live="polite"></p>
+      <input class="naat-search" id="naatSearch" type="search" placeholder="تلاش…" aria-label="نعت یا شاعر کا نام تلاش کریں">
       <div id="naatList">
       <details class="naat">
         <summary><span class="naat-num">1</span>مصطفیٰ جانِ رحمت پہ لاکھوں سلام<span class="tap-hint">کھولیں ▼</span><span class="poet">شاعر: اعلیٰ حضرت امام احمد رضا خانؒ ✦ سلام</span></summary>
@@ -2173,7 +2161,6 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
   var naatSearch=document.getElementById("naatSearch");
   if(naatSearch){
     var naatItems=document.querySelectorAll("#naatList details.naat");
-    var naatCount=document.getElementById("naatCount");
     function naatNorm(s){
       return s.replace(/[\u064B-\u065F\u0670\u0640]/g,"")
         .replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ہ")
@@ -2195,14 +2182,6 @@ details.naat summary .naat-num{display:inline-flex;align-items:center;justify-co
         if(hit) visible++;
       }
       document.getElementById("naatEmpty").style.display=visible?"none":"block";
-      if(naatCount){
-        if(words.length){
-          naatCount.textContent=naatItems.length+" میں سے "+visible+" نعتیں نظر آ رہی ہیں۔";
-          naatCount.style.display="block";
-        }else{
-          naatCount.style.display="none";
-        }
-      }
     });
   }
   /* ---------- Blog feed ---------- */
