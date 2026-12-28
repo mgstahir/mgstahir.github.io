@@ -133,6 +133,7 @@ footer .dua-line{color:var(--muted);font-weight:400;font-size:16px;line-height:2
 .qibla-dir{font-size:clamp(22px,5.5vw,28px);color:#fff;font-weight:700;line-height:2;margin:0}
 .qibla-meta{color:var(--muted);font-size:18px;margin:2px 0}
 .qibla-status{color:var(--gold3);font-size:18px;font-weight:600;margin:8px auto 0;max-width:640px}
+.qibla-legend{color:var(--gold3);font-size:17px;font-weight:600;line-height:2;margin:10px auto 0;max-width:640px}
 .city-label{display:block;font-weight:700;color:var(--gold3);font-size:20px;margin-top:12px}
 .city-select{width:100%;max-width:460px;margin:6px auto 0;display:block;
   font-family:inherit;font-size:21px;font-weight:700;line-height:1.9;color:#1c1603;text-align:center;
@@ -373,27 +374,48 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
           <circle cx="160" cy="160" r="118" fill="#fffdf2" stroke="rgba(138,109,18,.65)" stroke-width="2"/>
           <g id="dial">
             <g id="ticks"></g>
-            <text x="160" y="66" text-anchor="middle" fill="#7a1414" font-size="28" font-weight="700" font-family="inherit">شمال</text>
-            <text x="160" y="288" text-anchor="middle" fill="#062e1f" font-size="24" font-weight="700" font-family="inherit">جنوب</text>
-            <text x="266" y="172" text-anchor="middle" fill="#062e1f" font-size="24" font-weight="700" font-family="inherit">مشرق</text>
-            <text x="54" y="172" text-anchor="middle" fill="#062e1f" font-size="24" font-weight="700" font-family="inherit">مغرب</text>
           </g>
+          <!-- Qibla needle + Kaaba: FIXED on the qibla bearing
+               (268° here = west, left side). It never rotates
+               with the phone and never moves to north. -->
           <g id="needle">
-            <polygon points="160,244 178,160 142,160" fill="#0a3d29" stroke="#fff8dc" stroke-width="3" stroke-linejoin="round"/>
-            <polygon points="160,50 186,170 160,146 134,170" fill="#c1272d" stroke="#fff8dc" stroke-width="3.5" stroke-linejoin="round"/>
-            <polygon points="160,68 173,160 160,144 147,160" fill="#f2c94c" stroke="#8a6d12" stroke-width="1.5" stroke-linejoin="round"/>
-            <g transform="translate(160 42)">
-              <circle cx="0" cy="0" r="31" fill="#fffdf2" stroke="#c1272d" stroke-width="3.5"/>
-              <rect x="-23" y="-19" width="46" height="38" rx="5" fill="#111" stroke="#e8c85a" stroke-width="3.5"/>
-              <rect x="-23" y="-10" width="46" height="9" fill="#e8c85a"/>
-              <rect x="6" y="4" width="10" height="15" fill="#e8c85a"/>
+            <polygon points="160,238 174,160 146,160" fill="#0a3d29" stroke="#fff8dc" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="160,52 184,168 160,146 136,168" fill="#c1272d" stroke="#fff8dc" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="160,70 171,158 160,144 149,158" fill="#f2c94c" stroke="#8a6d12" stroke-width="1.5" stroke-linejoin="round"/>
+            <g transform="translate(160 36)">
+              <circle cx="0" cy="0" r="22" fill="#fffdf2" stroke="#c1272d" stroke-width="3.5"/>
+              <rect x="-16" y="-14" width="32" height="28" rx="4" fill="#111" stroke="#e8c85a" stroke-width="3"/>
+              <rect x="-16" y="-7" width="32" height="7" fill="#e8c85a"/>
+              <rect x="4" y="3" width="7" height="11" fill="#e8c85a"/>
             </g>
           </g>
-          <polygon points="160,2 146,26 174,26" fill="#c1272d" stroke="#fff8dc" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Phone-direction arrow: separate blue arrow that
+               rotates with the compass heading on the fixed dial.
+               Hidden until real heading data arrives. When it
+               aligns with the red qibla needle, the phone faces
+               the qibla. -->
+          <g id="phoneArrow" opacity="0">
+            <polygon points="160,60 177,170 160,151 143,170" fill="#1458a6" stroke="#fffdf2" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="160,78 168,156 160,146 152,156" fill="#7db8f0" stroke="none"/>
+            <circle cx="160" cy="196" r="9" fill="#1458a6" stroke="#fffdf2" stroke-width="3"/>
+          </g>
+          <!-- Cardinal labels drawn last, inside the dial, so
+               شمال at the top (and مغرب on the left) always stay
+               fully visible — never covered by needle or Kaaba. -->
+          <g font-family="inherit" font-weight="700" text-anchor="middle"
+             stroke="#fffdf2" stroke-width="5" stroke-linejoin="round" style="paint-order:stroke">
+            <text x="160" y="86" fill="#7a1414" font-size="27">شمال</text>
+            <text x="160" y="254" fill="#062e1f" font-size="25">جنوب</text>
+            <text x="240" y="170" fill="#062e1f" font-size="25">مشرق</text>
+            <text x="80" y="170" fill="#062e1f" font-size="25">مغرب</text>
+          </g>
+          <!-- North marker at the very top of the dial -->
+          <polygon points="160,4 147,27 173,27" fill="#c1272d" stroke="#fff8dc" stroke-width="2.5" stroke-linejoin="round"/>
           <circle cx="160" cy="160" r="19" fill="#e8c85a" stroke="#062e1f" stroke-width="3"/>
           <circle cx="160" cy="160" r="8" fill="#c1272d" stroke="#fff8dc" stroke-width="2"/>
         </svg>
       </div>
+      <p class="qibla-legend">سرخ سوئی اور خانہ کعبہ قبلہ کی طرف ثابت ہیں ✦ نیلا تیر موبائل کا رخ ہے — نیلا تیر سرخ سوئی پر آ جائے تو رخ قبلہ کی طرف ہے۔</p>
       <p class="qibla-deg" id="qiblaDeg">—</p>
       <p class="qibla-dir" id="qiblaDir">قبلہ کی سمت</p>
       <p class="qibla-meta" id="qiblaMeta"></p>
@@ -491,6 +513,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   /* ---------- Qibla ---------- */
   var MAKKAH_LAT=21.4225, MAKKAH_LON=39.8262;
   var needle=document.getElementById("needle"),
+      phoneArrow=document.getElementById("phoneArrow"),
       degEl=document.getElementById("qiblaDeg"), dirEl=document.getElementById("qiblaDir"),
       metaEl=document.getElementById("qiblaMeta"), statusEl=document.getElementById("qiblaStatus"),
       citySelect=document.getElementById("citySelect"),
@@ -533,20 +556,31 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   function urNum(n){try{return n.toLocaleString("ur-PK");}catch(e){return String(n);}}
 
   function render(){
-    /* The dial face and its شمال/مشرق/جنوب/مغرب labels never move.
-       Only the qibla needle rotates: bearing minus the heading the
-       phone faces. Before the compass starts (heading null) the
-       needle rests on the qibla bearing; once it runs, turning the
-       phone brings the needle to the fixed top marker when the
-       phone faces the qibla. */
-    var angle=((bearing-(heading===null?0:heading))%360+360)%360;
-    needle.setAttribute("transform","rotate("+angle.toFixed(1)+" 160 160)");
+    /* Fixed dial, north (شمال) always at the top. The red qibla
+       needle and Kaaba marker are FIXED on the qibla bearing —
+       268° from Pakistan, so they sit on the west (مغرب, left)
+       side and never move to north. The separate blue arrow
+       shows the direction the phone faces and rotates with the
+       compass heading; when the blue arrow aligns with the red
+       qibla needle, the phone faces the qibla. The blue arrow
+       stays hidden until real heading data arrives. */
+    needle.setAttribute("transform",
+      "rotate("+bearing.toFixed(1)+" 160 160)");
     if(heading!==null){
-      var deg=Math.round(heading)%360, key=deg+"|"+Math.round(bearing);
+      phoneArrow.setAttribute("opacity","1");
+      phoneArrow.setAttribute("transform",
+        "rotate("+heading.toFixed(1)+" 160 160)");
+      var deg=Math.round(heading)%360;
+      var diff=Math.abs(((heading-bearing+540)%360)-180);
+      var aligned=diff<=6;
+      var key=deg+"|"+Math.round(bearing)+"|"+(aligned?1:0);
       if(key!==lastStatusKey){
         lastStatusKey=key;
-        setStatus("Compass "+deg+"° · Qibla "+Math.round(bearing)+"°");
+        setStatus("Compass "+deg+"° · Qibla "+Math.round(bearing)+"°"+
+          (aligned?" · Facing Qibla ✓":""));
       }
+    }else{
+      phoneArrow.setAttribute("opacity","0");
     }
   }
   function showPlace(lat,lon,label){
