@@ -1,0 +1,31 @@
+name: unzip
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'github-darood-19.1.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace darood-pak with package contents
+        run: |
+          set -e
+          test -f github-darood-19.1.zip
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -o github-darood-19.1.zip -d /tmp/pkg
+          test -d /tmp/pkg/darood-pak
+          test -f /tmp/pkg/darood-pak/index.html
+          test -f /tmp/pkg/darood-pak/download.html
+          rm -rf darood-pak
+          cp -r /tmp/pkg/darood-pak ./darood-pak
+          rm -f github-darood-19.1.zip
+          rm -f .github/workflows/unzip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Darood 19.1"
+          git push
