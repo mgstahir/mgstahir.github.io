@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icon-512.png">
-  <title>تسبیحِ درودِ پاک v19.1</title>
+  <title>تسبیحِ درودِ پاک v19.2</title>
   <style>
 @font-face{font-family:'DigitalKhattIndoPak';src:url('fonts/arabic-quranic.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'DaroodFont1';src:url('fonts/f01.ttf');font-display:swap}
@@ -449,12 +449,12 @@
   </script>
 </head>
 <body>
-<!-- v19.1 download banner: browser / older-than-19.1 only, never inside the 19.1 app. Hidden by default; script shows it only when NOT in native app. -->
-<a id="downloadBannerV191" href="download.html" style="display:none;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v19.1 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
+<!-- v19.2 download banner: browser / older-than-19.2 only, never inside the 19.2 app. Hidden by default; script shows it only when NOT in native app. -->
+<a id="downloadBannerV192" href="download.html" style="display:none;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v19.2 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
 <script>
 (function(){try{
 var inNativeApp=!!(window.AndroidData||window.AndroidAuth||window.AndroidBrowser||window.AndroidDevice||window.AndroidQibla||window.AndroidShare||location.protocol==='file:');
-if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='block';
+if(!inNativeApp)document.getElementById('downloadBannerV192').style.display='block';
 }catch(e){}})();
 </script>
 
@@ -530,7 +530,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
   <!-- 1. MAIN VIEW -->
   <div class="view active" id="mainView">
     <div class="top-bar" data-layout="topbar">
-      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v19.1</span>
+      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v19.2</span>
       <div style="display:flex; gap:4px; align-items:center;">
         <button class="lib-nav-btn" id="menuBtn" onclick="toggleSideMenu(true)">☰ Menu</button>
         <button class="install-btn" id="installBtn" style="display:none" onclick="installPWA()">📲 انسٹال</button>
@@ -633,7 +633,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
         <button class="settings-row" onclick="showSettingsPage('terms')"><span>Terms &amp; Conditions</span><span style="color:#f8de7e;">&gt;</span></button>
         <button class="settings-row" onclick="logoutUser()"><span style="color:#fda4af;">Log out</span><span style="color:#f8de7e;">&gt;</span></button>
       </div>
-      <div style="text-align:center;color:#cce0da;font-size:14px;">Version 19.1</div>
+      <div style="text-align:center;color:#cce0da;font-size:14px;">Version 19.2</div>
     </div>
     <div id="settingsPage" dir="ltr" lang="en" style="width:100%;display:none;">
       <div class="settings-card"><div class="settings-text" id="settingsPageText" dir="ltr" lang="en"></div></div>
@@ -1122,6 +1122,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
       <div class="tabs">
         <div class="tab active" id="tabCommunity" onclick="switchTab('community')">🌍 حلقہ / ممبرز</div>
         <div class="tab" id="tabAuth" onclick="switchTab('auth')">👤 ای میل اکاؤنٹ</div>
+        <div class="tab" id="tabGuests" style="display:none;" onclick="switchTab('guests')">👥 مہمان</div>
       </div>
 
       <div id="viewCommunity">
@@ -1134,6 +1135,14 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
             ممبرز کی فہرست لوڈ ہو رہی ہے...
           </div>
         </div>
+        <button class="btn-secondary" onclick="closeModal()">بند کریں</button>
+      </div>
+
+      <div id="viewGuests" style="display:none;">
+        <h3>👥 مہمان (Guest) فہرست</h3>
+        <p style="font-size:12px; color:#b5cfc8; text-align:center; margin-bottom:10px;">یہ فہرست صرف ایڈمن کو نظر آتی ہے۔</p>
+        <div id="adminGuestsList" style="max-height:300px;overflow-y:auto;background:rgba(0,0,0,0.22);border-radius:12px;padding:6px;font-size:12.5px;color:#dcebe7;">مہمانوں کی فہرست لوڈ ہو رہی ہے...</div>
+        <button class="btn-secondary" onclick="loadAdminGuests()">مہمان فہرست دوبارہ لوڈ کریں</button>
         <button class="btn-secondary" onclick="closeModal()">بند کریں</button>
       </div>
 
@@ -1184,6 +1193,9 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
     // menu/tasbih/arrow/login dead, ayat empty, count 0.
     let presenceMap = {};
     let dailyTotalsCache = {};
+    let dailyStartCache = {};
+    let _dailyStartBusy = false;
+    let _dailyStartDeniedAt = 0;
     let pendingDaily = {};
     let _dailyDeniedAt = 0; // dailyTotals rules not live yet: never block main sync
     let _presenceDenied = false;
@@ -1631,7 +1643,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
         todayKey = nowKey;
         todayCount = parseInt(localStorage.getItem('durood_today_' + todayKey) || '0');
         loadDailyAyat();
-        updateUI();
+        updateUI(); ensureDailyStart(); renderDailyTotals();
       }
     }
     setInterval(checkMidnightRollover, 60000);
@@ -1951,6 +1963,23 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
         if (btn && !currentUser.emailVerified) btn.textContent = 'ای میل تصدیق کریں';
       }
     }
+    async function loadAdminGuests() {
+      const box = document.getElementById('adminGuestsList');
+      if (!box || !isAdminUser || !currentUser) return;
+      box.textContent = 'مہمانوں کی فہرست لوڈ ہو رہی ہے...';
+      try {
+        const r = await restDbAuth('GET', 'guests', undefined, currentUser);
+        if (r.status === 401 || r.status === 403) { box.textContent = 'مہمان فہرست کی اجازت ابھی لائیو نہیں ہے۔ نئے رول لگنے کے بعد یہ فہرست نظر آئے گی۔'; return; }
+        if (r.status !== 200) { box.textContent = 'مہمان فہرست لوڈ نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔'; return; }
+        const data = (r.data && typeof r.data === 'object') ? r.data : {};
+        const list = Object.keys(data).map((id) => ({ id, count: Number(data[id] && data[id].localTotal) || 0, lastSeen: Number(data[id] && data[id].lastSeen) || 0 }))
+          .sort((a,b) => b.count - a.count);
+        if (!list.length) { box.textContent = 'ابھی کوئی مہمان ریکارڈ نہیں ہے۔'; return; }
+        const sum = list.reduce((s,g) => s + g.count, 0);
+        box.innerHTML = '<div style="margin-bottom:6px;">کل مہمان: <strong style="color:#f8de7e;">' + list.length.toLocaleString() + '</strong> • مہمانوں کی کل گنتی: <strong style="color:#f8de7e;">' + sum.toLocaleString() + '</strong></div>' +
+          list.map((g,i) => '<div class="leader-item"><span>' + (i+1) + '. مہمان ' + escapeHtml(g.id.slice(-6)) + '</span><strong style="color:#f8de7e;">' + g.count.toLocaleString() + '</strong></div>').join('');
+      } catch (e) { box.textContent = 'مہمان فہرست لوڈ نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔'; }
+    }
     function renderLeaderboard() {
       if (lastLeaderboard === null) return;
       const box = document.getElementById('leaderboardList');
@@ -1983,8 +2012,8 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
     // Fields: message, messageUntil (ms epoch), minVersion (versionCode),
     // updateUrl, updateMessage. Cached in localStorage so it also works
     // offline; absent/expired fields simply show nothing.
-    const APP_VERSION_CODE = 1917;
-    const APP_VERSION_NAME = '19.1';
+    const APP_VERSION_CODE = 1920;
+    const APP_VERSION_NAME = '19.2';
     try { document.getElementById('versionBadge').textContent = '✨ تسبیحِ درودِ پاک v' + APP_VERSION_NAME; document.title = 'تسبیحِ درودِ پاک v' + APP_VERSION_NAME; } catch (e) {}
     let liveUpdateUrl = '';
     // Live design: chhoti design tabdeeliyan bina reinstall ke.
@@ -2516,7 +2545,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
       // cloud value must show too (stale reads only lower it briefly).
       lastGlobalTotal = Math.max(0, num - inFlight);
       try { localStorage.setItem('durood_global_cache', String(lastGlobalTotal)); } catch (e) {}
-      renderGlobalTotal();
+      renderGlobalTotal(); renderDailyTotals(); ensureDailyStart();
     }
     function showFeatureToast(msg) {
       try {
@@ -2702,7 +2731,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
     // while a REST fetch was in flight, that REST result is skipped.
     const REST_NODES = ['users', 'globalTotal', 'appLive', 'naats_approved',
       'adminNotice', 'custom_durood', 'custom_azkar', 'custom_duas',
-      'customHadiths', 'customAyat', 'presence', 'dailyTotals'];
+      'customHadiths', 'customAyat', 'presence', 'dailyTotals', 'dailyStart'];
     let _restLoading = false;
     // Direct database REST (17.7): native AndroidData bridge first
     // (plain HTTPS, ETag support, no WebView/CORS), fetch fallback on
@@ -2792,6 +2821,11 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
         if (data !== null && !isObj) return;
         presenceMap = isObj ? data : {};
         renderLeaderboard();
+      } else if (node === 'dailyStart') {
+        if (data !== null && !isObj) return;
+        dailyStartCache = isObj ? data : {};
+        try { localStorage.setItem('durood_daily_start_cache', JSON.stringify(dailyStartCache)); } catch (e) {}
+        renderDailyTotals(); ensureDailyStart();
       } else if (node === 'dailyTotals') {
         if (data !== null && !isObj) return;
         dailyTotalsCache = isObj ? data : {};
@@ -3722,13 +3756,14 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
       if(typeof auth!=='undefined'&&auth&&auth.signOut){try{const r=auth.signOut();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
       popupMsg(unsent>0?'آپ لاگ آؤٹ ہو گئے ہیں۔ غیر بھیجی گنتی اسی فون پر محفوظ ہے، دوبارہ لاگ اِن کرنے پر بھیجی جائے گی۔':'آپ لاگ آؤٹ ہو گئے ہیں۔ آپ کی گنتی کلاؤڈ میں محفوظ ہے، دوبارہ لاگ اِن کرنے پر واپس آ جائے گی۔');
     }
-    function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
+    function openModal() { document.getElementById('modalBg').style.display = 'flex'; var gt=document.getElementById('tabGuests'); if(gt) gt.style.display = isAdminUser ? '' : 'none'; if(!isAdminUser && document.getElementById('viewGuests').style.display!=='none') switchTab('community'); }
     function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
     function switchTab(name) {
-      ['community', 'auth'].forEach(t => {
+      if(name==='guests' && !isAdminUser) name='community'; ['community', 'auth', 'guests'].forEach(t => {
         document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === name) ? 'block' : 'none';
         document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === name);
       });
+      if (name === 'guests') { try { loadAdminGuests(); } catch(e) {} }
     }
 
     function openHadithSection(){if(listening)toggleMic();renderHadiths();switchView('hadithView');}
@@ -4232,6 +4267,53 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
 
     // ===== 19.0: Settings / Iltimas / Admin global / Daily totals / Presence =====
     try { dailyTotalsCache = JSON.parse(localStorage.getItem('durood_daily_cache') || '{}') || {}; } catch (e) {}
+    try { dailyStartCache = JSON.parse(localStorage.getItem('durood_daily_start_cache') || '{}') || {}; } catch (e) {}
+    // 19.2: daily collective derived from cloud globalTotal.
+    // dailyStart/<date> = globalTotal at first sight that day (set once,
+    // ETag-guarded; rules allow create-only). Daily = global - start,
+    // so old-version, guest and manual counting all included because
+    // they all enter globalTotal. dailyTotals history kept as fallback.
+    async function ensureDailyStart() {
+      try {
+        if (_dailyStartBusy || !navigator.onLine) return;
+        if (_dailyStartDeniedAt && Date.now() - _dailyStartDeniedAt < 600000) return;
+        const k = getLocalDateKey();
+        if (isFinite(Number(dailyStartCache[k])) && dailyStartCache[k] !== undefined && dailyStartCache[k] !== null) return;
+        if (!(lastGlobalTotal > 0)) return;
+        _dailyStartBusy = true;
+        const g = await restDb('GET', 'dailyStart/' + k);
+        if (g.status === 401 || g.status === 403) { _dailyStartDeniedAt = Date.now(); return; }
+        if (g.status !== 200) return;
+        if (g.data !== null && isFinite(Number(g.data))) {
+          dailyStartCache[k] = Number(g.data);
+        } else {
+          const startVal = lastGlobalTotal;
+          const put = await restDb('PUT', 'dailyStart/' + k, startVal, '', g.etag);
+          if (put.status >= 200 && put.status < 300) { dailyStartCache[k] = startVal; markNodeWrite('dailyStart'); }
+          else if (put.status === 412) {
+            const g2 = await restDb('GET', 'dailyStart/' + k);
+            if (g2.status === 200 && g2.data !== null) dailyStartCache[k] = Number(g2.data);
+          } else if (put.status === 401 || put.status === 403) { _dailyStartDeniedAt = Date.now(); return; }
+          else return;
+        }
+        try { localStorage.setItem('durood_daily_start_cache', JSON.stringify(dailyStartCache)); } catch (e) {}
+        renderDailyTotals();
+      } catch (e) { /* daily snapshot must never break counting */ }
+      finally { _dailyStartBusy = false; }
+    }
+    function derivedDailyTotals() {
+      const out = Object.assign({}, dailyTotalsCache);
+      const starts = dailyStartCache || {};
+      const keys = Object.keys(starts).sort();
+      keys.forEach((k, i) => {
+        const s = Number(starts[k]); if (!isFinite(s)) return;
+        let end = null;
+        if (i + 1 < keys.length) end = Number(starts[keys[i + 1]]);
+        else if (k === getLocalDateKey()) end = lastGlobalTotal + pendingSync;
+        if (end !== null && isFinite(end)) out[k] = Math.max(Number(out[k]) || 0, Math.max(0, end - s));
+      });
+      return out;
+    }
     try { pendingDaily = JSON.parse(localStorage.getItem('durood_pending_daily') || '{}') || {}; } catch (e) {}
     function persistDaily() { try { localStorage.setItem('durood_pending_daily', JSON.stringify(pendingDaily)); } catch (e) {} }
     function noteDailyCount(amount) {
@@ -4275,8 +4357,8 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
     function renderDailyTotals() {
       const box = document.getElementById('dailyTotalsBox');
       if (!box || !_dailyOpen) return;
-      const merged = Object.assign({}, dailyTotalsCache);
-      Object.keys(pendingDaily).forEach((k) => { merged[k] = (Number(merged[k]) || 0) + (Number(pendingDaily[k]) || 0); });
+      const merged = derivedDailyTotals();
+      Object.keys(pendingDaily).forEach((k) => { if (!(k in (dailyStartCache || {}))) merged[k] = (Number(merged[k]) || 0) + (Number(pendingDaily[k]) || 0); });
       const keys = Object.keys(merged).sort().reverse().slice(0, 30);
       if (!keys.length) {
         box.innerHTML = '<div style="text-align:center;">ہر دن کی گنتی کا ریکارڈ اسی دن سے شروع ہوگا جس دن یہ اپڈیٹ لائیو ہوگی۔ ابھی کوئی ریکارڈ نہیں ہے۔</div>';
@@ -4504,6 +4586,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
     try { presenceHeartbeat(); } catch (e) {}
     try { initFirebase(); } catch (e) {}
     try { loadRestData(); } catch (e) {} // 17.7: members/total/live data even if SDK listeners hang
+    try { syncToCloud(true); } catch (e) {} // 19.2: pending count syncs on app open, not after a minute
     // Periodic refresh (17.7): if SDK listeners are hung, REST keeps
     // members/total/naats current and retries any pending sync batch.
     setInterval(() => {
@@ -4512,7 +4595,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='blo
       if (pendingSync > 0 || pendingUserSync > 0 || Object.keys(pendingDaily).length) syncToCloud(false);
     }, 60000);
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && navigator.onLine) loadRestData();
+      if (!document.hidden && navigator.onLine) { loadRestData(); syncToCloud(true); }
     });
   </script>
 </body>
