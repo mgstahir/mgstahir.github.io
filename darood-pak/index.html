@@ -9,8 +9,9 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icon-512.png">
-  <title>تسبیحِ درودِ پاک v18.0</title>
+  <title>تسبیحِ درودِ پاک v19.1</title>
   <style>
+@font-face{font-family:'DigitalKhattIndoPak';src:url('fonts/arabic-quranic.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'DaroodFont1';src:url('fonts/f01.ttf');font-display:swap}
 @font-face{font-family:'DaroodFont2';src:url('fonts/f02.ttf');font-display:swap}
 @font-face{font-family:'DaroodFont3';src:url('fonts/f03.ttf');font-display:swap}
@@ -33,7 +34,8 @@
 @font-face{font-family:'DaroodFont20';src:url('fonts/f20.ttf');font-display:swap}
     :root {
       --app-font: 'Segoe UI', Tahoma, sans-serif;
-      --arabic-font: 'Segoe UI', Tahoma, sans-serif;
+      --arabic-font: 'DigitalKhattIndoPak', serif;
+      --font-scale: 1;
       /* Live design settings (appLive.design, admin panel se badle ja sakte hain) */
       --live-badge-scale: 1;
       --live-name-scale: 1;
@@ -105,6 +107,13 @@
       border-radius: 10px; padding: 8px 18px; font-size: 13px; font-weight: 800;
       cursor: pointer; font-family: var(--app-font);
     }
+    .feature-toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:300;
+      width:calc(100% - 40px); max-width:380px; display:none; pointer-events:none;
+      background:linear-gradient(135deg, rgba(212,175,55,0.30), rgba(6,34,27,0.96));
+      border:1px solid #d4af37; border-radius:12px; color:#fff7dd;
+      font-size:13px; font-weight:800; text-align:center; padding:10px 12px; line-height:1.7;
+      box-shadow:0 3px 12px rgba(0,0,0,0.4); }
+    .feature-toast.show { display:block; }
 
     .durood-swiper{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .durood-swiper::-webkit-scrollbar{display:none}
@@ -132,11 +141,11 @@
     /* Daily Ayat Card */
     .ayat-card { width: 100%; background: linear-gradient(135deg, rgba(11,59,46,0.40), rgba(6,34,27,0.48)); border: 1px solid rgba(212,175,55,0.45); border-radius: 15px; padding: 7px 10px; margin-top: 6px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.28); }
     .ayat-badge { display: inline-block; max-width: 100%; background: rgba(212,175,55,0.16); border: 1px solid rgba(212,175,55,0.35); color: #f3d266; font-size: 9.5px; line-height: 1.5; padding: 1px 7px; border-radius: 12px; margin-bottom: 3px; }
-    .ayat-arabic { font-family: var(--arabic-font); font-size: 15px; font-weight: 700; color: #fff8df; line-height: 1.5; }
+    .ayat-arabic { font-family: var(--arabic-font); font-size: calc(19px * var(--font-scale)); font-weight: 400; color: #fff8df; line-height: 1.9; }
     .ayat-urdu { font-size: 11px; color: #cce0da; line-height: 1.4; margin-top: 2px; }
 
     .durood-card { width: 100%; text-align: center; background: rgba(6,34,27,0.16); border: 1px solid rgba(212,175,55,0.35); border-radius: 16px; padding: 10px 10px; margin-top: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
-    .durood-text { font-family: var(--arabic-font); font-size: 24px; font-weight: 700; color: #f8de7e; line-height: 1.45; text-shadow: 0 2px 10px rgba(212,175,55,0.3); }
+    .durood-text { font-family: var(--arabic-font); font-size: calc(28px * var(--font-scale)); font-weight: 400; color: #f8de7e; line-height: 1.8; text-shadow: 0 2px 10px rgba(212,175,55,0.3); }
 
     .counter-wrap { display: flex; flex-direction: column; align-items: center; margin: 4px 0; }
     .count-num { font-size: 48px; font-weight: 800; color: #ffffff; line-height: 1.1; text-shadow: 0 2px 8px rgba(0,0,0,0.75), 0 0 18px rgba(212,175,55,0.35); }
@@ -269,7 +278,7 @@
     .num-circle { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #f3d266, #c99e26); color: #06221b; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid #9e7814; }
     .card-title { font-size: 15px; font-weight: 800; color: #0b3b2e; flex: 1; text-align: center; }
     .word-tag { background: rgba(11,59,46,0.1); border: 1px solid rgba(11,59,46,0.25); color: #0b3b2e; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 9px; flex-shrink: 0; }
-    .arabic-preview { font-family: var(--arabic-font); font-size: 19px; font-weight: 700; color: #111; line-height: 1.75; text-align: center; padding: 4px 2px; user-select: text; }
+    .arabic-preview { font-family: var(--arabic-font); font-size: calc(23px * var(--font-scale)); font-weight: 400; color: #111; line-height: 1.95; text-align: center; padding: 4px 2px; user-select: text; }
     .card-desc { font-size: 12px; color: #2b453b; text-align: center; margin-top: 4px; line-height: 1.5; user-select: text; }
     .card-ref { font-size: 10.5px; color: #5c7068; text-align: center; margin-top: 4px; }
     .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
@@ -287,7 +296,7 @@
     /* Reader Views */
     #readerView, #azkarReaderView { justify-content: space-between; gap: 8px; }
     .reader-card { width: 100%; background: linear-gradient(180deg, #fbf7ec 0%, #f3ebd7 100%); color: #111; border: 2px solid #d4af37; border-radius: 16px; padding: 13px 11px; max-height: 36vh; overflow-y: auto; box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
-    .reader-arabic { font-family: var(--arabic-font); font-size: 21px; font-weight: 700; line-height: 1.85; text-align: center; color: #0d261e; user-select: text; }
+    .reader-arabic { font-family: var(--arabic-font); font-size: calc(26px * var(--font-scale)); font-weight: 400; line-height: 2.0; text-align: center; color: #0d261e; user-select: text; }
 
     /* Modals */
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
@@ -360,7 +369,29 @@
       border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe98a, #b8912a);
       box-shadow: 0 4px 10px rgba(0,0,0,0.6), inset 0 -3px 6px rgba(0,0,0,0.4); }
     .qibla-cardinal { position: absolute; color: #f4f1ea; font-size: 14px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.7); }
-  </style>
+  
+    .online-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#38bdf8;margin:0 5px;box-shadow:0 0 6px #38bdf8;vertical-align:middle}
+    .daily-arrow{background:rgba(212,175,55,.18);border:1px solid #d4af37;color:#f8de7e;border-radius:50%;width:26px;height:26px;font-size:14px;cursor:pointer;line-height:1;flex:none}
+    .daily-box{width:100%;background:rgba(6,34,27,.55);border:1px solid rgba(212,175,55,.45);border-radius:13px;padding:8px 12px;margin-top:6px;color:#f4f1ea;font-size:13px}
+    .daily-row{display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1px solid rgba(212,175,55,.18)}
+    .daily-row:last-child{border-bottom:none}
+    .settings-card{width:100%;background:rgba(11,59,46,.55);border:1px solid rgba(212,175,55,.5);border-radius:16px;padding:6px 14px;margin-bottom:12px}
+    .settings-row{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font-size:16px;font-weight:700;padding:14px 2px;cursor:pointer;text-align:left;font-family:inherit}
+    .settings-row:last-child{border-bottom:none}
+    .settings-head{color:#cce0da;font-size:14px;margin:4px 2px 8px;text-align:left}
+    .switch{position:relative;width:50px;height:28px;flex:none}
+    .switch input{opacity:0;width:0;height:0}
+    .switch span{position:absolute;inset:0;background:rgba(255,255,255,.25);border-radius:20px;transition:.2s}
+    .switch span:before{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+    .switch input:checked + span{background:#d4af37}
+    .switch input:checked + span:before{transform:translateX(22px)}
+    .settings-text{color:#f4f1ea;font-size:15px;line-height:1.75;text-align:left;direction:ltr;unicode-bidi:isolate}
+    #settingsView{direction:ltr;unicode-bidi:isolate}
+    #settingsView .lib-title,#settingsView .lib-subtitle{direction:ltr;unicode-bidi:isolate;text-align:center}
+    .settings-row,.settings-head{direction:ltr;unicode-bidi:isolate;text-align:left}
+    .settings-text p,.settings-text h4{direction:ltr;unicode-bidi:isolate;text-align:left}
+    .settings-text h4{color:#f8de7e;margin:12px 0 4px}
+</style>
   <script>
     /* Native Android speech bridge shim (packed app only).
        Android WebView has no webkitSpeechRecognition, so provide one backed
@@ -373,6 +404,7 @@
         this.continuous = false;
         this.interimResults = false;
         this.maxAlternatives = 1;
+        this.preferOffline = false;
         this.onstart = null;
         this.onresult = null;
         this.onerror = null;
@@ -382,7 +414,8 @@
       AndroidSpeechRecognition.prototype.start = function () {
         current = this;
         this._active = true;
-        window.AndroidSpeech.start(this.lang || 'ur-PK');
+        if (this.preferOffline && window.AndroidSpeech.startOffline) window.AndroidSpeech.startOffline(this.lang || 'ur-PK');
+        else window.AndroidSpeech.start(this.lang || 'ur-PK');
       };
       AndroidSpeechRecognition.prototype.stop = function () {
         if (current === this) window.AndroidSpeech.stop();
@@ -416,24 +449,13 @@
   </script>
 </head>
 <body>
-<!-- v18.0 download banner: browser / older-than-18.0 only, never inside the 18.0 app.
-     Hidden by default (no flash in the app); the inline script below shows it
-     only when NOT running in the native 18.0 app. Older installed apps (<18.0)
-     get their update notice from Firebase appLive (latestVersion=1800 >
-     their APP_VERSION_CODE) via #liveUpdateBanner. -->
-<a id="downloadBannerV18" href="download.html" style="display:none;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v18.0 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
+<!-- v19.1 download banner: browser / older-than-19.1 only, never inside the 19.1 app. Hidden by default; script shows it only when NOT in native app. -->
+<a id="downloadBannerV191" href="download.html" style="display:none;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v19.1 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
 <script>
-(function () {
-  try {
-    var BANNER_VERSION_CODE = 1800; // v18.0; keep in sync with APP_VERSION_CODE
-    var thisVersionCode = 1800;     // version of this HTML (APP_VERSION_CODE below)
-    var inNativeApp = !!(window.AndroidData || window.AndroidAuth || window.AndroidBrowser ||
-                         window.AndroidDevice || window.AndroidQibla || window.AndroidShare ||
-                         location.protocol === 'file:');
-    var show = !inNativeApp || thisVersionCode < BANNER_VERSION_CODE;
-    if (show) document.getElementById('downloadBannerV18').style.display = 'block';
-  } catch (e) { /* on any doubt, keep the banner hidden inside the app */ }
-})();
+(function(){try{
+var inNativeApp=!!(window.AndroidData||window.AndroidAuth||window.AndroidBrowser||window.AndroidDevice||window.AndroidQibla||window.AndroidShare||location.protocol==='file:');
+if(!inNativeApp)document.getElementById('downloadBannerV191').style.display='block';
+}catch(e){}})();
 </script>
 
   <div class="top-bars">
@@ -446,12 +468,13 @@
     <div id="liveUpdateText"></div>
     <button id="liveUpdateBtn" onclick="openLiveUpdate()">نئی ایپ حاصل کریں</button>
   </div>
+  <div class="feature-toast" id="featureToast"></div>
 
   <!-- Side Menu Drawer -->
   <div class="side-menu-overlay" id="sideMenuOverlay" onclick="toggleSideMenu(false)"></div>
   <aside class="side-menu" id="sideMenu">
     <div class="side-menu-head">
-      <h3>درودِ پاک ایپ - مینیو</h3>
+      <h3>درودِ پاک ایپ - Menu</h3>
       <button class="side-close" onclick="toggleSideMenu(false)">×</button>
     </div>
     <button class="menu-opt" onclick="toggleSideMenu(false,false,true); openLibrary();">
@@ -486,6 +509,10 @@
       <span class="m-title">8. قبلہ سمت</span>
       <span class="m-sub">خانہ کعبہ کی سمت، انٹرنیٹ کے بغیر</span>
     </button>
+    <button class="menu-opt" id="settingsMenuBtn" onclick="toggleSideMenu(false,false,true); openSettings();">
+      <span class="m-title">9. Settings</span>
+      <span class="m-sub">Notifications, Sound, Font Size, About, Privacy, Terms</span>
+    </button>
     <!-- Admin Only Menu Option -->
     <button class="menu-opt admin-menu-opt" id="adminMenuBtn" onclick="toggleSideMenu(false,false,true); openAdminPanel();">
       <span class="m-title">🛡️ ایڈمن پینل <span class="pending-badge" id="menuPendingBadge">0</span></span>
@@ -503,9 +530,9 @@
   <!-- 1. MAIN VIEW -->
   <div class="view active" id="mainView">
     <div class="top-bar" data-layout="topbar">
-      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v18.0</span>
+      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v19.1</span>
       <div style="display:flex; gap:4px; align-items:center;">
-        <button class="lib-nav-btn" onclick="toggleSideMenu(true)">☰ مینیو</button>
+        <button class="lib-nav-btn" id="menuBtn" onclick="toggleSideMenu(true)">☰ Menu</button>
         <button class="install-btn" id="installBtn" style="display:none" onclick="installPWA()">📲 انسٹال</button>
         <button class="icon-btn" id="vibBtn" onclick="toggleVib()" title="وائبریشن">📳</button>
         <button class="icon-btn" id="sndBtn" onclick="toggleSnd()" title="آواز">🔊</button>
@@ -516,18 +543,19 @@
     <div class="global-bar" data-layout="global">
       <div class="global-info">
         <span class="global-title">🌍 اجتماعی درودِ پاک (تمام ممبرز)</span>
-        <span class="global-num" id="globalTotalLabel">لوڈ ہو رہا ہے...</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span class="global-num" id="globalTotalLabel">لوڈ ہو رہا ہے...</span><button class="daily-arrow" id="dailyArrowBtn" onclick="toggleDailyTotals()" title="ہر دن کی گنتی">▾</button></span>
       </div>
       <button class="account-pill" id="accountBtn" onclick="openModal()">👤 اکاؤنٹ / حلقہ</button>
     </div>
 
+    <div class="daily-box" id="dailyTotalsBox" style="display:none;"></div>
     <button id="adminPendingNotice" onclick="openAdminPanel()" style="display:none;width:100%;background:rgba(185,28,28,0.18);border:1.5px solid #f87171;color:#fecaca;border-radius:13px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--app-font);"></button>
 
     <!-- Daily Ayat Card -->
     <div class="ayat-card" id="dailyAyatCard" data-layout="ayat">
       <div class="ayat-badge" id="ayatDateLabel">آج کی آیت مبارکہ</div>
-      <div class="ayat-arabic" id="ayatArabic">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div>
-      <div class="ayat-urdu" id="ayatUrdu">پس تم مجھے یاد کرو، میں تمہیں یاد رکھوں گا، اور میرا شکر ادا کرو۔ (سورۃ البقرہ: 152)</div>
+      <div class="ayat-arabic" id="ayatArabic"></div>
+      <div class="ayat-urdu" id="ayatUrdu"></div>
     </div>
 
     <div class="durood-card" data-layout="durood">
@@ -576,6 +604,39 @@
       <div class="dua-footer" id="duaFooter">
         🤲 <strong>التماسِ دعا:</strong> <span id="duaFooterText">محمد گل شیر طاہر اور ان کے والدین کے لیے خصوصی دعا فرمائیں۔</span>
       </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS VIEW (19.0) -->
+  <div class="view" id="settingsView" dir="ltr" lang="en" style="justify-content:flex-start;gap:10px;">
+    <div class="lib-topbar">
+      <button class="back-btn" onclick="settingsBack()">➔</button>
+      <div class="lib-title-box">
+        <div class="lib-title" style="font-family:inherit;">Settings</div>
+        <div class="lib-subtitle">Tasbeeh-e-Durood-e-Pak</div>
+      </div>
+      <div style="width:34px;"></div>
+    </div>
+    <div id="settingsMain" dir="ltr" lang="en" style="width:100%;">
+      <div class="settings-card">
+        <div class="settings-row"><span>Notifications</span>
+          <label class="switch"><input type="checkbox" id="setNotifToggle" onchange="setNotifications(this.checked)"><span></span></label></div>
+        <div class="settings-row"><span>Sound</span>
+          <label class="switch"><input type="checkbox" id="setSoundToggle" onchange="setSoundSetting(this.checked)"><span></span></label></div>
+        <button class="settings-row" onclick="cycleFontSize()"><span>Font Size</span><span id="fontSizeLabel" style="color:#f8de7e;">Normal &gt;</span></button>
+      </div>
+      <div class="settings-head">More info and support</div>
+      <div class="settings-card">
+        <button class="settings-row" onclick="checkForUpdate()"><span>Check update</span><span style="color:#f8de7e;">&gt;</span></button>
+        <button class="settings-row" onclick="showSettingsPage('about')"><span>About us</span><span style="color:#f8de7e;">&gt;</span></button>
+        <button class="settings-row" onclick="showSettingsPage('privacy')"><span>Privacy Policy</span><span style="color:#f8de7e;">&gt;</span></button>
+        <button class="settings-row" onclick="showSettingsPage('terms')"><span>Terms &amp; Conditions</span><span style="color:#f8de7e;">&gt;</span></button>
+        <button class="settings-row" onclick="logoutUser()"><span style="color:#fda4af;">Log out</span><span style="color:#f8de7e;">&gt;</span></button>
+      </div>
+      <div style="text-align:center;color:#cce0da;font-size:14px;">Version 19.1</div>
+    </div>
+    <div id="settingsPage" dir="ltr" lang="en" style="width:100%;display:none;">
+      <div class="settings-card"><div class="settings-text" id="settingsPageText" dir="ltr" lang="en"></div></div>
     </div>
   </div>
 
@@ -649,6 +710,14 @@
       <label style="font-size:12px; color:#dcebe7; display:block; margin:4px 0;"><input type="checkbox" id="liveShowAyatInput" checked> آیت والا حصہ دکھائیں</label>
       <label style="font-size:12px; color:#dcebe7; display:block; margin:4px 0;"><input type="checkbox" id="liveShowDuaInput" checked> التماسِ دعا والا حصہ دکھائیں</label>
       <div style="border-top:1px solid rgba(212,175,55,0.3); margin:8px 0; padding-top:8px; font-size:12px; color:#f8de7e; font-weight:700;">🎨 ڈیزائن (لائیو بدلیں، نئی ایپ لگائے بغیر)</div>
+      <label style="font-size:12px; color:#dcebe7;">عربی فونٹ (سب صارفین کے لیے)</label>
+      <select id="liveArabicFontInput" class="input-box">
+        <option value="'DigitalKhattIndoPak', serif">قرآنی نسخ (IndoPak) — اصل</option>
+        <option value="'DaroodFont3', serif">القلم فردوس</option>
+        <option value="'DaroodFont19', serif">بخاری</option>
+        <option value="'DaroodFont20', serif">کلام</option>
+        <option value="'Segoe UI', Tahoma, sans-serif">ڈیفالٹ سادہ</option>
+      </select>
       <label style="font-size:12px; color:#dcebe7;">ایڈمن بیج کا سائز <span id="liveBadgeScaleVal">100%</span></label>
       <input type="range" id="liveBadgeScaleInput" min="70" max="130" value="100" style="width:100%;" oninput="previewLiveDesign()">
       <label style="font-size:12px; color:#dcebe7;">نام کے حرفوں کا سائز <span id="liveNameScaleVal">100%</span></label>
@@ -674,7 +743,10 @@
       <input type="text" id="customAyatUr" class="input-box rtl" placeholder="اردو ترجمہ">
       <input type="text" id="customAyatRef" class="input-box rtl" placeholder="حوالہ / سورۃ (اختیاری — مثلاً: سورۃ البقرہ: 152)">
       <button class="btn-primary" id="customAyatBtn" onclick="publishCustomAyat()">آیت لائیو کریں (Pin Ayat)</button>
-      <button class="btn-secondary" onclick="clearCustomAyat()">واپس آٹو (روزانہ کی) آیت پر جائیں</button>
+      <button class="btn-secondary" onclick="clearCustomAyat()">واپس سورۃ الرحمٰن کی روزانہ آیت پر جائیں</button>
+      <button class="btn-primary" id="rahmanPinOldBtn" onclick="pinRahmanForOldApps(false)">آج کی سورۃ الرحمٰن آیت پرانی ایپ (18.0) پر بھی لگائیں</button>
+      <input type="number" id="rahmanTodayInput" class="input-box" placeholder="آج سورۃ الرحمٰن کی کون سی آیت ہو؟ (1 سے 78)" min="1" max="78">
+      <button class="btn-secondary" onclick="setRahmanToday()">آج کی آیت نمبر مقرر کریں (نئی + پرانی ایپ)</button>
       <div id="ayatStatusMsg" style="font-size:11px; color:#f8de7e; margin-top:6px; text-align:center;"></div>
     </div>
 
@@ -686,6 +758,38 @@
       <button class="btn-primary" id="layoutSaveBtn" onclick="publishHomeLayout()">ترتیب لائیو کریں</button>
       <div id="layoutStatusMsg" style="font-size:11px;color:#f8de7e;margin-top:6px;text-align:center;"></div>
     </div>
+    <div class="admin-section-card">
+      <h4>🤲 التماسِ دعا (ایڈٹ / شامل کریں)</h4>
+      <textarea id="iltimasTextInput" class="input-box rtl" style="min-height:64px;" placeholder="التماسِ دعا کا متن یہاں لکھیں"></textarea>
+      <button class="btn-primary" id="iltimasSaveBtn" onclick="saveIltimas(false)">التماسِ دعا لائیو کریں (ایڈٹ)</button>
+      <button class="btn-secondary" id="iltimasAddBtn" onclick="saveIltimas(true)">➕ نئی التماسِ دعا شامل کریں</button>
+      <button class="btn-secondary" onclick="clearIltimas()">اصل التماسِ دعا واپس لگائیں</button>
+      <div id="iltimasStatusMsg" style="font-size:11px; color:#f8de7e; margin-top:6px; text-align:center;"></div>
+    </div>
+
+    <div class="admin-section-card">
+      <h4>⚙️ Settings کا متن (About / Privacy / Terms) ایڈٹ کریں</h4>
+      <div style="font-size:12px;color:#dcebe7;margin-bottom:6px;">اپنی مرضی کا متن لکھیں، لائیو محفوظ ہوگا اور سب کی ایپ میں خود آ جائے گا۔ خالی چھوڑیں تو اصل متن رہے گا۔</div>
+      <label style="font-size:12px;color:#f8de7e;">About us</label>
+      <textarea id="settingsAboutInput" class="input-box" dir="ltr" lang="en" style="min-height:80px;text-align:left;direction:ltr;unicode-bidi:isolate;"></textarea>
+      <label style="font-size:12px;color:#f8de7e;">Privacy Policy</label>
+      <textarea id="settingsPrivacyInput" class="input-box" dir="ltr" lang="en" style="min-height:80px;text-align:left;direction:ltr;unicode-bidi:isolate;"></textarea>
+      <label style="font-size:12px;color:#f8de7e;">Terms &amp; Conditions</label>
+      <textarea id="settingsTermsInput" class="input-box" dir="ltr" lang="en" style="min-height:80px;text-align:left;direction:ltr;unicode-bidi:isolate;"></textarea>
+      <button class="btn-primary" id="settingsTextsSaveBtn" onclick="saveSettingsTexts()">Settings کا متن لائیو کریں</button>
+      <button class="btn-secondary" onclick="clearSettingsTexts()">اصل متن واپس لگائیں</button>
+      <div id="settingsTextsStatusMsg" style="font-size:11px; color:#f8de7e; margin-top:6px; text-align:center;"></div>
+    </div>
+
+    <div class="admin-section-card">
+      <h4>🌍 اجتماعی گنتی صفر / تبدیل کریں (صرف ایڈمن)</h4>
+      <div style="font-size:12px;color:#dcebe7;text-align:center;margin-bottom:6px;">موجودہ اجتماعی گنتی: <strong id="adminGlobalNow">—</strong></div>
+      <input type="number" id="adminGlobalInput" class="input-box" placeholder="نئی اجتماعی گنتی لکھیں (0 = صفر)" min="0">
+      <button class="btn-primary" id="adminGlobalBtn" onclick="adminSetGlobalTotal()">اجتماعی گنتی تبدیل کریں</button>
+      <div style="font-size:11px;color:#fda4af;text-align:center;margin-top:6px;">احتیاط: یہ سب کی اجتماعی گنتی بدل دے گا۔ دو دفعہ تصدیق مانگی جائے گی۔</div>
+      <div id="adminGlobalStatusMsg" style="font-size:11px; color:#f8de7e; margin-top:6px; text-align:center;"></div>
+    </div>
+
     <!-- 3. Pending Naats Approval Inside Admin Panel -->
     <div class="admin-section-card">
       <h4>📝 منظوری کی منتظر نعتیں (Pending)</h4>
@@ -856,6 +960,7 @@
       <div class="font-card">
         <label for="arabicFontSelect">عربی آیات اور درود کا فونٹ:</label>
         <select id="arabicFontSelect" onchange="applyArabicFont(this.value)">
+          <option value="'DigitalKhattIndoPak', serif">قرآنی نسخ (IndoPak) — اصل</option>
           <option value="'Segoe UI', Tahoma, sans-serif">ڈیفالٹ عربی فونٹ</option>
           <option value="'Amiri', serif">Amiri (قرآنی طرز)</option>
           <option value="'Traditional Arabic', serif">Traditional Arabic</option>
@@ -1067,8 +1172,31 @@
   <script>
     const ADMIN_EMAIL = 'ishqem01@gmail.com';
     let hasCustomAyat = false;
+    // 19.0 state declared early: cached members render before the
+    // settings/daily code at the bottom of the script runs.
     let activeNoticeTimer = null;
     let isAdminUser = false;
+    // 18.1 fix: ALL later-section state declared HERE, before any
+    // cached-content restore runs. In 19.0 presenceMap etc. were
+    // declared at the bottom; restoreCachedContent -> renderLeaderboard
+    // touched presenceMap before its declaration (TDZ ReferenceError),
+    // which stopped the whole script on phones with cached members:
+    // menu/tasbih/arrow/login dead, ayat empty, count 0.
+    let presenceMap = {};
+    let dailyTotalsCache = {};
+    let pendingDaily = {};
+    let _dailyDeniedAt = 0; // dailyTotals rules not live yet: never block main sync
+    let _presenceDenied = false;
+    const _deniedNodes = {};
+    let liveRahmanOffset = 0;
+    let liveRahmanPinOld = false;
+    let _dailyOpen = false;
+    let _viewStack = [];
+    let _menuJustClosed = false;
+    let _settingsSub = false;
+    let _featureToastTimer = null;
+    let _featureCheckBusy = false;
+    let liveFeatureFlags = {};
 
     // Cloud-synced custom lists
     let customDuroodList = [];
@@ -1187,7 +1315,7 @@
       if (_popupOpen || !_popupQueue.length) return;
       const item = _popupQueue.shift();
       _popupOpen = true; _popupResolve = item.resolve;
-      document.getElementById('urduPopupMsg').textContent = item.msg;
+      const _pm=document.getElementById('urduPopupMsg');_pm.textContent=item.msg;_pm.setAttribute('dir',/[\u0600-\u06FF]/.test(item.msg)?'rtl':'ltr');_pm.style.unicodeBidi='isolate';
       document.getElementById('urduPopupCancel').style.display = item.ask ? '' : 'none';
       document.getElementById('urduPopupBg').classList.add('show');
     }
@@ -1227,6 +1355,9 @@
       switchView('adminView');
       refreshAdminVerifyStatus();
       if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout); renderLayoutDraft();
+      try { const _it=document.getElementById('iltimasTextInput'); if(_it&&document.activeElement!==_it) _it.value=document.getElementById('duaFooterText').textContent||'';
+        const _gn=document.getElementById('adminGlobalNow'); if(_gn) _gn.textContent=(lastGlobalTotal+pendingSync).toLocaleString(); } catch(e) {}
+      try{fillSettingsTextInputs();}catch(e){}
       if (typeof loadPendingNaats==='function') loadPendingNaats();
     }
     function openFontSection() {
@@ -1252,7 +1383,6 @@
         await ff.load();
         document.fonts.add(ff);
         document.documentElement.style.setProperty('--app-font', `'${fName}', sans-serif`);
-        document.documentElement.style.setProperty('--arabic-font', `'${fName}', serif`);
         msg.textContent = '✅ نیا فونٹ لاگو ہو گیا: ' + file.name;
       } catch (err) {
         msg.textContent = '❌ فونٹ لوڈ نہیں ہو سکا، درست .ttf یا .otf فائل منتخب کریں۔';
@@ -1261,9 +1391,11 @@
     (function restoreSavedFonts() {
      try {
       const af = localStorage.getItem('durood_app_font');
-      const arf = localStorage.getItem('durood_arabic_font');
       if (af) document.documentElement.style.setProperty('--app-font', af);
-      if (arf) document.documentElement.style.setProperty('--arabic-font', arf);
+      // 19.0: Arabic font is the Quranic IndoPak font for everyone;
+      // admin can change it for all users from live settings. A font
+      // saved by an older version on this phone must not override it.
+      try { localStorage.removeItem('durood_arabic_font'); } catch (e) {}
      } catch (e) {}
     })();
 
@@ -1310,66 +1442,30 @@
     }, { once: true });
 
     // ==========================================
-    // DAILY AYAT (Respects Admin Pinned customAyat)
+    // DAILY AYAT (19.0): Surah Ar-Rahman, one ayat a day in order,
+    // with Urdu translation. No outside fetch, no rotation of other
+    // ayats. Arabic copied exact from the Uthmani mushaf text source
+    // (api.alquran.cloud quran-uthmani, bismillah prefix of ayah 1
+    // removed as it is not part of the ayat); translation exact from
+    // ur.junagarhi, the same translation as the admin's PDF.
+    // Admin-pinned custom ayat still overrides when set.
     // ==========================================
-    const fallbackAyats = [
-      { a: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", u: "پس تم مجھے یاد کرو، میں تمہیں یاد رکھوں گا، اور میرا شکر ادا کرو۔ (سورۃ البقرہ: 152)" },
-      { a: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", u: "بے شک مشکل کے ساتھ آسانی ہے۔ (سورۃ الشرح: 6)" },
-      { a: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", u: "اور جو اللہ پر بھروسہ کرے گا، اللہ اس کے لیے کافی ہے۔ (سورۃ الطلاق: 3)" },
-      { a: "رَبِّ زِدْنِي عِلْمًا", u: "اے میرے رب! میرے علم میں اضافہ فرما۔ (سورۃ طٰہٰ: 114)" },
-      { a: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", u: "اللہ کسی جان پر اس کی طاقت سے زیادہ بوجھ نہیں ڈالتا۔ (سورۃ البقرہ: 286)" },
-      { a: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", u: "خبردار! اللہ کے ذکر ہی سے دلوں کو اطمینان ملتا ہے۔ (سورۃ الرعد: 28)" },
-      { a: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", u: "بے شک اللہ صبر کرنے والوں کے ساتھ ہے۔ (سورۃ البقرہ: 153)" }
-    ];
-
-    function getDayOfYear() {
-      const now = new Date();
-      const start = new Date(now.getFullYear(), 0, 0);
-      return Math.floor((now - start) / 86400000);
+    const RAHMAN_AYATS = [["ٱلرَّحْمَٰنُ","رحمٰن نے"],["عَلَّمَ ٱلْقُرْءَانَ","قرآن سکھایا"],["خَلَقَ ٱلْإِنسَٰنَ","اسی نے انسان کو پیدا کیا"],["عَلَّمَهُ ٱلْبَيَانَ","اور اسے بولنا سکھایا"],["ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍۢ","آفتاب اور ماہتاب (مقرره) حساب سے ہیں"],["وَٱلنَّجْمُ وَٱلشَّجَرُ يَسْجُدَانِ","اور ستارے اور درخت دونوں سجده کرتے ہیں"],["وَٱلسَّمَآءَ رَفَعَهَا وَوَضَعَ ٱلْمِيزَانَ","اسی نے آسمان کو بلند کیا اور اسی نے ترازو رکھی"],["أَلَّا تَطْغَوْا۟ فِى ٱلْمِيزَانِ","تاکہ تم تولنے میں تجاوز نہ کرو"],["وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ","انصاف کے ساتھ وزن کو ٹھیک رکھو اور تول میں کم نہ دو"],["وَٱلْأَرْضَ وَضَعَهَا لِلْأَنَامِ","اور اسی نے مخلوق کے لیے زمین بچھا دی"],["فِيهَا فَٰكِهَةٌۭ وَٱلنَّخْلُ ذَاتُ ٱلْأَكْمَامِ","جس میں میوے ہیں اور خوشے والے کھجور کے درخت ہیں"],["وَٱلْحَبُّ ذُو ٱلْعَصْفِ وَٱلرَّيْحَانُ","اور بھس واﻻ اناج ہے۔ اور خوشبودار پھول ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس (اے انسانو اور جنو!) تم اپنے پروردگار کی کس کس نعمت کو جھٹلاؤ گے؟"],["خَلَقَ ٱلْإِنسَٰنَ مِن صَلْصَٰلٍۢ كَٱلْفَخَّارِ","اس نےانسان کو بجنے والی مٹی سے پیدا کیا جو ٹھیکری کی طرح تھی"],["وَخَلَقَ ٱلْجَآنَّ مِن مَّارِجٍۢ مِّن نَّارٍۢ","اور جنات کو آگ کے شعلے سے پیدا کیا"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["رَبُّ ٱلْمَشْرِقَيْنِ وَرَبُّ ٱلْمَغْرِبَيْنِ","وه رب ہے دونوں مشرقوں اور دونوں مغربوں کا"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","تو (اے جنو اورانسانو!) تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["مَرَجَ ٱلْبَحْرَيْنِ يَلْتَقِيَانِ","اس نے دو دریا جاری کر دیے جو ایک دوسرے سے مل جاتے ہیں"],["بَيْنَهُمَا بَرْزَخٌۭ لَّا يَبْغِيَانِ","ان دونوں میں ایک آڑ ہے کہ اس سے بڑھ نہیں سکتے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس اپنے پروردگار کی کون کون سی نعمت کو جھٹلاؤ گے؟"],["يَخْرُجُ مِنْهُمَا ٱللُّؤْلُؤُ وَٱلْمَرْجَانُ","ان دونوں میں سے موتی اور مونگے برآمد ہوتے ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھر تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["وَلَهُ ٱلْجَوَارِ ٱلْمُنشَـَٔاتُ فِى ٱلْبَحْرِ كَٱلْأَعْلَٰمِ","اور اللہ ہی کی (ملکیت میں) ہیں وه جہاز جو سمندروں میں پہاڑ کی طرح بلند (چل پھر رہے) ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس (اے انسانو اور جنو!) تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["كُلُّ مَنْ عَلَيْهَا فَانٍۢ","زمین پر جو ہیں سب فنا ہونے والے ہیں"],["وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَامِ","صرف تیرے رب کی ذات جو عظمت اور عزت والی ہے باقی ره جائے گی"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھرتم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["يَسْـَٔلُهُۥ مَن فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ كُلَّ يَوْمٍ هُوَ فِى شَأْنٍۢ","سب آسمان وزمین والے اسی سے مانگتے ہیں۔ ہر روز وه ایک شان میں ہے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھر تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["سَنَفْرُغُ لَكُمْ أَيُّهَ ٱلثَّقَلَانِ","(جنوں اور انسانوں کے گروہو!) عنقریب ہم تمہاری طرف پوری طرح متوجہ ہو جائیں گے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھر تم اپنے رب کی کس کس نعمت کو جھٹلاؤگے؟"],["يَٰمَعْشَرَ ٱلْجِنِّ وَٱلْإِنسِ إِنِ ٱسْتَطَعْتُمْ أَن تَنفُذُوا۟ مِنْ أَقْطَارِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ فَٱنفُذُوا۟ ۚ لَا تَنفُذُونَ إِلَّا بِسُلْطَٰنٍۢ","اے گروه جنات و انسان! اگر تم میں آسمانوں اور زمین کے کناروں سے باہر نکل جانے کی طاقت ہے تو نکل بھاگو! بغیر غلبہ اور طاقت کے تم نہیں نکل سکتے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھر تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["يُرْسَلُ عَلَيْكُمَا شُوَاظٌۭ مِّن نَّارٍۢ وَنُحَاسٌۭ فَلَا تَنتَصِرَانِ","تم پر آگ کے شعلے اور دھواں چھوڑا جائے گا پھر تم مقابلہ نہ کر سکو گے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھر اپنے رب کی نعمتوں میں سے کس کس نعمت کو جھٹلاؤ گے؟"],["فَإِذَا ٱنشَقَّتِ ٱلسَّمَآءُ فَكَانَتْ وَرْدَةًۭ كَٱلدِّهَانِ","پس جب کہ آسمان پھٹ کر سرخ ہو جائے جیسے کہ سرخ چمڑه"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["فَيَوْمَئِذٍۢ لَّا يُسْـَٔلُ عَن ذَنۢبِهِۦٓ إِنسٌۭ وَلَا جَآنٌّۭ","اس دن کسی انسان اورکسی جن سے اس کے گناہوں کی پرسش نہ کی جائے گی"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["يُعْرَفُ ٱلْمُجْرِمُونَ بِسِيمَٰهُمْ فَيُؤْخَذُ بِٱلنَّوَٰصِى وَٱلْأَقْدَامِ","گناه گار صرف حلیہ ہی سے پہچان لیے جائیں گے اور ان کی پیشانیوں کے بال اور قدم پکڑ لیے جائیں گے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["هَٰذِهِۦ جَهَنَّمُ ٱلَّتِى يُكَذِّبُ بِهَا ٱلْمُجْرِمُونَ","یہ ہے وه جہنم جسے مجرم جھوٹا جانتے تھے"],["يَطُوفُونَ بَيْنَهَا وَبَيْنَ حَمِيمٍ ءَانٍۢ","اس کے اور کھولتے ہوئے گرم پانی کے درمیان چکر کھائیں گے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ","اور اس شخص کے لیے جو اپنے رب کے سامنے کھڑا ہونے سے ڈرا دو جنتیں ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["ذَوَاتَآ أَفْنَانٍۢ","(دونوں جنتیں) بہت سی ٹہنیوں اور شاخوں والی ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["فِيهِمَا عَيْنَانِ تَجْرِيَانِ","ان دونوں (جنتوں) میں دو بہتے ہوئے چشمے ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["فِيهِمَا مِن كُلِّ فَٰكِهَةٍۢ زَوْجَانِ","ان دونوں جنتوں میں ہر قسم کے میوؤں کی دو قسمیں ہوگی"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھر تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["مُتَّكِـِٔينَ عَلَىٰ فُرُشٍۭ بَطَآئِنُهَا مِنْ إِسْتَبْرَقٍۢ ۚ وَجَنَى ٱلْجَنَّتَيْنِ دَانٍۢ","جنتی ایسے فرشوں پر تکیہ لگائے ہوئے ہوں گے جن کے استر دبیز ریشم کے ہوں گے، اور ان دونوں جنتوں کے میوے بالکل قریب ہوں گے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["فِيهِنَّ قَٰصِرَٰتُ ٱلطَّرْفِ لَمْ يَطْمِثْهُنَّ إِنسٌۭ قَبْلَهُمْ وَلَا جَآنٌّۭ","وہاں (شرمیلی) نیچی نگاه والی حوریں ہیں جنہیں ان سے پہلے کسی جن وانس نے ہاتھ نہیں لگایا"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس اپنے پالنے والے کی کس کس نعمت کو جھٹلاؤ گے؟"],["كَأَنَّهُنَّ ٱلْيَاقُوتُ وَٱلْمَرْجَانُ","وه حوریں مثل یاقوت اور مونگے کے ہوں گی"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["هَلْ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ","احسان کا بدلہ احسان کے سوا کیا ہے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["وَمِن دُونِهِمَا جَنَّتَانِ","اور ان کے سوا دو جنتیں اور ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے پرورش کرنے والے کی کس کس نعمت کو جھٹلاؤ گے؟"],["مُدْهَآمَّتَانِ","جو دونوں گہری سبز سیاہی مائل ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","بتاؤ اب اپنے پروردگار کی کس کس نعمت کو جھٹلاؤ گے؟"],["فِيهِمَا عَيْنَانِ نَضَّاخَتَانِ","ان میں دو (جوش سے) ابلنے والے چشمے ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پھر تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["فِيهِمَا فَٰكِهَةٌۭ وَنَخْلٌۭ وَرُمَّانٌۭ","ان دونوں میں میوے اور کھجور اور انار ہوں گے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","کیا اب بھی رب کی کسی نعمت کی تکذیب تم کرو گے؟"],["فِيهِنَّ خَيْرَٰتٌ حِسَانٌۭ","ان میں نیک سیرت خوبصورت عورتیں ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["حُورٌۭ مَّقْصُورَٰتٌۭ فِى ٱلْخِيَامِ","(گوری رنگت کی) حوریں جنتی خیموں میں رہنے والیاں ہیں"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس (اے انسانو اور جنو!) تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["لَمْ يَطْمِثْهُنَّ إِنسٌۭ قَبْلَهُمْ وَلَا جَآنٌّۭ","ان کو ہاتھ نہیں لگایا کسی انسان یا جن نے اس سے قبل"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس اپنے پروردگار کی کون کون سی نعمت کے ساتھ تم تکذیب کرتے ہو؟"],["مُتَّكِـِٔينَ عَلَىٰ رَفْرَفٍ خُضْرٍۢ وَعَبْقَرِىٍّ حِسَانٍۢ","سبز مسندوں اور عمده فرشوں پر تکیہ لگائے ہوئے ہوں گے"],["فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ","پس (اے جنو اور انسانو!) تم اپنے رب کی کس کس نعمت کو جھٹلاؤ گے؟"],["تَبَٰرَكَ ٱسْمُ رَبِّكَ ذِى ٱلْجَلَٰلِ وَٱلْإِكْرَامِ","تیرے پروردگار کا نام بابرکت ہے جو عزت وجلال واﻻ ہے"]];
+    function rahmanIndexFor(date) {
+      const d = date || new Date();
+      const days = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+      const n = RAHMAN_AYATS.length;
+      return (((days + liveRahmanOffset) % n) + n) % n;
     }
-
-    async function loadDailyAyat() {
+    function loadDailyAyat() {
       if (hasCustomAyat) return;
-      const now = new Date();
-      { const el=document.getElementById('ayatDateLabel'); el.dataset.datePrefix='آج کی آیت مبارکہ • '; el.textContent = el.dataset.datePrefix + gregorianHijriLabel(now); }
-
-      const dayNum = getDayOfYear();
-      const localPick = fallbackAyats[dayNum % fallbackAyats.length];
-      document.getElementById('ayatArabic').textContent = localPick.a;
-      document.getElementById('ayatUrdu').textContent = localPick.u;
-
-      const cacheKey = 'daily_ayat_' + getLocalDateKey(now);
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        try {
-          const obj = JSON.parse(cached);
-          if (!hasCustomAyat) {
-            document.getElementById('ayatArabic').textContent = obj.a;
-            document.getElementById('ayatUrdu').textContent = obj.u;
-          }
-          return;
-        } catch (e) {}
-      }
-
-      if (!navigator.onLine) return;
-      try {
-        const ayahNum = 1 + ((dayNum * 17) % 6236);
-        const res = await fetch(`https://api.alquran.cloud/v1/ayah/${ayahNum}/editions/quran-uthmani,ur.jalandhry`);
-        if (!res.ok) return;
-        const json = await res.json();
-        if (json.data && json.data.length === 2) {
-          const arText = json.data[0].text;
-          const urText = json.data[1].text;
-          const surahName = json.data[0].surah.name || '';
-          const ayahInSurah = json.data[0].numberInSurah || '';
-          if (arText.length <= 130 && !hasCustomAyat) {
-            const payload = { a: arText, u: `${urText} (${surahName}: ${ayahInSurah})` };
-            document.getElementById('ayatArabic').textContent = payload.a;
-            document.getElementById('ayatUrdu').textContent = payload.u;
-            localStorage.setItem(cacheKey, JSON.stringify(payload));
-          }
-        }
-      } catch (e) {}
+      const idx = rahmanIndexFor(new Date());
+      const item = RAHMAN_AYATS[idx];
+      const el = document.getElementById('ayatDateLabel');
+      el.dataset.datePrefix = 'سورۃ الرحمٰن • آیت ' + (idx + 1) + ' • ';
+      el.textContent = el.dataset.datePrefix + gregorianHijriLabel(new Date());
+      document.getElementById('ayatArabic').textContent = item[0];
+      document.getElementById('ayatUrdu').textContent = item[1] + ' (سورۃ الرحمٰن: ' + (idx + 1) + ')';
     }
 
     function showTargetAnimation() {
@@ -1458,12 +1554,14 @@
       persistPending(); updateUI();
     }
     function noteCountOwner() {
+      // 18.1/1904: NEVER stash/zero on a tap. Offline (or before auth
+      // confirms) currentUser can be null while _pendingOwner holds the
+      // signed-in uid; the old code stashed+zeroed count/total/queues on
+      // EVERY tap, so offline tasbih and offline mic counting appeared
+      // not to add. Ownership changes are handled at login/logout only.
       try {
         if (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) {
-          if (_pendingOwner && _pendingOwner !== currentUser.uid) stashPendingOwner();
-          _pendingOwner = currentUser.uid;
-        } else if (_pendingOwner) {
-          stashPendingOwner();
+          if (!_pendingOwner) _pendingOwner = currentUser.uid;
         }
       } catch (e) {}
     }
@@ -1579,14 +1677,15 @@
     }
 
     function increment(isManual = false) {
-      checkMidnightRollover(); noteCountOwner();
+      try { checkMidnightRollover(); } catch (e) {} try { noteCountOwner(); } catch (e) {}
       count++;
       total++;
       todayCount++;
       pendingSync++;
       pendingUserSync++;
+      try { noteDailyCount(1); } catch (e) {}
       updateUI();
-      syncToCloud();
+      try { syncToCloud(); } catch (e) {}
 
       if (target > 0 && count === target) {
         triggerHaptic([140, 70, 140, 70, 180]);
@@ -1622,6 +1721,7 @@
       todayCount += raw;
       pendingSync += raw;
       pendingUserSync += raw;
+      noteDailyCount(raw);
       updateUI();
       syncToCloud(true);
 
@@ -1679,196 +1779,9 @@
       else if (navigator.clipboard) { navigator.clipboard.writeText(shareText + '\n' + shareUrl); document.getElementById('status').textContent = 'پیغام کاپی ہو گیا ہے!'; }
     }
 
-    // ==========================================
-    // HYBRID VOICE ENGINE
-    // ==========================================
-    let listening = false, recognition = null, lastCountTime = 0, lastCountedIndex = -1;
-    let audioStream = null, analyser = null, acousticTimer = null, usingAcousticFallback = false;
-    let acousticBurst = { speechStart: 0, silenceStart: 0, peakReached: false };
-
-    function countDuroodOccurrences(text) {
-      const clean = text.toLowerCase()
-        .replace(/[ً-ٰٟـ]/g, '')
-        .replace(/[،۔,.!?؟]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const urduMatches = clean.match(/(صلی|صلي|صل|سلی|سلي)\s*(اللہ|الله|الہ|اله)?[\s\S]{1,35}?(وسلم|وسلّم|و\s*سلم|سلم)/g);
-      const romanMatches = clean.match(/(salla|sala|sall)[\s\S]{2,40}?(wasallam|wassalam|wasalam|sallam)/g);
-      return (urduMatches ? urduMatches.length : 0) + (romanMatches ? romanMatches.length : 0);
-    }
-
-    // Shared level processing for both acoustic paths: the native
-    // AudioRecord bridge in the packed app (window.AndroidAcoustic, levels
-    // arrive via window.__acousticLevel) and the getUserMedia analyser on
-    // the web. Same meter, thresholds, 1.8s-2.3s burst window and counting.
-    function processAcousticLevel(level) {
-      document.getElementById('meterBar').style.width = level + '%';
-      const now = Date.now();
-      if (level > 4) {
-        if (acousticBurst.speechStart === 0) acousticBurst.speechStart = now;
-        acousticBurst.silenceStart = 0;
-        if (level > 5) acousticBurst.peakReached = true;
-      } else if (acousticBurst.speechStart > 0) {
-        if (acousticBurst.silenceStart === 0) acousticBurst.silenceStart = now;
-        if (now - acousticBurst.silenceStart > 400) {
-          const duration = acousticBurst.silenceStart - acousticBurst.speechStart;
-          if (acousticBurst.peakReached && duration >= 1500 && duration <= 3500 && (now - lastCountTime > 1200)) {
-            lastCountTime = now;
-            increment(false);
-            document.getElementById('status').textContent = '✓ صَلَّى اللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ';
-          }
-          acousticBurst = { speechStart: 0, silenceStart: 0, peakReached: false };
-        }
-      }
-    }
-
-    // Native acoustic bridge callbacks (packed app only).
-    window.__acousticLevel = function (level) {
-      if (!listening || !usingAcousticFallback) return;
-      processAcousticLevel(level);
-    };
-    window.__acousticError = function (code) {
-      document.getElementById('meterWrap').style.display = 'none';
-      document.getElementById('status').textContent = (code === 'permission')
-        ? 'مائیکروفون کی اجازت درکار ہے'
-        : 'مائیکروفون شروع نہیں ہو سکا، دوبارہ کوشش کریں';
-    };
-
-    async function startOfflineAcousticMode() {
-      usingAcousticFallback = true;
-      acousticBurst = { speechStart: 0, silenceStart: 0, peakReached: false };
-      document.getElementById('meterWrap').style.display = 'block';
-      // Packed app: native AudioRecord bridge (getUserMedia is unreliable
-      // in WebView on a file:// origin). Permission is handled natively;
-      // denial/failure comes back through window.__acousticError.
-      if (window.AndroidAcoustic && window.AndroidAcoustic.start) {
-        try { window.AndroidAcoustic.start(); return; } catch (e) { /* fall through to web path */ }
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        document.getElementById('status').textContent = 'آپ کے براؤزر میں مائیک کی سہولت دستیاب نہیں ہے';
-        return;
-      }
-      try {
-        if (!audioStream) {
-          audioStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-        }
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') await audioCtx.resume();
-        const source = audioCtx.createMediaStreamSource(audioStream);
-        const gainNode = audioCtx.createGain();
-        gainNode.gain.value = 3.2;
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        source.connect(gainNode);
-        gainNode.connect(analyser);
-
-        const dataArray = new Uint8Array(analyser.frequencyBinCount);
-        if (acousticTimer) clearInterval(acousticTimer);
-        acousticTimer = setInterval(() => {
-          if (!listening) return;
-          analyser.getByteTimeDomainData(dataArray);
-          let sum = 0;
-          for (let i = 0; i < dataArray.length; i++) {
-            const v = (dataArray[i] - 128) / 128;
-            sum += v * v;
-          }
-          const rms = Math.sqrt(sum / dataArray.length);
-          const level = Math.min(100, Math.round(rms * 420));
-          processAcousticLevel(level);
-        }, 70);
-      } catch (e) {
-        document.getElementById('status').textContent = 'مائیکروفون کی اجازت درکار ہے';
-      }
-    }
-
-    function stopOfflineAcousticMode() {
-      if (window.AndroidAcoustic && window.AndroidAcoustic.stop) {
-        try { window.AndroidAcoustic.stop(); } catch (e) {}
-      }
-      acousticBurst = { speechStart: 0, silenceStart: 0, peakReached: false };
-      document.getElementById('meterWrap').style.display = 'none';
-      document.getElementById('meterBar').style.width = '0%';
-      if (acousticTimer) clearInterval(acousticTimer);
-      if (audioStream) {
-        audioStream.getTracks().forEach(t => t.stop());
-        audioStream = null;
-      }
-    }
-
-    let countedInCurrentSegment = 0;
-    function toggleMic() {
-      const btn = document.getElementById('micBtn');
-      const st = document.getElementById('status');
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-      if (listening) {
-        listening = false;
-        usingAcousticFallback = false;
-        if (recognition) { try { recognition.stop(); } catch(e) {} }
-        stopOfflineAcousticMode();
-        btn.classList.remove('listening');
-        btn.textContent = '🎙️ بول کر گنتی (Mic)';
-        st.textContent = 'مائیک بند کر دیا گیا';
-        return;
-      }
-
-      listening = true;
-      countedInCurrentSegment = 0;
-      lastCountedIndex = -1;
-      btn.classList.add('listening');
-      btn.textContent = '⏹️ سن رہا ہے... (بند کریں)';
-
-      if (!navigator.onLine || !SR) {
-        st.textContent = 'آف لائن آواز موڈ آن (1.8s–2.3s) — درود پڑھیں';
-        startOfflineAcousticMode();
-        return;
-      }
-
-      recognition = new SR();
-      recognition.lang = 'ur-PK';
-      recognition.continuous = true;
-      recognition.interimResults = true;
-
-      recognition.onstart = () => { st.textContent = 'سن رہا ہے...'; };
-
-      recognition.onresult = (e) => {
-        const idx = e.results.length - 1;
-        if (idx !== lastCountedIndex) {
-          lastCountedIndex = idx;
-          countedInCurrentSegment = 0;
-        }
-        const transcript = e.results[idx][0].transcript.trim();
-        if (!transcript) return;
-
-        const matchesNow = countDuroodOccurrences(transcript);
-        if (matchesNow > countedInCurrentSegment) {
-          const diff = matchesNow - countedInCurrentSegment;
-          countedInCurrentSegment = matchesNow;
-          for (let i = 0; i < diff; i++) increment(false);
-          st.textContent = '✓ صَلَّى اللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ';
-        }
-      };
-
-      recognition.onerror = (e) => {
-        if (e.error === 'network' || e.error === 'service-not-allowed') {
-          st.textContent = 'آف لائن موڈ آن (1.8s–2.3s) — درود پڑھیں';
-          startOfflineAcousticMode();
-        } else if (e.error !== 'no-speech') {
-          st.textContent = 'مائیکروفون میں مسئلہ آیا، دوبارہ کوشش کریں۔';
-        }
-      };
-
-      recognition.onend = () => {
-        if (listening && !usingAcousticFallback) {
-          lastCountedIndex = -1;
-          countedInCurrentSegment = 0;
-          try { recognition.start(); } catch(err) {}
-        }
-      };
-
-      try { recognition.start(); } catch(e) { startOfflineAcousticMode(); }
-    }
-
+  </script>
+  <script src="voice-engine.js"></script>
+  <script>
     // ==========================================
     // FIREBASE INIT, ADMIN CONTROLS & CUSTOM CONTENT
     // ==========================================
@@ -1979,7 +1892,7 @@
     const LAYOUT_BLOCKS=[['topbar','اوپر والی پٹی'],['global','اجتماعی گنتی'],['ayat','آیت والا حصہ'],['durood','درود والا حصہ'],['counter','گنتی اور ہدف'],['tasbih','تسبیح بٹن'],['controls','کنٹرول اور التماسِ دعا']];
     let _layoutDraft=null;
     function normalizeLayout(l){const d=(l&&typeof l==='object')?l:{};let order=Array.isArray(d.order)?d.order.filter(id=>LAYOUT_BLOCKS.some(b=>b[0]===id)):[];LAYOUT_BLOCKS.forEach(b=>{if(!order.includes(b[0]))order.push(b[0]);});return{menuSide:d.menuSide==='left'?'left':'right',order,hidden:Array.isArray(d.hidden)?d.hidden.filter(id=>LAYOUT_BLOCKS.some(b=>b[0]===id)&&id!=='tasbih'&&id!=='topbar'):[]};}
-    function applyHomeLayout(l){liveLayout=normalizeLayout(l);const menu=document.getElementById('sideMenu');if(menu)menu.classList.toggle('menu-left',liveLayout.menuSide==='left');const main=document.getElementById('mainView');if(main){liveLayout.order.forEach(id=>{const el=main.querySelector('[data-layout="'+id+'"]');if(el){el.style.display=liveLayout.hidden.includes(id)?'none':'';main.appendChild(el);}});const notice=document.getElementById('adminPendingNotice');const top=main.querySelector('[data-layout="topbar"]');if(notice&&top)main.insertBefore(notice,top.nextSibling);}const sel=document.getElementById('layoutMenuSide');if(sel&&document.activeElement!==sel&&sel.dataset.dirty!=='1')sel.value=liveLayout.menuSide;renderLayoutDraft();}
+    function applyHomeLayout(l){liveLayout=normalizeLayout(l);const menu=document.getElementById('sideMenu');if(menu)menu.classList.toggle('menu-left',liveLayout.menuSide==='left');const main=document.getElementById('mainView');if(main){liveLayout.order.forEach(id=>{const el=main.querySelector('[data-layout="'+id+'"]');if(el){el.style.display=liveLayout.hidden.includes(id)?'none':'';main.appendChild(el);}});const notice=document.getElementById('adminPendingNotice');const top=main.querySelector('[data-layout="topbar"]');if(notice&&top)main.insertBefore(notice,top.nextSibling);const dbox=document.getElementById('dailyTotalsBox');const gbar=main.querySelector('[data-layout="global"]');if(dbox&&gbar)main.insertBefore(dbox,gbar.nextSibling);}const sel=document.getElementById('layoutMenuSide');if(sel&&document.activeElement!==sel&&sel.dataset.dirty!=='1')sel.value=liveLayout.menuSide;renderLayoutDraft();}
     function renderLayoutDraft(){const box=document.getElementById('layoutOrderBox');if(!box)return;if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout);box.innerHTML=_layoutDraft.order.map((id,i)=>{const name=(LAYOUT_BLOCKS.find(b=>b[0]===id)||[])[1]||id;const hid=_layoutDraft.hidden.includes(id);return '<div style="display:flex;gap:5px;align-items:center;background:rgba(0,0,0,.2);border-radius:9px;padding:6px;"><span style="flex:1;font-size:12px;color:#fff;">'+name+(hid?' (چھپا ہوا)':'')+'</span><button class="admin-edit-btn" onclick="moveLayoutBlock('+i+',-1)">اوپر</button><button class="admin-edit-btn" onclick="moveLayoutBlock('+i+',1)">نیچے</button>'+((id!=='tasbih'&&id!=='topbar')?'<button class="admin-edit-btn" onclick="toggleLayoutBlock(\''+id+'\')">'+(hid?'دکھائیں':'چھپائیں')+'</button>':'')+'</div>';}).join('');}
     function moveLayoutBlock(i,dir){if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout);const j=i+dir;if(j<0||j>=_layoutDraft.order.length)return;const t=_layoutDraft.order[i];_layoutDraft.order[i]=_layoutDraft.order[j];_layoutDraft.order[j]=t;renderLayoutDraft();}
     function toggleLayoutBlock(id){if(id==='topbar'||id==='tasbih')return;if(!_layoutDraft)_layoutDraft=normalizeLayout(liveLayout);const k=_layoutDraft.hidden.indexOf(id);if(k>=0)_layoutDraft.hidden.splice(k,1);else _layoutDraft.hidden.push(id);renderLayoutDraft();}
@@ -2054,9 +1967,11 @@
         // his row. The uid match keeps it showing on his own phone even before
         // that write lands.
         const isAdminRow = u.role === 'admin' || (isAdminUser && currentUser && u._uid === currentUser.uid);
+        const _pres = (typeof presenceMap !== 'undefined' && presenceMap[u._uid]) ? Number(presenceMap[u._uid].lastSeen) || 0 : 0;
+        const _online = (Date.now() - Math.max(_pres, Number(u.lastSeen) || 0)) < 150000;
         return `
             <div class="leader-item">
-              <span class="leader-name"><span class="leader-name-text">${idx + 1}. ${escapeHtml(maskLeaderName(u.name, u._uid))}</span>${isAdminRow ? '<span class="admin-badge">🛡️ ایڈمن</span>' : ''}</span>
+              <span class="leader-name"><span class="leader-name-text">${idx + 1}. ${escapeHtml(maskLeaderName(u.name, u._uid))}</span>${(_online && liveFeatureFlags.presenceDot !== false) ? '<span class="online-dot" title="آن لائن"></span>' : ''}${isAdminRow ? '<span class="admin-badge">🛡️ ایڈمن</span>' : ''}</span>
               <strong style="color:#f8de7e;">${(u.count || 0).toLocaleString()}</strong>
             </div>
           `;
@@ -2068,8 +1983,8 @@
     // Fields: message, messageUntil (ms epoch), minVersion (versionCode),
     // updateUrl, updateMessage. Cached in localStorage so it also works
     // offline; absent/expired fields simply show nothing.
-    const APP_VERSION_CODE = 1800;
-    const APP_VERSION_NAME = '18.0';
+    const APP_VERSION_CODE = 1917;
+    const APP_VERSION_NAME = '19.1';
     try { document.getElementById('versionBadge').textContent = '✨ تسبیحِ درودِ پاک v' + APP_VERSION_NAME; document.title = 'تسبیحِ درودِ پاک v' + APP_VERSION_NAME; } catch (e) {}
     let liveUpdateUrl = '';
     // Live design: chhoti design tabdeeliyan bina reinstall ke.
@@ -2088,7 +2003,8 @@
         buttonScale: clampLiveNum(d.buttonScale, 0.85, 1.2, 1),
         bgBrightness: clampLiveNum(d.bgBrightness, 0.6, 1.3, 1),
         tickerSpeed: clampLiveNum(d.tickerSpeed, 0.4, 2, 1),
-        accentColor: accent
+        accentColor: accent,
+        arabicFont: (typeof d.arabicFont === 'string' && /^'[A-Za-z0-9 ]+', serif$/.test(d.arabicFont)) ? d.arabicFont : "'DigitalKhattIndoPak', serif"
       };
     }
     function applyLiveDesign(design) {
@@ -2101,6 +2017,7 @@
         root.setProperty('--live-bg-brightness', d.bgBrightness);
         root.setProperty('--live-accent', d.accentColor);
         root.setProperty('--ticker-duration', (45 / d.tickerSpeed) + 's');
+        root.setProperty('--arabic-font', d.arabicFont);
       } catch (e) {}
       return d;
     }
@@ -2112,7 +2029,8 @@
         buttonScale: pct('liveButtonScaleInput'),
         bgBrightness: pct('liveBgBrightInput'),
         tickerSpeed: pct('liveTickerSpeedInput'),
-        accentColor: document.getElementById('liveAccentInput').value
+        accentColor: document.getElementById('liveAccentInput').value,
+        arabicFont: (document.getElementById('liveArabicFontInput') || {}).value
       });
     }
     // Admin draft protection: once admin types/moves a live-settings or
@@ -2131,6 +2049,7 @@
         set('liveBgBrightInput', 'liveBgBrightVal', d.bgBrightness);
         set('liveTickerSpeedInput', 'liveTickerSpeedVal', d.tickerSpeed);
         { const ac=document.getElementById('liveAccentInput'); if(ac.dataset.dirty!=='1'&&document.activeElement!==ac) ac.value = d.accentColor; }
+        { const af=document.getElementById('liveArabicFontInput'); if(af&&af.dataset.dirty!=='1'&&document.activeElement!==af) af.value = d.arabicFont; }
       } catch (e) {}
     }
     function previewLiveDesign() {
@@ -2146,12 +2065,16 @@
     }
     function applyLiveSettings(data) {
       liveOverrides=(data&&data.overrides&&typeof data.overrides==='object')?data.overrides:{};
+      window._liveSettingsTexts=(data&&data.settingsTexts&&typeof data.settingsTexts==='object')?data.settingsTexts:{};
       applyHomeLayout(data?data.layout:null);
       applyLiveDesign(data ? data.design : null);
       if (isAdminUser) { syncLiveDesignInputs(data ? data.design : null); syncLiveTextInputs(data); }
       try {
         const d = data || {};
         if (typeof d.duaText === 'string' && d.duaText.trim()) document.getElementById('duaFooterText').textContent = d.duaText.trim();
+        const _ro = Number(d.rahmanOffset) || 0;
+        liveRahmanPinOld = d.rahmanPinOld === true;
+        if (_ro !== liveRahmanOffset) { liveRahmanOffset = _ro; if (!hasCustomAyat) loadDailyAyat(); }
         document.getElementById('duaFooter').style.display = d.showDua === false ? 'none' : '';
         document.getElementById('dailyAyatCard').style.display = (d.showAyat === false || (liveLayout && liveLayout.hidden.includes('ayat'))) ? 'none' : '';
         if (typeof d.centerText === 'string' && d.centerText.trim() && !localStorage.getItem('center_durood')) {
@@ -2175,18 +2098,59 @@
           bar.classList.remove('show');
           bar.textContent = '';
         }
-        const minV = data ? Math.max(Number(data.minVersion || 0), Number(data.latestVersion || 0)) : 0;
-        if (minV > APP_VERSION_CODE) {
-          txt.textContent = (data.updateMessage || 'ایپ کا نیا ورژن آ گیا ہے، براہ کرم اپڈیٹ کریں۔');
-          liveUpdateUrl = data.updateUrl || 'https://daroodshareef.netlify.app/download.html';
-          document.getElementById('liveUpdateBtn').style.display = liveUpdateUrl ? '' : 'none';
-          banner.classList.add('show');
-        } else {
-          banner.classList.remove('show');
-          liveUpdateUrl = '';
-        }
+        // New features arrive live and apply automatically: no
+        // download prompt. (Settings > Check update remains manual.)
+        banner.classList.remove('show');
+        liveUpdateUrl = (data && data.updateUrl) || '';
       } catch (e) { /* never break the app for live settings */ }
+      try { applyLiveFeatures(data && data.liveFeatures); } catch (e) {}
       refreshOpenContent();
+    }
+    // Live features (appLive.liveFeatures): small new features arrive
+    // from Firebase and apply automatically, no download. Admin sets
+    // e.g. {toast, duaText, centerText, centerTitle, message, showAyat,
+    // showDua, layout, design, overrides, rahmanOffset, hijriOffset,
+    // manualLimit, menuLabel, flags:{dailyArrow,presenceDot,settings}}.
+    function applyLiveFeatures(f) {
+      if (!f || typeof f !== 'object' || Array.isArray(f)) return;
+      if (f.flags && typeof f.flags === 'object') liveFeatureFlags = f.flags;
+      const arrow = document.getElementById('dailyArrowBtn');
+      if (arrow) arrow.style.display = liveFeatureFlags.dailyArrow === false ? 'none' : '';
+      const setBtn = document.getElementById('settingsMenuBtn');
+      if (setBtn) setBtn.style.display = liveFeatureFlags.settings === false ? 'none' : '';
+      if (typeof f.menuLabel === 'string' && f.menuLabel.trim()) {
+        const mb = document.getElementById('menuBtn');
+        if (mb) mb.textContent = '☰ ' + f.menuLabel.trim();
+      }
+      if (typeof f.duaText === 'string' && f.duaText.trim())
+        document.getElementById('duaFooterText').textContent = f.duaText.trim();
+      if (f.showDua === false) document.getElementById('duaFooter').style.display = 'none';
+      if (f.showAyat === false) document.getElementById('dailyAyatCard').style.display = 'none';
+      if (typeof f.centerText === 'string' && f.centerText.trim() && !localStorage.getItem('center_durood')) {
+        document.getElementById('centerDuroodText').textContent = f.centerText.trim();
+        document.getElementById('centerDuroodTitle').textContent = (f.centerTitle || '').trim();
+      }
+      if (f.overrides && typeof f.overrides === 'object')
+        liveOverrides = Object.assign({}, liveOverrides, f.overrides);
+      if (f.layout) applyHomeLayout(f.layout);
+      if (f.design) applyLiveDesign(f.design);
+      const lim = Number(f.manualLimit);
+      if (isFinite(lim) && lim >= 1) liveManualLimit = Math.min(1000000, Math.floor(lim));
+      if (f.hijriOffset !== undefined) {
+        const o = normalizeHijriOffset(f.hijriOffset);
+        if (o !== liveHijriOffset) { liveHijriOffset = o; refreshDateLabel(); }
+      }
+      const ro = Number(f.rahmanOffset);
+      if (isFinite(ro) && ro !== liveRahmanOffset) {
+        liveRahmanOffset = ro;
+        if (!hasCustomAyat) loadDailyAyat();
+      }
+      if (typeof f.message === 'string' && f.message.trim()) {
+        const bar = document.getElementById('liveMessageBar');
+        bar.textContent = f.message.trim();
+        bar.classList.add('show');
+      }
+      if (typeof renderLeaderboard === 'function') renderLeaderboard();
     }
     function refreshOpenContent() {
       try {
@@ -2288,7 +2252,7 @@
       try {
         const fresh = await fetchFreshAppLive();
         const keep = {};
-        ['layout','overrides','latestVersion','updateUrl','minVersion','googleWebClientId','hijriOffset'].forEach(k=>{ if(fresh[k]!==undefined) keep[k]=fresh[k]; });
+        ['layout','overrides','latestVersion','updateUrl','minVersion','googleWebClientId','hijriOffset','rahmanOffset','rahmanPinOld'].forEach(k=>{ if(fresh[k]!==undefined) keep[k]=fresh[k]; });
         keep.updatedAt = Date.now();
         await adminRest('PUT','appLive',keep);
         try { localStorage.setItem('appLiveSettings', JSON.stringify(keep)); } catch (e) {}
@@ -2406,7 +2370,7 @@
           `).join('');
     }
     // Show last-seen content immediately, even with no internet.
-    (function restoreCachedContent() {
+    (function restoreCachedContent() { try {
       const naats = cacheLoad('durood_cache_naats');
       if (naats) { approvedNaatList = naats; renderApprovedNaats(); }
       const cd = cacheLoad('durood_cache_custom_durood'); if (cd) customDuroodList = cd;
@@ -2420,6 +2384,7 @@
         if (statUsersEl) statUsersEl.textContent = members.length;
         renderLeaderboard();
       }
+     } catch (e) { /* cached content must never stop the app */ }
     })();
 
     // ===== Cached signed-in profile (17.0) =====
@@ -2547,13 +2512,41 @@
       // has not been reduced yet, subtract it here so the display
       // never double-counts our offline recitation. Never decrease.
       const inFlight = window._syncInFlight ? (window._syncBatch || 0) : 0;
-      lastGlobalTotal = Math.max(lastGlobalTotal, num - inFlight);
+      // 19.0: admin may zero/change the collective total, so a lower
+      // cloud value must show too (stale reads only lower it briefly).
+      lastGlobalTotal = Math.max(0, num - inFlight);
       try { localStorage.setItem('durood_global_cache', String(lastGlobalTotal)); } catch (e) {}
       renderGlobalTotal();
     }
+    function showFeatureToast(msg) {
+      try {
+        const el = document.getElementById('featureToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (_featureToastTimer) clearTimeout(_featureToastTimer);
+        _featureToastTimer = setTimeout(() => { el.classList.remove('show'); }, 3000);
+      } catch (e) {}
+    }
+    // On open / when net comes on: check if new live features arrived
+    // and apply them automatically with a small toast. No download.
+    async function checkNewFeatures() {
+      if (_featureCheckBusy || !navigator.onLine) return;
+      _featureCheckBusy = true;
+      try {
+        const r = await restDb('GET', 'appLive');
+        if (r && r.status === 200 && r.data && typeof r.data === 'object') applyAppLive(r.data);
+      } catch (e) { /* offline/denied: keep cached settings */ }
+      finally { _featureCheckBusy = false; }
+    }
     function applyAppLive(data) {
       try {
-        if (data) localStorage.setItem('appLiveSettings', JSON.stringify(data));
+        const prev = localStorage.getItem('appLiveSettings');
+        const next = data ? JSON.stringify(data) : null;
+        if (prev && next && prev !== next) {
+          showFeatureToast((data.liveFeatures && data.liveFeatures.toast) || 'Adding new features… نئی تبدیلیاں شامل ہو رہی ہیں');
+        }
+        if (data) localStorage.setItem('appLiveSettings', next);
         else localStorage.removeItem('appLiveSettings');
       } catch (e) {}
       applyLiveSettings(data);
@@ -2574,7 +2567,7 @@
       list.sort((a, b) => (b.count || 0) - (a.count || 0));
       lastLeaderboard = list;
       cacheSave('durood_cache_members', list.slice(0, 100).map((u) => ({
-        _uid: u._uid, name: u.name || '', count: u.count || 0, role: u.role || ''
+        _uid: u._uid, name: u.name || '', count: u.count || 0, role: u.role || '', lastSeen: u.lastSeen || 0
       })));
       renderLeaderboard();
       // Personal total restore (17.7): if the cloud record for the
@@ -2648,6 +2641,17 @@
     }
     function applyCustomAyat(data) {
       const msgEl = document.getElementById('ayatStatusMsg');
+      if (data && data.arabic && data.rahmanDate && data.rahmanDate !== getLocalDateKey()) {
+        // Yesterday's Rahman pin: 19.0 moves to today's ayat by itself.
+        // Old 18.0 keeps showing the pin until admin re-pins; if the
+        // admin enabled auto-pin and opens 19.0, today's ayat is
+        // pinned for the old app automatically.
+        hasCustomAyat = false;
+        if (msgEl) msgEl.textContent = 'سورۃ الرحمٰن کی آج کی آیت چل رہی ہے۔ پرانی ایپ کے لیے آج کی آیت لگانی ہو تو نیچے والا بٹن دبائیں۔';
+        loadDailyAyat();
+        if (isAdminUser && liveRahmanPinOld) pinRahmanForOldApps(true);
+        return;
+      }
       if (data && data.arabic) {
         hasCustomAyat = true;
         { const el=document.getElementById('ayatDateLabel'); el.dataset.datePrefix=(data.ref ? ('خصوصی آیت • ' + data.ref + ' • ') : 'خصوصی آیت مبارکہ • '); el.textContent = el.dataset.datePrefix + gregorianHijriLabel(); }
@@ -2656,7 +2660,7 @@
         if (msgEl) msgEl.textContent = '✅ اس وقت آپ کی کسٹم آیت لائیو ہے۔';
       } else {
         hasCustomAyat = false;
-        if (msgEl) msgEl.textContent = 'اس وقت آٹو (روزانہ کی) آیت چل رہی ہے۔';
+        if (msgEl) msgEl.textContent = 'اس وقت سورۃ الرحمٰن کی روزانہ آیت چل رہی ہے۔';
         loadDailyAyat();
       }
     }
@@ -2698,7 +2702,7 @@
     // while a REST fetch was in flight, that REST result is skipped.
     const REST_NODES = ['users', 'globalTotal', 'appLive', 'naats_approved',
       'adminNotice', 'custom_durood', 'custom_azkar', 'custom_duas',
-      'customHadiths', 'customAyat'];
+      'customHadiths', 'customAyat', 'presence', 'dailyTotals'];
     let _restLoading = false;
     // Direct database REST (17.7): native AndroidData bridge first
     // (plain HTTPS, ETag support, no WebView/CORS), fetch fallback on
@@ -2718,7 +2722,7 @@
         const timer = setTimeout(() => {
           delete _dataPending[id];
           const e = new Error('timeout'); e.code = 'app/timeout'; reject(e);
-        }, 20000);
+        }, 8000); // fast failure when net drops, queues stay saved
         _dataPending[id] = {
           resolve: (v) => { clearTimeout(timer); resolve(v); },
           reject: (e) => { clearTimeout(timer); reject(e); }
@@ -2759,6 +2763,7 @@
     }
     async function restFetchNode(node) {
       const r = await restDb('GET', node);
+      if (r.status === 401 || r.status === 403) _deniedNodes[node] = Date.now();
       if (r.status !== 200) throw new Error('rest ' + r.status);
       return r.data;
     }
@@ -2783,6 +2788,15 @@
       } else if (node === 'customAyat') {
         if (data !== null && !isObj) return;
         applyCustomAyat(data);
+      } else if (node === 'presence') {
+        if (data !== null && !isObj) return;
+        presenceMap = isObj ? data : {};
+        renderLeaderboard();
+      } else if (node === 'dailyTotals') {
+        if (data !== null && !isObj) return;
+        dailyTotalsCache = isObj ? data : {};
+        try { localStorage.setItem('durood_daily_cache', JSON.stringify(dailyTotalsCache)); } catch (e) {}
+        renderDailyTotals();
       } else if (node === 'naats_approved') {
         if (data !== null && !isObj) return;
         applyNaatsApproved(data, 'rest');
@@ -2795,7 +2809,7 @@
       if (_restLoading || !navigator.onLine) return;
       _restLoading = true;
       const startedAt = Date.now();
-      const jobs = REST_NODES.map((node) =>
+      const jobs = REST_NODES.filter((node) => !(_deniedNodes[node] && Date.now() - _deniedNodes[node] < 600000)).map((node) =>
         restFetchNode(node).then((data) => {
           // SDK delivered after this fetch began: its data is fresher.
           if ((_sdkSeenAt[node] || 0) > startedAt) return;
@@ -3004,6 +3018,7 @@
           saveGlobalUncertain(null); markNodeWrite('globalTotal');
           return curr + remaining;
         }
+        if (put.status === 401 || put.status === 403) { _dailyDeniedAt = Date.now(); return null; }
         if (put.status !== 412) return null; // uncertain record kept
         if (!priorUncertain) { saveGlobalUncertain(null); uncertain = null; }
         else uncertain = loadGlobalUncertain();
@@ -3067,7 +3082,9 @@
       if (!isFinite(pendingUserSync) || pendingUserSync < 0) pendingUserSync = 0;
       const wantGlobal = pendingSync > 0;
       const wantUser = !!(activeUser && activeUser.uid && pendingUserSync > 0 && pendingOwnerOk(activeUser.uid));
-      if (!wantGlobal && !wantUser) { persistPending(); return; }
+      const flightDaily = (_dailyDeniedAt && Date.now() - _dailyDeniedAt < 600000) ? {} : Object.assign({}, pendingDaily);
+      const wantDaily = Object.keys(flightDaily).some((k) => flightDaily[k] > 0);
+      if (!wantGlobal && !wantUser && !wantDaily) { persistPending(); return; }
       if (window._syncInFlight) return;
       window._syncInFlight = true;
       const batch = pendingSync;
@@ -3160,7 +3177,24 @@
             debitQueue(flightUserUid, 'pendingUserSync', flightUserBatch.amount, flightUserBatch.id);
           }
         }
-        if ((wantGlobal && cloudNow === null) || (wantUser && !userOk)) {
+        let dailyOk = !wantDaily;
+        if (wantDaily) {
+          dailyOk = true;
+          for (const dk of Object.keys(flightDaily)) {
+            const amt = Number(flightDaily[dk]) || 0;
+            if (amt <= 0) continue;
+            let doneDaily = null;
+            try { doneDaily = await restIncrementDaily(dk, amt); } catch (e) {}
+            if (doneDaily === null) { dailyOk = false; }
+            else {
+              pendingDaily[dk] = Math.max(0, (Number(pendingDaily[dk]) || 0) - amt);
+              if (!pendingDaily[dk]) delete pendingDaily[dk];
+              dailyTotalsCache[dk] = Math.max(Number(dailyTotalsCache[dk]) || 0, doneDaily);
+            }
+          }
+          persistDaily(); renderDailyTotals();
+        }
+        if ((wantGlobal && cloudNow === null) || (wantUser && !userOk)) { // daily failure alone never blocks counting sync
           _syncFailStreak++;
           _syncRetryAt = Date.now() + Math.min(300000, 30000 * Math.pow(2, _syncFailStreak - 1));
         } else { _syncFailStreak = 0; _syncRetryAt = 0; }
@@ -3170,11 +3204,12 @@
         renderGlobalTotal();
         if (wantUser && !userOk) notifySyncFailure(userNoToken);
         if (userOk && pendingUserSync === 0) _syncFailNotified = false;
-        if ((wantGlobal && cloudNow !== null && pendingSync > 0) || (wantUser && userOk && pendingUserSync > 0)) syncToCloud(true);
+        if ((wantGlobal && cloudNow !== null && pendingSync > 0) || (wantUser && userOk && pendingUserSync > 0) || (dailyOk && !_dailyDeniedAt && Object.keys(pendingDaily).length)) syncToCloud(true);
       })();
     }
-    window.addEventListener('online', () => { _syncRetryAt = 0; _syncFailStreak = 0; renderGlobalTotal(); syncToCloud(true); loadRestData(); });
-    window.addEventListener('offline', () => renderGlobalTotal());
+    window.addEventListener('online', () => { _syncRetryAt = 0; _syncFailStreak = 0; renderGlobalTotal(); syncToCloud(true); loadRestData(); checkNewFeatures(); });
+    try { setTimeout(() => { checkNewFeatures(); }, 900); } catch (e) {}
+    window.addEventListener('offline', () => { _syncRetryAt = 0; renderGlobalTotal(); });
 
     // ==========================================
     // ADMIN ADD / DELETE CUSTOM DUA, DUROOD & AZKAR
@@ -3275,6 +3310,33 @@
     }
     async function clearAdminNotice(){if(_busyKeys.clearNotice)return;_busyKeys.clearNotice=1;try{await clearAdminNoticeInner();}finally{delete _busyKeys.clearNotice;}}
     async function clearAdminNoticeInner(){if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}try{await adminRest('DELETE','adminNotice');popupMsg('نوٹس بند کر دیا گیا ہے۔');}catch(e){popupMsg(urduErr(e,'نوٹس بند نہیں ہوا۔'));}}
+    async function pinRahmanForOldApps(silent) {
+      if (!isAdminUser) { if (!silent) popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      const idx = rahmanIndexFor(new Date());
+      const item = RAHMAN_AYATS[idx];
+      try {
+        await adminRest('PUT','customAyat',{arabic:item[0],urdu:item[1],ref:'سورۃ الرحمٰن: '+(idx+1),updatedAt:Date.now(),rahmanDate:getLocalDateKey(),rahmanIndex:idx});
+        const data = await fetchFreshAppLive();
+        if (data.rahmanPinOld !== true) { data.rahmanPinOld = true; data.updatedAt = Date.now(); await adminRest('PUT','appLive',data); liveRahmanPinOld = true; }
+        if (!silent) popupMsg('✅ آج کی سورۃ الرحمٰن آیت '+(idx+1)+' پرانی ایپ (18.0) پر بھی لگ گئی ہے۔ کل جب آپ نئی ایپ کھولیں گے تو پرانی ایپ کے لیے اگلی آیت خود لگ جائے گی۔');
+      } catch (e) { if (!silent) popupMsg(urduErr(e,'آیت پرانی ایپ پر نہیں لگی۔')); }
+    }
+    async function setRahmanToday() {
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      const n = Number(document.getElementById('rahmanTodayInput').value);
+      if (!isFinite(n) || n < 1 || n > 78) { popupMsg('آیت نمبر 1 سے 78 کے درمیان لکھیں۔'); return; }
+      try {
+        const days = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000);
+        const offset = ((n - 1) - (days % 78) + 78) % 78;
+        const data = await fetchFreshAppLive();
+        data.rahmanOffset = offset; data.updatedAt = Date.now();
+        await adminRest('PUT','appLive',data);
+        liveRahmanOffset = offset;
+        hasCustomAyat = false; loadDailyAyat();
+        await pinRahmanForOldApps(true);
+        popupMsg('✅ آج سورۃ الرحمٰن کی آیت '+n+' مقرر ہو گئی، نئی اور پرانی دونوں ایپ میں۔ کل اس سے اگلی آیت آئے گی۔');
+      } catch (e) { popupMsg(urduErr(e,'آیت مقرر نہیں ہوئی۔')); }
+    }
     async function publishCustomAyat() {
       if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
       const arabic = document.getElementById('customAyatAr').value.trim();
@@ -3289,7 +3351,7 @@
       finally { setBtnLoading('customAyatBtn', false); }
     }
     async function clearCustomAyat(){if(_busyKeys.clearAyat)return;_busyKeys.clearAyat=1;try{await clearCustomAyatInner();}finally{delete _busyKeys.clearAyat;}}
-    async function clearCustomAyatInner(){if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}try{await adminRest('DELETE','customAyat');popupMsg('واپس آٹو (روزانہ کی) آیت فعال کر دی گئی ہے۔');}catch(e){popupMsg(urduErr(e,'آیت بند نہیں ہوئی۔'));}}
+    async function clearCustomAyatInner(){if(!isAdminUser){popupMsg('ایڈمن لاگ اِن ضروری ہے۔');return;}try{await adminRest('DELETE','customAyat');popupMsg('واپس سورۃ الرحمٰن کی روزانہ آیت فعال کر دی گئی ہے۔');}catch(e){popupMsg(urduErr(e,'آیت بند نہیں ہوئی۔'));}}
 
     // Naat Submission & Admin Approval
     function openNaatSection() { if(listening)toggleMic(); switchView('naatView'); if(isAdminUser)loadPendingNaats(); if(typeof loadRestData==='function')loadRestData(); }
@@ -3650,6 +3712,7 @@
         _pendingOwner=_logoutUid; persistPending();
         persistPending();
       }
+      try{ if(_logoutUid&&currentUser) restDbAuth('PATCH','presence/'+_logoutUid,{online:false,lastSeen:0},currentUser).catch(()=>{}); }catch(e){}
       userLoggedOut=true;clearSession();clearProfileCache();cachedCloudCount=0;
       if(window._userCountRef){try{window._userCountRef.off();}catch(e){}window._userCountRef=null;window._userCountUid=null;}
       if(unsent<=0){total=0;count=0;pendingSync=0;pendingUserSync=0;_userSyncBatch=null;persistPending();saveGlobalUncertain(null);try{localStorage.setItem('durood_total','0');localStorage.setItem('durood_count','0');localStorage.setItem('durood_pending_sync','0');}catch(e){}}
@@ -3915,9 +3978,8 @@
     let currentLibCount = 0;
 
     // 18.0 step-by-step back: remember every step (menu counts as a step).
-    let _viewStack = [];
+    // (_viewStack/_menuJustClosed declared early, see top of script.)
     let _backNav = false;
-    let _menuJustClosed = false;
     function currentViewId(){const a=document.querySelector('.view.active');return a?a.id:'mainView';}
     function switchView(viewId) {
       const cur=currentViewId();
@@ -3928,6 +3990,7 @@
       window.scrollTo(0, 0);
     }
     function goBackView(){
+      if(currentViewId()==='settingsView'&&typeof _settingsSub!=='undefined'&&_settingsSub){settingsBack();return true;}
       // Pop one step: previous view, or reopen menu if that was the step.
       while(_viewStack.length){
         const prev=_viewStack.pop();
@@ -4166,16 +4229,287 @@
       }
     }
 
-    updateUI();
-    loadDailyAyat();
-    initFirebase();
-    loadRestData(); // 17.7: members/total/live data even if SDK listeners hang
+
+    // ===== 19.0: Settings / Iltimas / Admin global / Daily totals / Presence =====
+    try { dailyTotalsCache = JSON.parse(localStorage.getItem('durood_daily_cache') || '{}') || {}; } catch (e) {}
+    try { pendingDaily = JSON.parse(localStorage.getItem('durood_pending_daily') || '{}') || {}; } catch (e) {}
+    function persistDaily() { try { localStorage.setItem('durood_pending_daily', JSON.stringify(pendingDaily)); } catch (e) {} }
+    function noteDailyCount(amount) {
+      try {
+        const k = getLocalDateKey();
+        pendingDaily[k] = (Number(pendingDaily[k]) || 0) + amount;
+        persistDaily();
+      } catch (e) { /* daily record must never stop counting */ }
+    }
+    async function restIncrementDaily(dateKey, batch) {
+      const path = 'dailyTotals/' + dateKey;
+      const uKey = 'durood_daily_uncertain_' + dateKey;
+      let uncertain = null;
+      try { uncertain = JSON.parse(localStorage.getItem(uKey) || 'null'); } catch (e) {}
+      let priorUncertain = uncertain;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const g = await restDb('GET', path);
+        if (g.status === 401 || g.status === 403) { _dailyDeniedAt = Date.now(); return null; }
+        if (g.status !== 200) return null;
+        const curr = Number(g.data) || 0;
+        let remaining = batch;
+        if (uncertain && curr >= uncertain.expected) {
+          remaining = Math.max(0, batch - uncertain.amount);
+          uncertain = null; priorUncertain = null;
+          try { localStorage.removeItem(uKey); } catch (e) {}
+          if (remaining === 0) return curr;
+        }
+        try { localStorage.setItem(uKey, JSON.stringify({ amount: batch, expected: curr + remaining })); } catch (e) {}
+        const put = await restDb('PUT', path, curr + remaining, '', g.etag);
+        if (put.status >= 200 && put.status < 300) {
+          try { localStorage.removeItem(uKey); } catch (e) {}
+          markNodeWrite('dailyTotals');
+          return curr + remaining;
+        }
+        if (put.status !== 412) return null;
+        if (!priorUncertain) { try { localStorage.removeItem(uKey); } catch (e) {} uncertain = null; }
+        else { try { uncertain = JSON.parse(localStorage.getItem(uKey) || 'null'); } catch (e) {} }
+      }
+      return null;
+    }
+    function renderDailyTotals() {
+      const box = document.getElementById('dailyTotalsBox');
+      if (!box || !_dailyOpen) return;
+      const merged = Object.assign({}, dailyTotalsCache);
+      Object.keys(pendingDaily).forEach((k) => { merged[k] = (Number(merged[k]) || 0) + (Number(pendingDaily[k]) || 0); });
+      const keys = Object.keys(merged).sort().reverse().slice(0, 30);
+      if (!keys.length) {
+        box.innerHTML = '<div style="text-align:center;">ہر دن کی گنتی کا ریکارڈ اسی دن سے شروع ہوگا جس دن یہ اپڈیٹ لائیو ہوگی۔ ابھی کوئی ریکارڈ نہیں ہے۔</div>';
+        return;
+      }
+      box.innerHTML = '<div style="font-weight:800;color:#f8de7e;margin-bottom:4px;">ہر دن کی اجتماعی گنتی</div>' +
+        keys.map((k) => '<div class="daily-row"><span>' + escapeHtml(k) + '</span><strong style="color:#f8de7e;">' + (Number(merged[k]) || 0).toLocaleString() + '</strong></div>').join('');
+    }
+    function toggleDailyTotals() {
+      _dailyOpen = !_dailyOpen;
+      const box = document.getElementById('dailyTotalsBox');
+      const btn = document.getElementById('dailyArrowBtn');
+      if (box) box.style.display = _dailyOpen ? 'block' : 'none';
+      if (btn) btn.textContent = _dailyOpen ? '▴' : '▾';
+      if (_dailyOpen) { renderDailyTotals(); if (navigator.onLine) loadRestData(); }
+    }
+    // Presence heartbeat: only a blue dot is shown to others.
+    async function presenceHeartbeat() {
+      try {
+        if (_presenceDenied || !currentUser || !currentUser.uid || document.hidden || !navigator.onLine) return;
+        presenceMap[currentUser.uid] = { online: true, lastSeen: Date.now() };
+        const _pr = await restDbAuth('PATCH', 'presence/' + currentUser.uid, { online: true, lastSeen: Date.now() }, currentUser);
+        if (_pr && (_pr.status === 401 || _pr.status === 403)) _presenceDenied = true; // blue dot falls back to lastSeen
+      } catch (e) { /* rules may not be published yet; lastSeen fallback still works */ }
+    }
+    setInterval(presenceHeartbeat, 45000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) presenceHeartbeat(); });
+
+    // Settings page
+    const SETTINGS_TITLES = { about: 'About us', privacy: 'Privacy Policy', terms: 'Terms & Conditions' };
+    const SETTINGS_DEFAULT_TEXT = {
+      about: 'This app is Tasbeeh-e-Durood-e-Pak. It is free, made only for sending Durood Sharif upon the Holy Prophet Muhammad \uFDFA, together with other Muslims.\n\nIt has a tasbih counter, Durood Sharif, daily duas, azkar, naats, Qibla direction and a collective count of all members.\n\nContact: ishqem01@gmail.com\n\nMGSTahir Apps',
+      privacy: 'We take your name and email only to make your account.\n\nYour Durood count is saved so your record does not break.\n\nYour location is used only for Qibla direction, and only when you allow it.\n\nWe do not sell your information to anyone.\n\nOnly the app page is on GitHub. Your personal information does not go there.\n\nFor any question, write to ishqem01@gmail.com.',
+      terms: 'This app is free. It is sadaqah jariyah.\n\nPlease do not send a wrong naat or wrong content. The admin may remove wrong content.\n\nA big count at one time can be honest. A person may count on fingers, or the internet may come back and all the count may join at one time, or many people may count together. So a big count alone is never called cheating, and no account is closed for counting.\n\nPlease use this app with respect and good manners.'
+    };
+    function settingsTextFor(name) {
+      const live = window._liveSettingsTexts || {};
+      return (typeof live[name] === 'string' && live[name].trim()) ? live[name] : (SETTINGS_DEFAULT_TEXT[name] || '');
+    }
+    function renderSettingsText(name) {
+      const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const paras = settingsTextFor(name).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+      return '<h4 dir="ltr" lang="en">' + esc(SETTINGS_TITLES[name] || '') + '</h4>' + paras.map(x => {
+        const rtl = /[\u0600-\u06FF]/.test(x) && !/[A-Za-z]{3,}/.test(x);
+        return '<p dir="' + (rtl ? 'rtl' : 'ltr') + '" style="direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + (rtl ? 'right' : 'left') + ';unicode-bidi:isolate;">' + esc(x).replace(/\n/g,'<br>') + '</p>';
+      }).join('');
+    }
+    function fillSettingsTextInputs() {
+      const map = { about: 'settingsAboutInput', privacy: 'settingsPrivacyInput', terms: 'settingsTermsInput' };
+      Object.keys(map).forEach(k => { const el = document.getElementById(map[k]); if (el && document.activeElement !== el) el.value = settingsTextFor(k); });
+    }
+    async function saveSettingsTexts() {
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      if (!setBtnLoading('settingsTextsSaveBtn', true)) return;
+      try {
+        const data = await fetchFreshAppLive();
+        const texts = {};
+        [['about','settingsAboutInput'],['privacy','settingsPrivacyInput'],['terms','settingsTermsInput']].forEach(([k,id]) => {
+          const v = document.getElementById(id).value.trim();
+          if (v && v !== SETTINGS_DEFAULT_TEXT[k]) texts[k] = v;
+        });
+        if (Object.keys(texts).length) data.settingsTexts = texts; else delete data.settingsTexts;
+        data.updatedAt = Date.now();
+        await adminRest('PUT', 'appLive', data);
+        try { localStorage.setItem('appLiveSettings', JSON.stringify(data)); } catch (e) {}
+        applyLiveSettings(data);
+        document.getElementById('settingsTextsStatusMsg').textContent = '✅ Settings کا متن لائیو ہو گیا، سب کی ایپ میں خود آ جائے گا۔';
+      } catch (e) {
+        document.getElementById('settingsTextsStatusMsg').textContent = urduErr(e, 'Settings کا متن محفوظ نہیں ہوا۔');
+        popupMsg(urduErr(e, 'Settings کا متن محفوظ نہیں ہوا۔'));
+      } finally { setBtnLoading('settingsTextsSaveBtn', false); }
+    }
+    async function clearSettingsTexts() {
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      if (!(await popupAsk('Settings کا اصل متن واپس لگا دیا جائے؟'))) return;
+      try {
+        const data = await fetchFreshAppLive();
+        delete data.settingsTexts;
+        data.updatedAt = Date.now();
+        await adminRest('PUT', 'appLive', data);
+        try { localStorage.setItem('appLiveSettings', JSON.stringify(data)); } catch (e) {}
+        applyLiveSettings(data); fillSettingsTextInputs();
+        document.getElementById('settingsTextsStatusMsg').textContent = '✅ اصل متن واپس لگ گیا۔';
+      } catch (e) { popupMsg(urduErr(e, 'اصل متن واپس نہیں لگا۔')); }
+    }
+    function openSettings() {
+      if (listening) toggleMic();
+      _settingsSub = false;
+      document.getElementById('settingsMain').style.display = 'block';
+      document.getElementById('settingsPage').style.display = 'none';
+      document.getElementById('setNotifToggle').checked = localStorage.getItem('durood_notifications') !== 'false';
+      document.getElementById('setSoundToggle').checked = sndOn;
+      updateFontSizeLabel();
+      switchView('settingsView');
+    }
+    function showSettingsPage(name) {
+      _settingsSub = true;
+      document.getElementById('settingsPageText').innerHTML = renderSettingsText(name);
+      document.getElementById('settingsMain').style.display = 'none';
+      document.getElementById('settingsPage').style.display = 'block';
+    }
+    function settingsBack() {
+      if (_settingsSub) {
+        _settingsSub = false;
+        document.getElementById('settingsMain').style.display = 'block';
+        document.getElementById('settingsPage').style.display = 'none';
+        return;
+      }
+      goBackView();
+    }
+    function setNotifications(on) {
+      localStorage.setItem('durood_notifications', on ? 'true' : 'false');
+      if (on && window.Notification && Notification.permission === 'default') {
+        try { Notification.requestPermission(); } catch (e) {}
+      }
+    }
+    function setSoundSetting(on) {
+      sndOn = !!on;
+      localStorage.setItem('durood_snd', sndOn);
+      updateUI();
+      if (sndOn) playClick(750, 0.06);
+    }
+    const FONT_SIZES = [['Small', 0.9], ['Normal', 1], ['Large', 1.15]];
+    function fontSizeIndex() {
+      const v = Number(localStorage.getItem('durood_font_scale') || 1);
+      let best = 1;
+      FONT_SIZES.forEach((f, i) => { if (Math.abs(f[1] - v) < 0.01) best = i; });
+      return best;
+    }
+    function applyFontScale() {
+      const f = FONT_SIZES[fontSizeIndex()];
+      document.documentElement.style.setProperty('--font-scale', f[1]);
+    }
+    function updateFontSizeLabel() {
+      const el = document.getElementById('fontSizeLabel');
+      if (el) el.textContent = FONT_SIZES[fontSizeIndex()][0] + ' >';
+    }
+    function cycleFontSize() {
+      const next = FONT_SIZES[(fontSizeIndex() + 1) % FONT_SIZES.length];
+      localStorage.setItem('durood_font_scale', String(next[1]));
+      applyFontScale(); updateFontSizeLabel();
+    }
+    applyFontScale();
+    async function checkForUpdate() {
+      try {
+        if (!navigator.onLine) { popupMsg('انٹرنیٹ نہیں ہے۔ انٹرنیٹ آن کر کے دوبارہ کوشش کریں۔'); return; }
+        const r = await restDb('GET', 'appLive');
+        const data = (r.data && typeof r.data === 'object') ? r.data : {};
+        const latest = Number(data.latestVersion || 0);
+        if (latest > APP_VERSION_CODE) {
+          liveUpdateUrl = data.updateUrl || 'https://mgstahir.github.io/darood-pak/download.html';
+          openLiveUpdate();
+        } else {
+          popupMsg('It is the latest version.');
+        }
+      } catch (e) {
+        popupMsg('اپڈیٹ چیک نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔');
+      }
+    }
+    // Iltimas-e-dua admin edit/add
+    async function saveIltimas(append) {
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      const txt = document.getElementById('iltimasTextInput').value.trim();
+      if (!txt) { popupMsg('التماسِ دعا کا متن لکھیں۔'); return; }
+      const btnId = append ? 'iltimasAddBtn' : 'iltimasSaveBtn';
+      if (!setBtnLoading(btnId, true)) return;
+      try {
+        const data = await fetchFreshAppLive();
+        const cur = (typeof data.duaText === 'string' && data.duaText.trim()) ? data.duaText.trim()
+          : document.getElementById('duaFooterText').textContent.trim();
+        data.duaText = append ? (cur + ' ✦ ' + txt) : txt;
+        data.updatedAt = Date.now();
+        await adminRest('PUT', 'appLive', data);
+        try { localStorage.setItem('appLiveSettings', JSON.stringify(data)); } catch (e) {}
+        applyLiveSettings(data);
+        document.getElementById('iltimasTextInput').value = data.duaText;
+        document.getElementById('iltimasStatusMsg').textContent = '✅ التماسِ دعا لائیو ہو گئی، سب کی ایپ میں خود آ جائے گی۔';
+      } catch (e) {
+        document.getElementById('iltimasStatusMsg').textContent = urduErr(e, 'التماسِ دعا محفوظ نہیں ہوئی۔');
+        popupMsg(urduErr(e, 'التماسِ دعا محفوظ نہیں ہوئی۔'));
+      } finally { setBtnLoading(btnId, false); }
+    }
+    async function clearIltimas() {
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      if (!(await popupAsk('اصل التماسِ دعا واپس لگا دی جائے؟'))) return;
+      try {
+        const data = await fetchFreshAppLive();
+        delete data.duaText;
+        data.updatedAt = Date.now();
+        await adminRest('PUT', 'appLive', data);
+        try { localStorage.setItem('appLiveSettings', JSON.stringify(data)); } catch (e) {}
+        document.getElementById('duaFooterText').textContent = 'محمد گل شیر طاہر اور ان کے والدین کے لیے خصوصی دعا فرمائیں۔';
+        document.getElementById('iltimasTextInput').value = document.getElementById('duaFooterText').textContent;
+        document.getElementById('iltimasStatusMsg').textContent = '✅ اصل التماسِ دعا واپس لگ گئی۔';
+      } catch (e) { popupMsg(urduErr(e, 'التماسِ دعا واپس نہیں لگی۔')); }
+    }
+    // Admin alone: zero/change collective total, double confirmation
+    async function adminSetGlobalTotal() {
+      if (!isAdminUser) { popupMsg('ایڈمن لاگ اِن ضروری ہے۔'); return; }
+      const raw = document.getElementById('adminGlobalInput').value.trim();
+      const val = Number(raw);
+      if (raw === '' || !isFinite(val) || val < 0 || Math.floor(val) !== val) {
+        popupMsg('درست گنتی لکھیں۔ صفر کرنے کے لیے 0 لکھیں۔'); return;
+      }
+      const nowShown = lastGlobalTotal + pendingSync;
+      if (!(await popupAsk('اجتماعی گنتی ' + nowShown.toLocaleString() + ' سے بدل کر ' + val.toLocaleString() + ' کر دی جائے؟ یہ سب کی ایپ میں نظر آئے گا۔'))) return;
+      if (!(await popupAsk('آخری تصدیق: کیا آپ واقعی اجتماعی گنتی ' + val.toLocaleString() + ' کرنا چاہتے ہیں؟ غلطی سے دب گیا ہو تو منسوخ کریں۔'))) return;
+      if (!setBtnLoading('adminGlobalBtn', true)) return;
+      try {
+        await adminRest('PUT', 'globalTotal', val);
+        lastGlobalTotal = val;
+        try { localStorage.setItem('durood_global_cache', String(val)); } catch (e) {}
+        renderGlobalTotal();
+        document.getElementById('adminGlobalNow').textContent = (val + pendingSync).toLocaleString();
+        document.getElementById('adminGlobalStatusMsg').textContent = '✅ اجتماعی گنتی ' + val.toLocaleString() + ' کر دی گئی ہے۔';
+        popupMsg('✅ اجتماعی گنتی ' + val.toLocaleString() + ' کر دی گئی ہے۔');
+      } catch (e) {
+        document.getElementById('adminGlobalStatusMsg').textContent = urduErr(e, 'اجتماعی گنتی تبدیل نہیں ہوئی۔');
+        popupMsg(urduErr(e, 'اجتماعی گنتی تبدیل نہیں ہوئی۔'));
+      } finally { setBtnLoading('adminGlobalBtn', false); }
+    }
+
+    try { updateUI(); } catch (e) {}
+    try { loadDailyAyat(); } catch (e) {}
+    try { presenceHeartbeat(); } catch (e) {}
+    try { initFirebase(); } catch (e) {}
+    try { loadRestData(); } catch (e) {} // 17.7: members/total/live data even if SDK listeners hang
     // Periodic refresh (17.7): if SDK listeners are hung, REST keeps
     // members/total/naats current and retries any pending sync batch.
     setInterval(() => {
       if (!navigator.onLine) return;
       loadRestData();
-      if (pendingSync > 0 || pendingUserSync > 0) syncToCloud(false);
+      if (pendingSync > 0 || pendingUserSync > 0 || Object.keys(pendingDaily).length) syncToCloud(false);
     }, 60000);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && navigator.onLine) loadRestData();
