@@ -1,7 +1,8 @@
 // Darood Pak — VOICE SYSTEM (separate packet/module)
 // User-sent v16 hybrid voice engine, applied 2026-12-31 at his order.
 // DO NOT CHANGE in future updates without his explicit order.
-// Offline: level>7 start, >11 peak, silence>400ms, duration 1800-2300ms, guard 1200ms.
+// Offline (19.3): early-version (16.7-18.0) logic restored at user order
+// 2027-01-01. Online word-match unchanged.
 // Online: regex word-match. Native bridge presents equivalent level scale.
 'use strict';
 
@@ -31,18 +32,25 @@ let speechStart = 0, silenceStart = 0, peakReached = false;
 function _resetBurst() {
   speechStart = 0; silenceStart = 0; peakReached = false;
 }
+// RESTORED early-version logic (16.7-18.0, user said offline counting was
+// excellent then; restored at his order 2027-01-01): level > 4 starts,
+// level > 5 peak, silence > 400ms ends, duration 1500-3500ms counts once,
+// 1200ms guard. Native bridge level scale also restored to rms*3.2*420
+// in MainActivity.java, exactly as the early versions. The 19.1/19.2
+// v16 packet (level>7/>11 on a 4x hotter native scale, 1800-2300ms)
+// moved the meter but rejected his recitation, so it did not count.
 function _oldProcessLevel(level) {
   document.getElementById('meterBar').style.width = Math.min(100, Math.max(0, level)) + '%';
   const now = Date.now();
-  if (level > 7) {
+  if (level > 4) {
     if (speechStart === 0) speechStart = now;
     silenceStart = 0;
-    if (level > 11) peakReached = true;
+    if (level > 5) peakReached = true;
   } else if (speechStart > 0) {
     if (silenceStart === 0) silenceStart = now;
     if (now - silenceStart > 400) {
       const duration = silenceStart - speechStart;
-      if (peakReached && duration >= 1800 && duration <= 2300 && (now - lastCountTime > 1200)) {
+      if (peakReached && duration >= 1500 && duration <= 3500 && (now - lastCountTime > 1200)) {
         lastCountTime = now;
         increment(false);
         document.getElementById('status').textContent = '✓ صَلَّى اللّٰهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ';
@@ -156,7 +164,7 @@ function toggleMic() {
 
   if (!navigator.onLine || !SR) {
     // Offline: intensity (loudness/pitch envelope + duration).
-    st.textContent = 'آف لائن آواز موڈ آن (1.8s–2.3s) — درود پڑھیں';
+    st.textContent = 'آف لائن آواز موڈ آن — درود پڑھیں';
     startOfflineAcousticMode();
     return;
   }
@@ -191,7 +199,7 @@ function toggleMic() {
     if (e.error === 'network' || e.error === 'service-not-allowed' || e.error === 'offline-unavailable') {
       // No network recognition: switch to offline intensity mode.
       try { recognition.stop(); } catch (err) {}
-      st.textContent = 'آف لائن آواز موڈ آن (1.8s–2.3s) — درود پڑھیں';
+      st.textContent = 'آف لائن آواز موڈ آن — درود پڑھیں';
       startOfflineAcousticMode();
     } else if (e.error === 'not-allowed') {
       listening = false;

@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icon-512.png">
-  <title>تسبیحِ درودِ پاک v19.2</title>
+  <title>تسبیحِ درودِ پاک v19.3</title>
   <style>
 @font-face{font-family:'DigitalKhattIndoPak';src:url('fonts/arabic-quranic.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'DaroodFont1';src:url('fonts/f01.ttf');font-display:swap}
@@ -449,12 +449,12 @@
   </script>
 </head>
 <body>
-<!-- v19.2 download banner: browser / older-than-19.2 only, never inside the 19.2 app. Hidden by default; script shows it only when NOT in native app. -->
-<a id="downloadBannerV192" href="download.html" style="display:none;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v19.2 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
+<!-- v19.3 download banner: browser / older-than-19.3 only, never inside the 19.3 app. Hidden by default; script shows it only when NOT in native app. -->
+<a id="downloadBannerV193" href="download.html" style="display:none;width:100%;background:linear-gradient(180deg,#14532d,#06221b);color:#e8c85a;border:1px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;line-height:1.9;margin-bottom:10px">نیا ورژن v19.3 آ گیا ہے — یہاں دبا کر ڈاؤن لوڈ کریں</a>
 <script>
 (function(){try{
 var inNativeApp=!!(window.AndroidData||window.AndroidAuth||window.AndroidBrowser||window.AndroidDevice||window.AndroidQibla||window.AndroidShare||location.protocol==='file:');
-if(!inNativeApp)document.getElementById('downloadBannerV192').style.display='block';
+if(!inNativeApp)document.getElementById('downloadBannerV193').style.display='block';
 }catch(e){}})();
 </script>
 
@@ -530,7 +530,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV192').style.display='blo
   <!-- 1. MAIN VIEW -->
   <div class="view active" id="mainView">
     <div class="top-bar" data-layout="topbar">
-      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v19.2</span>
+      <span class="badge" id="versionBadge">✨ تسبیحِ درودِ پاک v19.3</span>
       <div style="display:flex; gap:4px; align-items:center;">
         <button class="lib-nav-btn" id="menuBtn" onclick="toggleSideMenu(true)">☰ Menu</button>
         <button class="install-btn" id="installBtn" style="display:none" onclick="installPWA()">📲 انسٹال</button>
@@ -633,7 +633,7 @@ if(!inNativeApp)document.getElementById('downloadBannerV192').style.display='blo
         <button class="settings-row" onclick="showSettingsPage('terms')"><span>Terms &amp; Conditions</span><span style="color:#f8de7e;">&gt;</span></button>
         <button class="settings-row" onclick="logoutUser()"><span style="color:#fda4af;">Log out</span><span style="color:#f8de7e;">&gt;</span></button>
       </div>
-      <div style="text-align:center;color:#cce0da;font-size:14px;">Version 19.2</div>
+      <div style="text-align:center;color:#cce0da;font-size:14px;">Version 19.3</div>
     </div>
     <div id="settingsPage" dir="ltr" lang="en" style="width:100%;display:none;">
       <div class="settings-card"><div class="settings-text" id="settingsPageText" dir="ltr" lang="en"></div></div>
@@ -2012,8 +2012,8 @@ if(!inNativeApp)document.getElementById('downloadBannerV192').style.display='blo
     // Fields: message, messageUntil (ms epoch), minVersion (versionCode),
     // updateUrl, updateMessage. Cached in localStorage so it also works
     // offline; absent/expired fields simply show nothing.
-    const APP_VERSION_CODE = 1920;
-    const APP_VERSION_NAME = '19.2';
+    const APP_VERSION_CODE = 1930;
+    const APP_VERSION_NAME = '19.3';
     try { document.getElementById('versionBadge').textContent = '✨ تسبیحِ درودِ پاک v' + APP_VERSION_NAME; document.title = 'تسبیحِ درودِ پاک v' + APP_VERSION_NAME; } catch (e) {}
     let liveUpdateUrl = '';
     // Live design: chhoti design tabdeeliyan bina reinstall ke.
