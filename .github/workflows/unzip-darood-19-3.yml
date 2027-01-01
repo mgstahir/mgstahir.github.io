@@ -1,0 +1,39 @@
+name: Unzip darood 19.3
+
+on:
+  push:
+    paths:
+      - 'darood-pak/github-darood-19.3.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract darood 19.3 package
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('darood-pak/github-darood-19.3.zip') as z:
+              names = z.namelist()
+              print('\n'.join(names))
+              assert names, 'zip is empty'
+              assert all(n.startswith('darood-pak/') for n in names), 'unexpected paths in zip'
+              assert all('..' not in n.split('/') for n in names), 'unsafe path in zip'
+              z.extractall('.')
+          PY
+          rm -f darood-pak/darood-19.2.apk
+          rm -f darood-pak/github-darood-19.2.zip
+          rm -f darood-pak/github-darood-19.3.zip
+          rm -f .github/workflows/unzip-darood-19-3.yml
+      - name: Commit extracted files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A darood-pak .github/workflows/unzip-darood-19-3.yml
+          git diff --cached --stat
+          git commit -m 'Update darood-pak to v19.3'
+          git push
